@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>שיחון צרפתי</title>
-<meta name="claude:search" content="שיחון צרפתי-עברי לטלפון: מילים ומשפטים לפי נושאים, עם תעתיק בעברית, השמעה, חיפוש, שמירת מועדפים ותרגול. French-Hebrew phrasebook and vocabulary trainer with a quiz, styled like a blue enamel Paris street sign.">
+<meta name="claude:search" content="שיחון צרפתי-עברי לטלפון: מילים ומשפטים לפי נושאים, עם תעתיק בעברית, השמעה, חיפוש, בחירת רמה (100, 250 או 500 מילים), מועדפים, סיפורים קצרים עם שאלות, תרגול חזרה במרווחים, סטטיסטיקת התקדמות ותזכורת יומית ליומן. French-Hebrew phrasebook and vocabulary trainer with levels, a quiz and progress stats, styled like a blue enamel Paris street sign.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -24,12 +24,18 @@ h1{font-size:18px;font-weight:700;margin:0 0 14px;color:light-dark(#3b2f18,#f3ea
 .sign::before{left:10px}.sign::after{right:10px}
 .sign b{display:block;font:800 clamp(30px,9vw,50px)/1.1 Overpass,Arial,sans-serif}
 .sign span{font-size:18px}
+#lvl{margin:20px 0 8px;font-weight:500;color:light-dark(#3b2f18,#f3ead8)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lv button{background:light-dark(#fffaf0,#3a3947);color:light-dark(#3b2f18,#f3ead8);border:3px solid light-dark(#bfae8a,#5a586b);border-radius:6px;padding:6px 4px;font-size:15px;line-height:1.25}
+.lv b{display:block;font:800 24px/1.1 Overpass,Arial,sans-serif}
+.lv [aria-pressed=true]{background:#123a9c;color:#fff;border-color:var(--green);box-shadow:inset 0 0 0 2px #fff}
 </style>
-<header><div class="w"><h1>שיחון צרפתי</h1><div class="sign"><b lang="fr" id="sfr">Rue Bonjour</b><span id="she">ברכות והיכרות</span></div></div></header>
+<header><div class="w"><h1>שיחון צרפתי</h1><div class="sign"><b lang="fr" id="sfr">Rue Bonjour</b><span id="she">ברכות והיכרות</span></div>
+<p id="lvl">כמה מילים ללמוד?</p><div class="lv" id="lv" role="group" aria-labelledby="lvl"><button data-l="1"><b>100</b> בסיס</button><button data-l="2"><b>250</b> מטיילים</button><button data-l="3"><b>500</b> רמה A1</button></div></div></header>
 <style>
 nav{position:sticky;top:0;z-index:2;background:var(--blue);color:#fff}
-nav .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-nav button{min-height:52px;font-weight:500;border-bottom:4px solid transparent}
+nav .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{padding:0;font-size:15px;min-height:52px;font-weight:500;border-bottom:4px solid transparent}
 nav [aria-pressed=true]{border-color:#fff;font-weight:700}
 #topics{display:flex;gap:8px;overflow-x:auto;padding-block:14px 6px}
 #topics button,.modes button{flex:none;padding:0 16px;border-radius:6px;background:var(--field)}
@@ -46,7 +52,7 @@ h2{font-size:20px;margin:22px 0 4px}
 svg{width:24px;height:24px;display:block;margin:auto}
 #msg{color:var(--red);margin:8px 0}.none{padding:28px 0;color:var(--soft)}
 </style>
-<nav><div class="w" id="tabs"><button data-t="book">שיחון</button><button data-t="quiz">תרגול</button><button data-t="fav">שמורים</button></div></nav>
+<nav><div class="w" id="tabs"><button data-t="book">שיחון</button><button data-t="quiz">תרגול</button><button data-t="story">סיפורים</button><button data-t="fav">שמורים</button><button data-t="stat">התקדמות</button></div></nav>
 <main class="w">
 <div id="topics" aria-label="נושאים"></div>
 <div class="tools" id="tools"><input id="q" type="search" placeholder="חיפוש בעברית או בצרפתית" aria-label="חיפוש"><button id="slow">השמעה איטית</button></div>
@@ -62,7 +68,28 @@ svg{width:24px;height:24px;display:block;margin:auto}
 .next{width:100%;margin-top:14px;background:var(--blue);color:#fff;border-radius:6px;font-weight:700;min-height:54px}
 footer{color:var(--soft);font-size:14px;padding-block:32px}
 </style>
-<section id="quiz" hidden><div class="modes" id="modes"></div><div id="qz" aria-live="polite"></div></section>
+<section id="quiz" hidden><div id="rev"></div><div class="modes" id="modes"></div><div id="qz" aria-live="polite"></div></section>
+<style>
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:20px 8px;text-align:center}
+.big b{display:block;font:800 34px/1.1 Overpass,Arial,sans-serif}.big span{color:var(--soft);font-size:15px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:150px;margin-top:10px}
+.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:14px}
+.days i{width:100%;background:var(--blue);border-radius:4px 4px 0 0;min-height:2px}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:2px 10px;padding-block:8px}.tp .bar{grid-column:1/-1}.tp span:nth-child(2){text-align:left;color:var(--soft)}
+.hint{color:var(--soft);margin:4px 0}.rem{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.rem input,.rem a{min-height:48px;border-radius:6px;padding:10px 16px}.rem input{border:1px solid var(--line);background:var(--field);font-size:18px}.rem a{background:var(--blue);color:#fff;text-decoration:none;font-weight:500}
+.reset{margin-top:28px;padding:0 16px;border:1px solid var(--line);border-radius:6px;color:var(--red)}
+</style>
+<section id="stat" hidden></section>
+<style>
+.bk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:right;padding:14px 0;border-bottom:1px solid var(--line)}
+.bk b{font:600 21px/1.3 Overpass,Arial,sans-serif;text-align:right}.bk span{color:var(--soft)}.bk em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:light-dark(#0d6b46,#6fd3a6)}
+.sb{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px 4px}.sb button{padding:0 14px;border-radius:6px;background:var(--field)}.sb [aria-pressed=true]{background:var(--blue);color:#fff}
+.ln{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 6px;border-radius:6px;align-items:start}.ln.on{background:var(--field)}
+.ln p{margin:0}.ln .f{font:600 21px/1.4 Overpass,Arial,sans-serif;text-align:right}.ln .he{min-height:44px;padding:0;color:light-dark(#123a9c,#a9c0ff);font-size:15px}
+.gl{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}.gl div{display:flex;gap:8px}.gl dt{font-weight:700}.gl dd{margin:0}
+.qq{margin:18px 0 8px;font-weight:500}
+</style>
+<section id="story" hidden></section>
 <footer>התעתיק בעברית מקורב. ה-r הצרפתית גרונית, ו-u נהגית כמו ״אי״ בשפתיים מעוגלות. כדאי להקשיב ולחזור בקול. ההקלטות הן קול ממוחשב, על בסיס מאגר הקול SIWIS (CC BY 4.0).</footer>
 </main>
 <script>
@@ -114,6 +141,21 @@ Vingt|וֶון|עשרים
 Cinquante|סֶנקאנט|חמישים
 Cent|סאן|מאה
 Mille|מיל|אלף
+Zéro|זֶרוֹ|אפס|2
+Onze|אוֹנז|אחת עשרה|2
+Douze|דוּז|שתים עשרה|2
+Treize|טרֶז|שלוש עשרה|2
+Quatorze|קאטוֹרז|ארבע עשרה|2
+Quinze|קֶנז|חמש עשרה|2
+Seize|סֶז|שש עשרה|2
+Trente|טראנט|שלושים|2
+Quarante|קאראנט|ארבעים|2
+Soixante|סוּאסאנט|שישים|2
+Soixante-dix|סוּאסאנט דיס|שבעים|2
+Quatre-vingts|קאטר וֶון|שמונים|2
+Quatre-vingt-dix|קאטר וֶון דיס|תשעים|2
+Premier|פּרֶמיֶיה|ראשון|3
+Dernier|דֶרניֶיה|אחרון|3
 --
 Quel est votre numéro ?|קֶל אֶה ווֹטר נוּמֶרוֹ|מה המספר שלך? (רשמי)
 J’en voudrais deux.|ז׳אן ווּדרֶה דֶה|הייתי רוצה שניים כאלה`],
@@ -226,77 +268,614 @@ J’ai besoin d’un médecin.|ז׳ֶה בֶּזוּאֶן דֶן מֶדסֶן|�
 J’ai mal ici.|ז׳ֶה מאל איסי|כואב לי כאן
 J’ai perdu mon passeport.|ז׳ֶה פֶּרדיוּ מוֹן פּאספּוֹר|איבדתי את הדרכון
 On m’a volé mon sac.|אוֹן מה ווֹלֶה מוֹן סאק|גנבו לי את התיק
-Pouvez-vous m’aider ?|פּוּבֶה ווּ מֶדֶה|אפשר לעזור לי?`]
+Pouvez-vous m’aider ?|פּוּבֶה ווּ מֶדֶה|אפשר לעזור לי?`],
+["פעלים","Rue des Verbes",`Être|אֶטר|להיות
+Avoir|אבוּאר|להיות בעל־ (״יש לי״)
+Aller|אלֶה|ללכת, לנסוע
+Faire|פֶר|לעשות
+Vouloir|ווּלוּאר|לרצות
+Pouvoir|פּוּבוּאר|להיות מסוגל
+Manger|מאנז׳ֶה|לאכול
+Boire|בּוּאר|לשתות
+Parler|פּארלֶה|לדבר
+Comprendre|קוֹמפּראנדר|להבין
+Aimer|אֶמֶה|לאהוב
+Acheter|אשטֶה|לקנות
+Savoir|סאבוּאר|לדעת|2
+Devoir|דֶבוּאר|להיות חייב|2
+Venir|וֶניר|לבוא|2
+Voir|ווּאר|לראות|2
+Prendre|פּראנדר|לקחת|2
+Donner|דוֹנֶה|לתת|2
+Dire|דיר|לומר|2
+Écouter|אֶקוּטֶה|להקשיב|2
+Regarder|רֶגארדֶה|להסתכל|2
+Lire|ליר|לקרוא|2
+Écrire|אֶקריר|לכתוב|2
+Travailler|טראבאיֶיה|לעבוד|2
+Dormir|דוֹרמיר|לישון|2
+Habiter|אבּיטֶה|לגור|2
+Payer|פֶּיֶיה|לשלם|2
+Chercher|שֶרשֶה|לחפש|2
+Trouver|טרוּבֶה|למצוא|2
+Attendre|אטאנדר|לחכות|2
+Demander|דֶמאנדֶה|לבקש, לשאול|2
+Aider|אֶדֶה|לעזור|2
+Ouvrir|אוּבריר|לפתוח|2
+Fermer|פֶרמֶה|לסגור|2
+Commencer|קוֹמאנסֶה|להתחיל|2
+Finir|פיניר|לסיים|2
+Apprendre|אפּראנדר|ללמוד|3
+Répondre|רֶפּוֹנדר|לענות|3
+Penser|פּאנסֶה|לחשוב|3
+Croire|קרוּאר|להאמין|3
+Oublier|אוּבּליֶיה|לשכוח|3
+Se souvenir|סֶה סוּבֶניר|לזכור|3
+Partir|פּארטיר|לעזוב, לצאת לדרך|3
+Arriver|אריבֶה|להגיע|3
+Rester|רֶסטֶה|להישאר|3
+Entrer|אנטרֶה|להיכנס|3
+Sortir|סוֹרטיר|לצאת|3
+Monter|מוֹנטֶה|לעלות|3
+Descendre|דֶסאנדר|לרדת|3
+Marcher|מארשֶה|ללכת ברגל|3
+Courir|קוּריר|לרוץ|3
+Conduire|קוֹנדוּאיר|לנהוג|3
+Appeler|אפְּלֶה|להתקשר, לקרוא ל־|3
+Envoyer|אנבוּאיֶיה|לשלוח|3
+Vendre|ואנדר|למכור|3
+Cuisiner|קוּאיזינֶה|לבשל|3
+Laver|לאבֶה|לשטוף|3
+Jouer|ז׳וּאֶה|לשחק|3
+Rire|ריר|לצחוק|3
+Perdre|פֶּרדר|לאבד|3
+--
+Je veux apprendre le français.|ז׳ה וֶה אפּראנדר לֶה פראנסֶה|אני רוצה ללמוד צרפתית|2
+Je cherche la gare.|ז׳ה שֶרש לה גאר|אני מחפש / מחפשת את תחנת הרכבת|2
+Je dois partir maintenant.|ז׳ה דוּאה פּארטיר מֶנטנאן|אני צריך / צריכה לצאת עכשיו|3
+J’ai oublié le mot.|ז׳ֶה אוּבּליֶיה לֶה מוֹ|שכחתי את המילה|3`],
+["שאלות ומילות קישור","Rue des Questions",`Qui ?|קי|מי?|2
+Quoi ?|קוּאה|מה?|2
+Où ?|אוּ|איפה?|2
+Quand ?|קאן|מתי?|2
+Pourquoi ?|פּוּרקוּאה|למה?|2
+Comment ?|קוֹמאן|איך?|2
+Combien ?|קוֹמבּיֶין|כמה?|2
+Et|אֶה|ו־ (וי״ו החיבור)|2
+Mais|מֶה|אבל|2
+Avec|אבֶק|עם|2
+Sans|סאן|בלי|2
+Pour|פּוּר|בשביל|2
+Dans|דאן|בתוך|2
+Sur|סיוּר|על|2
+Sous|סוּ|מתחת|2
+Parce que|פּארס קֶה|כי, מפני ש־|3
+Avant|אבאן|לפני (זמן)|3
+Après|אפּרֶה|אחרי|3
+Pendant|פּאנדאן|במשך|3
+Entre|אנטר|בין|3
+Devant|דֶבאן|מול, לפני (מקום)|3
+Derrière|דֶריֶיר|מאחורי|3
+À côté|א קוֹטֶה|ליד|3
+Chez|שֶה|אצל|3
+Très|טרֶה|מאוד|3
+Trop|טרוֹ|יותר מדי|3
+Assez|אסֶה|מספיק|3
+Beaucoup|בּוֹקוּ|הרבה|3
+Un peu|אֶן פֶּה|קצת|3
+Toujours|טוּז׳וּר|תמיד|3
+Jamais|ז׳אמֶה|אף פעם|3
+Souvent|סוּבאן|לעיתים קרובות|3
+Aussi|אוֹסי|גם|3
+Encore|אנקוֹר|עוד, שוב|3
+Déjà|דֶז׳ה|כבר|3
+--
+Pourquoi pas ?|פּוּרקוּאה פָּה|למה לא?|2
+C’est quoi ?|סֶה קוּאה|מה זה?|2
+C’est à côté de l’hôtel.|סֶה א קוֹטֶה דֶה לוֹטֶל|זה ליד המלון|3`],
+["תארים","Rue des Contraires",`Bon|בּוֹן|טוב|2
+Mauvais|מוֹבֶה|רע|2
+Beau|בּוֹ|יפה (זכר)|2
+Belle|בֶּל|יפה (נקבה)|2
+Nouveau|נוּבוֹ|חדש|2
+Vieux|וִיֶה|ישן, זקן|2
+Jeune|ז׳ֶן|צעיר|2
+Chaud|שוֹ|חם|2
+Froid|פרוּאה|קר|2
+Facile|פאסיל|קל|2
+Difficile|דיפיסיל|קשה|2
+Rapide|ראפּיד|מהיר|2
+Lent|לאן|איטי|2
+Libre|ליבּר|פנוי|2
+Occupé|אוֹקיוּפֶּה|תפוס, עסוק|2
+Gratuit|גראטוּאי|חינם|2
+Important|אֶנפּוֹרטאן|חשוב|2
+Possible|פּוֹסיבּל|אפשרי|2
+Long|לוֹן|ארוך|3
+Court|קוּר|קצר|3
+Haut|אוֹ|גבוה|3
+Bas|בָּה|נמוך|3
+Gros|גרוֹ|שמן, גדול|3
+Mince|מֶנס|רזה|3
+Fort|פוֹר|חזק|3
+Faible|פֶבּל|חלש|3
+Propre|פּרוֹפּר|נקי|3
+Sale|סאל|מלוכלך|3
+Plein|פְּלֶן|מלא|3
+Vide|ויד|ריק|3
+Lourd|לוּר|כבד|3
+Léger|לֶז׳ֶה|קל (משקל)|3
+Dur|דיוּר|קשה (למגע)|3
+Doux|דוּ|רך, עדין|3
+Riche|ריש|עשיר|3
+Pauvre|פּוֹבר|עני|3
+Même|מֶם|אותו דבר|3
+Différent|דיפֶראן|שונה|3
+Vrai|וְרֶה|נכון|3
+Faux|פוֹ|לא נכון|3
+--
+C’est très bon.|סֶה טרֶה בּוֹן|זה טוב מאוד|2
+L’eau est froide.|לוֹ אֶה פרוּאד|המים קרים|2
+C’est trop difficile.|סֶה טרוֹ דיפיסיל|זה קשה מדי|3`],
+["צבעים","Rue des Couleurs",`Rouge|רוּז׳|אדום|2
+Bleu|בְּלֶה|כחול|2
+Vert|וֶר|ירוק|2
+Jaune|ז׳וֹן|צהוב|2
+Noir|נוּאר|שחור|2
+Blanc|בְּלאן|לבן|2
+Gris|גרי|אפור|3
+Rose|רוֹז|ורוד|3
+Orange|אוֹראנז׳|כתום|3
+Marron|מארוֹן|חום|3
+Violet|ויוֹלֶה|סגול|3
+Clair|קלֶר|בהיר|3
+Foncé|פוֹנסֶה|כהה|3
+--
+De quelle couleur ?|דֶה קֶל קוּלֶר|באיזה צבע?|2
+Je préfère le bleu.|ז׳ה פּרֶפֶר לֶה בְּלֶה|אני מעדיף / מעדיפה את הכחול|3`],
+["אוכל ושתייה","Rue des Saveurs",`Le beurre|לֶה בֶּר|החמאה|2
+L’œuf|לֶף|הביצה|2
+Le riz|לֶה רי|האורז|2
+Le poulet|לֶה פּוּלֶה|העוף|2
+La pomme|לה פּוֹם|התפוח|2
+La salade|לה סאלאד|הסלט|2
+La tomate|לה טוֹמאט|העגבנייה|2
+Le sucre|לֶה סיוּקר|הסוכר|2
+Le sel|לֶה סֶל|המלח|2
+Le lait|לֶה לֶה|החלב|2
+Le thé|לֶה טֶה|התה|2
+Le vin|לֶה וֶון|היין|2
+La bière|לה בּיֶיר|הבירה|2
+Le jus|לֶה ז׳יוּ|המיץ|2
+Le gâteau|לֶה גאטוֹ|העוגה|2
+Le déjeuner|לֶה דֶז׳ֶנֶה|ארוחת הצהריים|3
+Le dîner|לֶה דינֶה|ארוחת הערב|3
+L’entrée|לאנטרֶה|המנה הראשונה, הכניסה|3
+Le plat|לֶה פְּלה|המנה העיקרית|3
+Le dessert|לֶה דֶסֶר|הקינוח|3
+La soupe|לה סוּפּ|המרק|3
+Les pâtes|לֶה פּאט|הפסטה|3
+Les frites|לֶה פריט|הצ׳יפס|3
+Le poivre|לֶה פּוּאבר|הפלפל השחור|3
+L’huile|לוּאיל|השמן|3
+L’ail|לאי|השום|3
+L’oignon|לוֹניוֹן|הבצל|3
+La carotte|לה קארוֹט|הגזר|3
+La pomme de terre|לה פּוֹם דֶה טֶר|תפוח האדמה|3
+Le concombre|לֶה קוֹנקוֹמבּר|המלפפון|3
+Le citron|לֶה סיטרוֹן|הלימון|3
+La banane|לה בּאנאן|הבננה|3
+La fraise|לה פרֶז|התות|3
+Le raisin|לֶה רֶזֶן|הענבים|3
+La pêche|לה פֶּש|האפרסק|3
+Le champignon|לֶה שאמפּיניוֹן|הפטרייה|3
+Le bœuf|לֶה בֶּף|בשר הבקר|3
+Le miel|לֶה מיֶיל|הדבש|3
+La confiture|לה קוֹנפיטיוּר|הריבה|3
+La glace|לה גלאס|הגלידה|3
+La cuillère|לה קוּאיֶיר|הכף|3
+La fourchette|לה פוּרשֶט|המזלג|3
+Le couteau|לֶה קוּטוֹ|הסכין|3
+Le verre|לֶה וֶר|הכוס|3
+L’assiette|לאסיֶיט|הצלחת|3
+--
+J’ai faim.|ז׳ֶה פֶן|אני רעב / רעבה|2
+J’ai soif.|ז׳ֶה סוּאף|אני צמא / צמאה|2
+Sans sucre, s’il vous plaît.|סאן סיוּקר, סיל ווּ פְּלֶה|בלי סוכר, בבקשה|3
+Bon appétit !|בּוֹנאפֶּטי|בתיאבון!|3`],
+["בגדים","Rue de la Mode",`La chemise|לה שמיז|החולצה המכופתרת|2
+Le pantalon|לֶה פּאנטאלוֹן|המכנסיים|2
+La robe|לה רוֹבּ|השמלה|2
+Les chaussures|לֶה שוֹסיוּר|הנעליים|2
+Le manteau|לֶה מאנטוֹ|המעיל|2
+Le sac|לֶה סאק|התיק|2
+Le t-shirt|לֶה טישֶרט|חולצת הטי|3
+La jupe|לה ז׳יוּפּ|החצאית|3
+Le pull|לֶה פּיוּל|הסוודר|3
+La veste|לה וֶסט|הז׳קט|3
+Les chaussettes|לֶה שוֹסֶט|הגרביים|3
+Le chapeau|לֶה שאפּוֹ|הכובע|3
+L’écharpe|לֶשארפּ|הצעיף|3
+Les gants|לֶה גאן|הכפפות|3
+La ceinture|לה סֶנטיוּר|החגורה|3
+Les lunettes|לֶה ליוּנֶט|המשקפיים|3
+La montre|לה מוֹנטר|שעון היד|3
+La bague|לה בּאג|הטבעת|3
+Le parapluie|לֶה פּאראפְּלוּאי|המטרייה|3
+La taille|לה טאי|המידה|3
+--
+C’est trop petit.|סֶה טרוֹ פֶּטי|זה קטן מדי|2
+Où sont les cabines d’essayage ?|אוּ סוֹן לֶה קאבּין דֶסֶיאז׳|איפה תאי המדידה?|3`],
+["בית","Rue de la Maison",`La maison|לה מֶזוֹן|הבית|2
+L’appartement|לאפּארטֶמאן|הדירה|2
+La cuisine|לה קוּאיזין|המטבח|2
+La salle de bains|לה סאל דֶה בֶּן|חדר האמבטיה|2
+La porte|לה פּוֹרט|הדלת|2
+La fenêtre|לה פנֶטר|החלון|2
+La table|לה טאבּל|השולחן|2
+La chaise|לה שֶז|הכיסא|2
+Le salon|לֶה סאלוֹן|הסלון|3
+Le jardin|לֶה ז׳ארדֶן|הגינה|3
+L’escalier|לֶסקאליֶיה|המדרגות|3
+Le mur|לֶה מיוּר|הקיר|3
+Le canapé|לֶה קאנאפֶּה|הספה|3
+L’armoire|לארמוּאר|הארון|3
+La lampe|לה לאמפּ|המנורה|3
+Le miroir|לֶה מירוּאר|המראה|3
+L’oreiller|לוֹרֶיֶיה|הכרית|3
+La couverture|לה קוּבֶרטיוּר|השמיכה|3
+Le réfrigérateur|לֶה רֶפריז׳ֶראטֶר|המקרר|3
+Le four|לֶה פוּר|התנור|3
+La machine à laver|לה מאשין א לאבֶה|מכונת הכביסה|3
+Le savon|לֶה סאבוֹן|הסבון|3
+La poubelle|לה פּוּבֶּל|פח האשפה|3
+La télévision|לה טֶלֶביזיוֹן|הטלוויזיה|3
+Le téléphone|לֶה טֶלֶפוֹן|הטלפון|3
+L’ordinateur|לוֹרדינאטֶר|המחשב|3
+La lumière|לה ליוּמיֶיר|האור|3
+Le voisin|לֶה ווּאזֶן|השכן|3
+--
+Je suis à la maison.|ז׳ה סוּאי א לה מֶזוֹן|אני בבית|2
+La porte est ouverte.|לה פּוֹרט אֶטוּבֶרט|הדלת פתוחה|3`],
+["גוף","Rue du Corps",`La tête|לה טֶט|הראש|2
+L’œil|לֶיי|העין|2
+La bouche|לה בּוּש|הפה|2
+La main|לה מֶן|היד|2
+Le bras|לֶה בּרה|הזרוע|2
+La jambe|לה ז׳אמבּ|הרגל|2
+Le ventre|לֶה ואנטר|הבטן|2
+Le dos|לֶה דוֹ|הגב|2
+Les yeux|לֶזיֶה|העיניים|3
+Le nez|לֶה נֶה|האף|3
+L’oreille|לוֹרֶיי|האוזן|3
+La dent|לה דאן|השן|3
+Les cheveux|לֶה שבֶה|השיער|3
+Le visage|לֶה ויזאז׳|הפנים|3
+Le cou|לֶה קוּ|הצוואר|3
+L’épaule|לֶפּוֹל|הכתף|3
+Le doigt|לֶה דוּאה|האצבע|3
+Le genou|לֶה ז׳נוּ|הברך|3
+Le pied|לֶה פּיֶיה|כף הרגל|3
+Le cœur|לֶה קֶר|הלב|3
+La peau|לה פּוֹ|העור|3
+--
+J’ai mal à la tête.|ז׳ֶה מאל א לה טֶט|כואב לי הראש|2
+J’ai mal au dos.|ז׳ֶה מאל או דוֹ|כואב לי הגב|3`],
+["טבע ומזג אוויר","Rue du Soleil",`Le soleil|לֶה סוֹלֶיי|השמש|2
+La pluie|לה פְּלוּאי|הגשם|2
+Le vent|לֶה ואן|הרוח|2
+La neige|לה נֶז׳|השלג|3
+La mer|לה מֶר|הים|2
+La plage|לה פְּלאז׳|החוף|2
+La montagne|לה מוֹנטאן|ההר|2
+L’arbre|לארבּר|העץ|2
+Le ciel|לֶה סיֶיל|השמיים|3
+Le nuage|לֶה ניוּאז׳|הענן|3
+L’orage|לוֹראז׳|סופת הרעמים|3
+La lune|לה ליוּן|הירח|3
+L’étoile|לֶטוּאל|הכוכב|3
+La terre|לה טֶר|האדמה|3
+La forêt|לה פוֹרֶה|היער|3
+Le fleuve|לֶה פלֶב|הנהר|3
+Le lac|לֶה לאק|האגם|3
+L’île|ליל|האי|3
+La fleur|לה פלֶר|הפרח|3
+L’herbe|לֶרבּ|הדשא|3
+La pierre|לה פּיֶיר|האבן|3
+Le sable|לֶה סאבּל|החול|3
+Le feu|לֶה פֶה|האש|3
+La température|לה טאמפֶּראטיוּר|הטמפרטורה|3
+--
+Il fait beau.|איל פֶה בּוֹ|מזג האוויר יפה|2
+Il pleut.|איל פְּלֶה|יורד גשם|2
+J’ai froid.|ז׳ֶה פרוּאה|קר לי|3
+Quel temps fait-il ?|קֶל טאן פֶטיל|מה מזג האוויר?|3`],
+["חיות","Rue des Animaux",`Le chien|לֶה שיֶין|הכלב|2
+Le chat|לֶה שה|החתול|2
+L’oiseau|לוּאזוֹ|הציפור|2
+Le cheval|לֶה שבאל|הסוס|2
+La vache|לה ואש|הפרה|3
+Le mouton|לֶה מוּטוֹן|הכבשה|3
+Le lapin|לֶה לאפֶּן|הארנב|3
+La souris|לה סוּרי|העכבר|3
+Le lion|לֶה ליוֹן|האריה|3
+L’éléphant|לֶלֶפאן|הפיל|3
+Le singe|לֶה סֶנז׳|הקוף|3
+Le canard|לֶה קאנאר|הברווז|3
+La tortue|לה טוֹרטיוּ|הצב|3
+Le papillon|לֶה פּאפּיוֹן|הפרפר|3
+L’abeille|לאבֶּיי|הדבורה|3
+--
+J’ai un chien.|ז׳ֶה אֶן שיֶין|יש לי כלב|2
+Il est gentil ?|איל אֶה ז׳אנטי|הוא ידידותי? (על כלב)|3`],
+["בעיר","Rue de la Ville",`La ville|לה ויל|העיר|2
+Le restaurant|לֶה רֶסטוֹראן|המסעדה|2
+L’hôtel|לוֹטֶל|המלון|2
+La banque|לה בּאנק|הבנק|2
+La boulangerie|לה בּוּלאנז׳רי|המאפייה|2
+Le supermarché|לֶה סיוּפֶּרמארשֶה|הסופרמרקט|2
+Le musée|לֶה מיוּזֶה|המוזיאון|2
+Le parc|לֶה פּארק|הפארק|2
+Le bus|לֶה בּיוּס|האוטובוס|2
+La voiture|לה ווּאטיוּר|המכונית|2
+La place|לה פְּלאס|הכיכר, המקום|3
+Le pont|לֶה פּוֹן|הגשר|3
+L’église|לֶגליז|הכנסייה|3
+La synagogue|לה סינאגוֹג|בית הכנסת|3
+La poste|לה פּוֹסט|הדואר|3
+La bibliothèque|לה בּיבּליוֹטֶק|הספרייה|3
+Le cinéma|לֶה סינֶמה|הקולנוע|3
+Le théâtre|לֶה טֶאטר|התיאטרון|3
+La mairie|לה מֶרי|בית העירייה|3
+Le feu rouge|לֶה פֶה רוּז׳|הרמזור האדום|3
+L’arrêt|לארֶה|התחנה (אוטובוס)|3
+Le vélo|לֶה וֶלוֹ|האופניים|3
+L’avion|לאביוֹן|המטוס|3
+Le bateau|לֶה בּאטוֹ|הסירה|3
+Le village|לֶה וילאז׳|הכפר|3
+--
+Où est l’arrêt de bus ?|אוּ אֶה לארֶה דֶה בּיוּס|איפה תחנת האוטובוס?|2
+Le musée est fermé aujourd’hui.|לֶה מיוּזֶה אֶה פֶרמֶה אוֹז׳וּרדוּאי|המוזיאון סגור היום|3`],
+["לימודים ועבודה","Rue des Écoles",`L’école|לֶקוֹל|בית הספר|2
+Le livre|לֶה ליבר|הספר|2
+Le travail|לֶה טראבאי|העבודה|2
+Le professeur|לֶה פּרוֹפֶסֶר|המורה|2
+Le mot|לֶה מוֹ|המילה|2
+La question|לה קֶסטיוֹן|השאלה|2
+La langue|לה לאנג|השפה, הלשון|2
+Le bureau|לֶה בּיוּרוֹ|המשרד|2
+L’élève|לֶלֶב|התלמיד|3
+L’étudiant|לֶטיוּדיאן|הסטודנט|3
+L’université|ליוּניבֶרסיטֶה|האוניברסיטה|3
+Le cahier|לֶה קאיֶיה|המחברת|3
+Le stylo|לֶה סטילוֹ|העט|3
+Le crayon|לֶה קרֶיוֹן|העיפרון|3
+Le papier|לֶה פּאפּיֶיה|הנייר|3
+La phrase|לה פראז|המשפט|3
+La réponse|לה רֶפּוֹנס|התשובה|3
+L’exercice|לֶגזֶרסיס|התרגיל|3
+L’histoire|ליסטוּאר|הסיפור, ההיסטוריה|3
+La réunion|לה רֶיוּניוֹן|הישיבה|3
+Le patron|לֶה פּאטרוֹן|הבוס|3
+Le collègue|לֶה קוֹלֶג|העמית לעבודה|3
+Le métier|לֶה מֶטיֶיה|המקצוע|3
+L’entreprise|לאנטרֶפּריז|החברה (עסק)|3
+--
+Je travaille dans un bureau.|ז׳ה טראבאי דאנזֶן בּיוּרוֹ|אני עובד / עובדת במשרד|2
+J’ai une question.|ז׳ֶה יוּן קֶסטיוֹן|יש לי שאלה|3`],
+["חודשים ועונות","Rue des Saisons",`Janvier|ז׳אנביֶיה|ינואר|3
+Février|פֶבריֶיה|פברואר|3
+Mars|מארס|מרץ|3
+Avril|אבריל|אפריל|3
+Mai|מֶה|מאי|3
+Juin|ז׳וּאֶן|יוני|3
+Juillet|ז׳וּאיֶיה|יולי|3
+Août|אוּט|אוגוסט|3
+Septembre|סֶפּטאמבּר|ספטמבר|3
+Octobre|אוֹקטוֹבּר|אוקטובר|3
+Novembre|נוֹבאמבּר|נובמבר|3
+Décembre|דֶסאמבּר|דצמבר|3
+Le printemps|לֶה פּרֶנטאן|האביב|3
+L’été|לֶטֶה|הקיץ|3
+L’automne|לוֹטוֹן|הסתיו|3
+L’hiver|ליבֶר|החורף|3
+La semaine|לה סמֶן|השבוע|3
+Le mois|לֶה מוּאה|החודש|3
+L’année|לאנֶה|השנה|3
+--
+Mon anniversaire est en mai.|מוֹנאניבֶרסֶר אֶטאן מֶה|יום ההולדת שלי במאי|3
+Bon anniversaire !|בּוֹנאניבֶרסֶר|יום הולדת שמח!|3`],
+["רגשות","Rue du Cœur",`Content|קוֹנטאן|מרוצה|2
+Triste|טריסט|עצוב|2
+Fatigué|פאטיגֶה|עייף|2
+Malade|מאלאד|חולה|2
+Heureux|אֶרֶה|מאושר|3
+En colère|אן קוֹלֶר|כועס|3
+Amoureux|אמוּרֶה|מאוהב|3
+Calme|קאלם|רגוע|3
+Surpris|סיוּרפּרי|מופתע|3
+Fier|פיֶיר|גאה|3
+Drôle|דרוֹל|מצחיק|3
+La peur|לה פֶּר|הפחד|3
+L’amour|לאמוּר|האהבה|3
+Le rêve|לֶה רֶב|החלום|3
+--
+Je suis fatigué(e).|ז׳ה סוּאי פאטיגֶה|אני עייף / עייפה|2
+Je t’aime.|ז׳ה טֶם|אני אוהב / אוהבת אותך|2
+Tu me manques.|טיוּ מֶה מאנק|אני מתגעגע / מתגעגעת אליך|3`],
+["פנאי","Rue des Loisirs",`La musique|לה מיוּזיק|המוזיקה|2
+Le film|לֶה פילם|הסרט|2
+Le sport|לֶה ספּוֹר|הספורט|2
+Le voyage|לֶה ווּאיאז׳|הטיול, המסע|2
+La chanson|לה שאנסוֹן|השיר|3
+La danse|לה דאנס|הריקוד|3
+Le jeu|לֶה ז׳ֶה|המשחק|3
+La fête|לה פֶט|המסיבה, החג|3
+Les vacances|לֶה ואקאנס|החופשה|3
+La photo|לה פוֹטוֹ|התמונה|3
+Le cadeau|לֶה קאדוֹ|המתנה|3
+La piscine|לה פּיסין|הבריכה|3
+Le ballon|לֶה בּאלוֹן|הכדור|3
+Le journal|לֶה ז׳וּרנאל|העיתון|3
+--
+J’aime la musique.|ז׳ֶם לה מיוּזיק|אני אוהב / אוהבת מוזיקה|2
+On va au cinéma ?|אוֹן וָה או סינֶמה|הולכים לקולנוע?|3`]
 ];
-const A=[];T.forEach((t,ti)=>{let s=0;t[2].split('\n').forEach(l=>{if(l==='--'){s=1;return}const[f,r,h]=l.split('|');A.push({f,r,h,s,t:ti,i:A.length})})});
+const ST=[
+{"l":1,"f":"Au café","h":"בבית הקפה","s":[["Bonjour ! Je voudrais un café, s’il vous plaît.","שלום! הייתי רוצה קפה, בבקשה.","בּוֹנז׳וּר! ז׳ה ווּדרֶה אֶן קאפֶה, סיל ווּ פְּלֶה"],["Oui. Un café au lait ?","כן. קפה עם חלב?","וּוי. אֶן קאפֶה או לֶה?"],["Non, merci. Un café et de l’eau.","לא, תודה. קפה ומים.","נוֹן, מֶרסי. אֶן קאפֶה אֶה דֶה לוֹ"],["D’accord. C’est tout ?","בסדר. זה הכול?","דאקוֹר. סֶה טוּ?"],["Oui. Combien ça coûte ?","כן. כמה זה עולה?","וּוי. קוֹמבּיֶין סה קוּט?"],["Trois euros, s’il vous plaît.","שלושה אירו, בבקשה.","טרוּאזֶרוֹ, סיל ווּ פְּלֶה"],["Merci, au revoir !","תודה, להתראות!","מֶרסי, או רֶבוּאר!"]],"g":[["tout","הכול"],["un euro","אירו"]],"q":[["מה הלקוח מזמין?","קפה ומים","קפה עם חלב","לחם וגבינה"],["כמה זה עולה?","שלושה אירו","שני אירו","חמישה אירו"],["מה אומרים בסוף?","להתראות","לילה טוב","בוקר טוב"]]},
+{"l":1,"f":"La famille de Paul","h":"המשפחה של פול","s":[["Paul habite à Paris.","פול גר בפריז.","פּוֹל אבּיט א פּארי"],["Il a une femme et deux enfants.","יש לו אישה ושני ילדים.","איל א יוּן פאם אֶה דֶזאנפאן"],["La fille s’appelle Emma.","לבת קוראים אמה.","לה פִיי סאפֶּל אֶמה"],["Le fils s’appelle Léo.","לבן קוראים ליאו.","לֶה פיס סאפֶּל לֶאוֹ"],["Le matin, Paul boit un café.","בבוקר פול שותה קפה.","לֶה מאטֶן, פּוֹל בּוּאה אֶן קאפֶה"],["Les enfants mangent du pain et du fromage.","הילדים אוכלים לחם וגבינה.","לֶזאנפאן מאנז׳ דיוּ פֶּן אֶה דיוּ פרוֹמאז׳"],["Bonne journée, la famille !","יום טוב, משפחה!","בּוֹן ז׳וּרנֶה, לה פאמי!"]],"g":[["il habite","הוא גר"],["il boit","הוא שותה"],["ils mangent","הם אוכלים"]],"q":[["איפה פול גר?","בפריז","בתל אביב","בליון"],["איך קוראים לבת?","אמה","לאה","נינה"],["מה הילדים אוכלים?","לחם וגבינה","דג וירקות","בשר ולחם"]]},
+{"l":1,"f":"Où est la gare ?","h":"איפה התחנה?","s":[["Excusez-moi, où est la gare ?","סליחה, איפה תחנת הרכבת?","אֶקסקיוּזֶה מוּאה, אוּ אֶה לה גאר?"],["À gauche, puis tout droit.","שמאלה, ואז ישר.","א גוֹש, פּוּאי טוּ דרוּאה"],["C’est loin d’ici ?","זה רחוק מכאן?","סֶה לוּאֶן דיסי?"],["Non, cinq minutes.","לא, חמש דקות.","נוֹן, סֶנק מיניוּט"],["Merci ! Le train part à trois heures.","תודה! הרכבת יוצאת בשלוש.","מֶרסי! לֶה טרֶן פַּאר א טרוּאזֶר"],["Il est deux heures. Ça va !","השעה שתיים. זה בסדר!","איל אֶה דֶזֶר. סה וָוה!"],["Au revoir et bonne journée !","להתראות ויום טוב!","או רֶבוּאר אֶה בּוֹן ז׳וּרנֶה!"]],"g":[["puis","ואז"],["une minute","דקה"]],"q":[["לאן פונים קודם?","שמאלה","ימינה","חוזרים אחורה"],["כמה זמן לוקחת הדרך?","חמש דקות","שתי דקות","שעה"],["באיזו שעה יוצאת הרכבת?","בשלוש","בשתיים","בחמש"]]},
+{"l":2,"f":"Le chien de Marie","h":"הכלב של מארי","s":[["Marie a un vieux chien. Il s’appelle Max.","למארי יש כלב זקן. קוראים לו מקס."],["Ce matin, Max n’est pas à la maison.","הבוקר מקס לא בבית."],["Marie cherche dans la cuisine et sous la table.","מארי מחפשת במטבח ומתחת לשולחן."],["Elle ouvre la porte et regarde dans la rue.","היא פותחת את הדלת ומסתכלת ברחוב."],["« Max ! Où es-tu ? »","״מקס! איפה אתה?״"],["À la boulangerie, la dame rit.","במאפייה, הגברת צוחקת."],["Max est devant elle. Il mange du pain !","מקס עומד מולה. הוא אוכל לחם!"],["Marie est contente. Elle paye le pain et ils rentrent à la maison.","מארי מרוצה. היא משלמת על הלחם והם חוזרים הביתה."]],"g":[["la dame","הגברת"],["elle rit","היא צוחקת"],["devant","מול"],["ils rentrent","הם חוזרים הביתה"]],"q":[["איפה מארי מחפשת קודם?","במטבח","בפארק","בגינה"],["איפה מקס נמצא?","במאפייה","מתחת לשולחן","ברחוב ליד התחנה"],["מה מקס עושה?","אוכל לחם","ישן","שותה מים"]]},
+{"l":2,"f":"La pluie à la plage","h":"גשם בחוף","s":[["Samedi, Nina et David vont à la plage.","בשבת נינה ודוד הולכים לחוף."],["Il fait beau et la mer est bleue.","מזג האוויר יפה והים כחול."],["Nina lit un livre. David dort au soleil.","נינה קוראת ספר. דוד ישן בשמש."],["Le vent arrive et le ciel est noir.","הרוח מגיעה והשמיים שחורים."],["Il pleut ! David cherche son pantalon.","יורד גשם! דוד מחפש את המכנסיים שלו."],["Ils prennent le sac et ils vont au restaurant.","הם לוקחים את התיק והולכים למסעדה."],["Ils boivent un thé chaud.","הם שותים תה חם."],["« La plage est belle, dit Nina, mais le restaurant aussi ! »","״החוף יפה״, אומרת נינה, ״אבל גם המסעדה!״"]],"g":[["ils vont","הם הולכים"],["le ciel","השמיים"],["ils boivent","הם שותים"],["aussi","גם"]],"q":[["מה נינה עושה בחוף?","קוראת ספר","ישנה","שוחה בים"],["מה דוד מחפש?","את המכנסיים","את הספר","את התיק"],["מה הם שותים?","תה חם","מיץ","יין"]]},
+{"l":2,"f":"La robe rouge","h":"השמלה האדומה","s":[["Sarah cherche une robe pour une fête.","שרה מחפשת שמלה למסיבה."],["Dans le magasin, elle voit une belle robe rouge.","בחנות היא רואה שמלה אדומה יפה."],["« Quel est le prix ? » demande Sarah.","״מה המחיר?״ שואלת שרה."],["« Quatre-vingts euros. » C’est trop cher.","״שמונים אירו.״ זה יקר מדי."],["Elle regarde une robe verte, mais elle est trop petite.","היא מסתכלת על שמלה ירוקה, אבל היא קטנה מדי."],["La vendeuse dit : « Aujourd’hui, la robe rouge est à quarante euros. »","המוכרת אומרת: ״היום השמלה האדומה בארבעים אירו.״"],["« C’est vrai ? Je la prends ! »","״באמת? אני לוקחת אותה!״"],["Sarah paye par carte. Elle est très contente.","שרה משלמת בכרטיס. היא מרוצה מאוד."]],"g":[["une fête","מסיבה"],["la vendeuse","המוכרת"],["c’est vrai ?","באמת?"]],"q":[["למה שרה צריכה שמלה?","למסיבה","לעבודה","לטיול"],["מה הבעיה בשמלה הירוקה?","היא קטנה מדי","היא יקרה מדי","היא ישנה"],["כמה שרה משלמת?","ארבעים אירו","שמונים אירו","עשרים אירו"]]},
+{"l":3,"f":"Le parapluie jaune","h":"המטרייה הצהובה","s":[["Chaque matin, Monsieur Blanc prend le bus avec son parapluie jaune.","כל בוקר מר בלאן נוסע באוטובוס עם המטרייה הצהובה שלו."],["Ses collègues rient, parce qu’il ne pleut jamais.","העמיתים שלו צוחקים, כי אף פעם לא יורד גשם."],["« On ne sait jamais », répond-il toujours.","״אי אפשר לדעת״, הוא תמיד עונה."],["Un jour d’octobre, il oublie le parapluie dans le bus.","יום אחד באוקטובר הוא שוכח את המטרייה באוטובוס."],["L’après-midi, un grand orage arrive sur la ville.","אחר הצהריים מגיעה לעיר סופה גדולה."],["Monsieur Blanc attend devant le bureau, triste et sans parapluie.","מר בלאן מחכה מול המשרד, עצוב ובלי מטרייה."],["Une jeune femme marche vers lui avec un parapluie jaune.","אישה צעירה הולכת לקראתו עם מטרייה צהובה."],["« Bonjour, je crois que c’est à vous. Il était dans le bus. »","״שלום, אני חושבת שזה שלך. היא הייתה באוטובוס.״"],["« Merci beaucoup ! Où allez-vous ? »","״תודה רבה! לאן את הולכת?״"],["Ils marchent ensemble sous la pluie, et personne ne rit.","הם הולכים יחד בגשם, ואף אחד לא צוחק."]],"g":[["chaque","כל"],["l’après-midi","אחר הצהריים"],["vers","לעבר"],["il était","הוא היה"],["ensemble","יחד"],["personne","אף אחד"]],"q":[["למה העמיתים צוחקים?","כי אף פעם לא יורד גשם","כי המטרייה קטנה","כי הוא מאחר"],["איפה הוא שוכח את המטרייה?","באוטובוס","במשרד","במסעדה"],["מי מחזיר אותה?","אישה צעירה","נהג האוטובוס","עמית לעבודה"]]},
+{"l":3,"f":"La soupe de grand-mère","h":"המרק של סבתא","s":[["Le dimanche, Hugo va chez sa grand-mère, dans un petit village.","בימי ראשון הוגו נוסע לסבתא שלו, בכפר קטן."],["Elle cuisine la meilleure soupe du village.","היא מבשלת את המרק הכי טוב בכפר."],["« Quel est ton secret ? » demande Hugo.","״מה הסוד שלך?״ שואל הוגו."],["« Des carottes, des pommes de terre, un oignon, et autre chose », dit-elle.","״גזר, תפוחי אדמה, בצל, ועוד משהו״, היא אומרת."],["Hugo regarde dans le réfrigérateur et derrière la porte.","הוגו מסתכל במקרר ומאחורי הדלת."],["Il trouve du miel. « C’est ça ? » « Non ! »","הוא מוצא דבש. ״זה זה?״ ״לא!״"],["Il trouve un citron. « C’est ça ? » « Encore non ! »","הוא מוצא לימון. ״זה זה?״ ״שוב לא!״"],["Enfin, sa grand-mère met deux assiettes sur la table.","לבסוף סבתא שלו שמה שתי צלחות על השולחן."],["« Le secret, c’est de manger ensemble. »","״הסוד הוא לאכול ביחד.״"],["Hugo sourit et demande encore un peu de soupe.","הוגו מחייך ומבקש עוד קצת מרק."]],"g":[["la meilleure","הכי טובה"],["le secret","הסוד"],["autre chose","משהו אחר"],["enfin","לבסוף"],["elle met","היא שמה"],["il sourit","הוא מחייך"]],"q":[["מתי הוגו נוסע לסבתא?","ביום ראשון","ביום שישי","בקיץ"],["מה הוא מוצא?","דבש ולימון","בצל וגזר","לחם וגבינה"],["מה הסוד של המרק?","לאכול ביחד","הדבש","הלימון"]]},
+{"l":3,"f":"Le mauvais train","h":"הרכבת הלא נכונה","s":[["Daniel est étudiant. Il est en vacances en France.","דניאל סטודנט. הוא בחופשה בצרפת."],["À la gare, il court et il monte dans un train.","בתחנה הוא רץ ועולה על רכבת."],["Il veut aller à Lyon, mais le train va à Marseille !","הוא רוצה לנסוע לליון, אבל הרכבת נוסעת למרסיי!"],["« Ce n’est pas grave, dit une vieille dame. Marseille est une belle ville. »","״לא נורא״, אומרת גברת זקנה. ״מרסיי היא עיר יפה.״"],["Elle lui donne une pêche et parle de la mer.","היא נותנת לו אפרסק ומדברת על הים."],["Trois heures après, Daniel descend du train.","אחרי שלוש שעות דניאל יורד מהרכבת."],["Il voit le soleil, les bateaux et le vieux port.","הוא רואה את השמש, את הסירות ואת הנמל הישן."],["Il appelle son ami : « Je suis à Marseille ! »","הוא מתקשר לחבר שלו: ״אני במרסיי!״"],["« Mais pourquoi ? » « C’est une erreur, et je suis très heureux ! »","״אבל למה?״ ״זאת טעות, ואני מאושר מאוד!״"],["Aujourd’hui, Daniel habite à Marseille.","היום דניאל גר במרסיי."]],"g":[["ce n’est pas grave","לא נורא"],["la dame","הגברת"],["le port","הנמל"],["une erreur","טעות"]],"q":[["לאן דניאל רצה לנסוע?","לליון","לפריז","למרסיי"],["מה הגברת נותנת לו?","אפרסק","כרטיס","ספר"],["איפה דניאל גר היום?","במרסיי","בליון","בפריז"]]}];
+const A=[];T.forEach((t,ti)=>{let s=0;t[2].split('\n').forEach(l=>{if(l==='--'){s=1;return}const[f,r,h,l2]=l.split('|');A.push({f,r,h,l:+l2||1,s,t:ti,i:A.length})})});
 A.find(x=>x.f.startsWith('Je suis végét')).r='ז׳ה סוּאי וֶז׳ֶטאריֶין (נ׳: וֶז׳ֶטאריֶן)';
 const $=i=>document.getElementById(i),KEY='sihon-fr';
-let fav=new Set,S={tab:'book',t:0,slow:false,mode:'fr',q:'',z:null};
-try{const d=JSON.parse(localStorage[KEY]||'{}');fav=new Set(d.fav||[]);S.t=T[d.t]?d.t:0}catch(e){}
-const save=()=>{try{localStorage[KEY]=JSON.stringify({fav:[...fav],t:S.t})}catch(e){}};
+let fav=new Set,W={},D={},R={},S={tab:'book',t:0,lv:1,mix:false,rev:false,rt:'19:00',ask:false,st:-1,tr:false,op:{},an:{},slow:false,mode:'fr',q:'',z:null};
+try{const d=JSON.parse(localStorage[KEY]||'{}');fav=new Set(d.fav||[]);W=d.w||{};R=d.r||{};D=d.d||{};S.lv=[1,2,3].includes(d.lv)?d.lv:1;S.t=T[d.t]?d.t:0;if(/^\d\d:\d\d$/.test(d.rt))S.rt=d.rt}catch(e){}
+const save=()=>{try{localStorage[KEY]=JSON.stringify({fav:[...fav],t:S.t,lv:S.lv,rt:S.rt,r:R,w:W,d:D})}catch(e){}};
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>';
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 3 2.700 5.800 6.300.7-4.700 4.300 1.300 6.200-5.600-3.200L6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg>';
 const slug=f=>f.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-let snd=null,clips=null;
-const load=()=>clips||(clips=fetch('audio.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{clips=null;throw e}));
-load().catch(()=>{});
-const say=async x=>{
+let snd=null;const clips={};
+const load=l=>clips[l]||(clips[l]=fetch(['','audio.json','audio-250.json','audio-500.json','audio-stories.json'][l]).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete clips[l];throw e}));
+const pre=()=>{for(let l=1;l<=S.lv;l++)load(l).catch(()=>{})};
+let run=0;
+const say=x=>{run++;mark(-1);return play(x.l,slug(x.f))};
+const mark=j=>document.querySelectorAll('.ln').forEach((e,i)=>e.classList.toggle('on',i===j));
+const line=j=>{run++;mark(j);return play(4,S.st+'-'+j)};
+const stop=()=>{run++;if(snd)snd.pause();mark(-1)};
+async function all(){const me=++run,n=ST[S.st].s.length;for(let j=0;j<n&&me===run;j++){mark(j);if(!await play(4,S.st+'-'+j))break}if(me===run){run++;mark(-1);if(S.tab==='story')story()}}
+const play=async(l,k)=>{
   if(snd)snd.pause();
   const a=snd=new Audio(),m=$('msg');m.hidden=true;
   try{
-  const c=await load();if(a!==snd)return;
-  a.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(c[slug(x.f)]),k=>k.charCodeAt(0))],{type:'audio/mpeg'}));
-  a.onended=()=>URL.revokeObjectURL(a.src);
+  const c=await load(l);if(a!==snd)return false;
+  a.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(c[k]),v=>v.charCodeAt(0))],{type:'audio/mpeg'}));
+  const end=new Promise(z=>{a.onended=()=>{URL.revokeObjectURL(a.src);z(true)};a.onpause=()=>{if(!a.ended)z(false)};a.onerror=()=>z(false)});
   a.defaultPlaybackRate=a.playbackRate=S.slow?.7:1;a.preservesPitch=true;
-  await a.play();
-  }catch(e){if(a!==snd||e.name==='AbortError')return;m.textContent=e.name==='NotAllowedError'?'הדפדפן חסם את ההשמעה. לחצו שוב על הרמקול.':'ההקלטה לא נטענה. בדקו את החיבור לאינטרנט ולחצו שוב.';m.hidden=false}
+  await a.play();return await end;
+  }catch(e){if(a!==snd||e.name==='AbortError')return false;m.textContent=e.name==='NotAllowedError'?'הדפדפן חסם את ההשמעה. לחצו שוב על הרמקול.':'ההקלטה לא נטענה. בדקו את החיבור לאינטרנט ולחצו שוב.';m.hidden=false;return false}
 };
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g,'').replace(/’/g,"'").replace(/œ/g,'oe');
 const row=x=>`<div class="row"><button class="play" data-p="${x.i}" aria-label="השמעה: ${x.h}">${PLAY}</button><div><p class="f" lang="fr">${x.f}</p><p>${x.h}</p><p class="tr">${x.r}</p></div><button class="star" data-s="${x.i}" aria-pressed="${fav.has(x.f)}" aria-label="שמירה: ${x.h}">${STAR}</button></div>`;
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function start(ids){S.z={ids:ids||shuf(A.filter(x=>x.t===S.t)).slice(0,10).map(x=>x.i),n:0,ok:0,bad:[],pick:null,opt:[]};deal()}
+const inl=x=>x.l<=S.lv,has=t=>A.some(x=>x.t===t&&inl(x)),known=x=>(W[x.f]||[])[3]>=2;
+const GAP=[1,3,7,30];
+const day=(n=0)=>{const d=new Date;d.setDate(d.getDate()-n);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('-')};
+// W[f] = [answers, correct, streak, box 0-4, next review day]
+for(const k in W){const w=W[k];if(w.length<5){w[3]=w[2]?1:0;w[4]=day()}}
+const due=x=>{const w=W[x.f];return !!w&&w[4]<=day()},dues=()=>A.filter(due);
+const log=(x,ok)=>{const w=W[x.f]||(W[x.f]=[0,0,0,0,day()]),d=D[day()]||(D[day()]=[0,0]);w[0]++;d[0]++;
+  if(ok){w[1]++;w[2]++;d[1]++;if(w[4]<=day()){w[3]=Math.min(4,w[3]+1);w[4]=day(-GAP[w[3]-1])}}
+  else{w[2]=0;w[3]=0;w[4]=day()}save()};
+const hard=()=>A.filter(x=>W[x.f]&&!known(x)&&W[x.f][1]<W[x.f][0]).sort((a,b)=>W[a.f][1]/W[a.f][0]-W[b.f][1]/W[b.f][0]);
+const rank=x=>due(x)?0:W[x.f]?2+W[x.f][3]:1;
+function start(ids){S.z={ids:ids||shuf(S.rev?dues():A.filter(x=>inl(x)&&(S.mix||x.t===S.t))).sort((a,b)=>rank(a)-rank(b)).slice(0,10).map(x=>x.i),n:0,ok:0,bad:[],pick:null,opt:[]};deal()}
 function deal(){const z=S.z,x=A[z.ids[z.n]];if(!x)return;
-  z.pick=null;const pool=A.filter(y=>y.t===x.t&&y.i!==x.i);
+  z.pick=null;const pool=A.filter(y=>y.t===x.t&&y.h!==x.h&&y.l<=Math.max(S.lv,x.l));
   z.opt=shuf([x,...shuf(pool.filter(y=>y.s===x.s)).concat(shuf(pool.filter(y=>y.s!==x.s))).slice(0,3)]).map(y=>y.i)}
 function quiz(){
-  $('modes').innerHTML=[['fr','מצרפתית לעברית'],['he','מעברית לצרפתית'],['ear','לפי שמיעה']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('');
+  $('modes').innerHTML=[['fr','מצרפתית לעברית'],['he','מעברית לצרפתית'],['ear','לפי שמיעה']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')+`<button data-x="1" aria-pressed="${S.mix&&!S.rev}">כל הנושאים יחד</button>`;
   if(!S.z)start();
+  const nd=dues().length,nx=Object.values(W).map(w=>w[4]).filter(v=>v>day()).sort()[0];
+  $('rev').innerHTML=nd?`<button class="next" data-a="rev" ${S.rev?'hidden':''}>היום לחזרה: ${nd}</button>`:nx?`<p class="hint">אין מה לחזור עליו היום. החזרה הבאה: ${nx===day(-1)?'מחר':nx.split('-').reverse().slice(0,2).map(Number).join('.')}</p>`:'';
   const z=S.z,x=A[z.ids[z.n]];
-  if(!x){$('qz').innerHTML=`<div class="ask"><strong>${z.ok} מתוך ${z.ids.length} נכונות</strong><p>${z.bad.length?'כדאי לחזור על מה שהתפספס.':'הכול נכון. אפשר לעבור לנושא הבא.'}</p></div>${z.bad.length?'<button class="next" data-a="again">תרגול הטעויות</button>':''}<button class="next" data-a="new">סבב חדש</button>`;return}
+  if(!x){$('qz').innerHTML=`<div class="ask"><strong>${z.ok} מתוך ${z.ids.length} נכונות</strong><p>${z.bad.length?'כדאי לחזור על מה שהתפספס.':S.rev&&!nd?'סיימת את החזרה להיום.':'הכול נכון. אפשר לעבור לנושא הבא.'}</p></div>${z.bad.length?'<button class="next" data-a="again">תרגול הטעויות</button>':''}<button class="next" data-a="new">${S.rev&&nd?'המשך החזרה':S.rev?'תרגול חופשי':'סבב חדש'}</button>`;return}
   const done=z.pick!==null,he=S.mode==='he',fr=y=>`<span lang="fr">${y.f}</span>`;
   $('qz').innerHTML=`<div class="bar"><i style="width:${z.n/z.ids.length*100}%"></i></div><div class="ask">${S.mode==='ear'&&!done?'<strong>מה שמעת?</strong>':he?`<strong>${x.h}</strong>`:`<strong lang="fr">${x.f}</strong>`}${done?`<span class="tr">${x.r}</span>`:''}${he&&!done?'':`<button class="play" data-p="${x.i}" aria-label="השמעה">${PLAY}</button>`}</div><div class="opts">${z.opt.map(i=>`<button data-o="${i}" ${done?'disabled':''} class="${done?i===x.i?'ok':i===z.pick?'no':'':''}">${he?fr(A[i]):A[i].h}</button>`).join('')}</div>${done?'<button class="next" data-a="next">הבא</button>':''}`;
 }
+let playing=false;
+function story(){
+  const o=ST[S.st];playing=false;
+  if(!o){$('story').innerHTML=[3,2,1].filter(l=>l<=S.lv).map(l=>`<h2>רמת ${[,100,250,500][l]} מילים</h2>`+ST.map((o,i)=>o.l===l?`<button class="bk" data-b="${i}"><b lang="fr">${o.f}</b><span>${o.h}</span><em>${o.f in R?R[o.f]+' מתוך '+o.q.length:''}</em></button>`:'').join('')).join('')+(S.lv<3?'<p class="hint">ברמה גבוהה יותר ייפתחו סיפורים נוספים.</p>':'');return}
+  const dn=o.q.every((q,i)=>S.an[i]!=null),ok=o.q.filter((q,i)=>S.an[i]===1).length;
+  $('story').innerHTML=`<div class="sb"><button data-b="-1">כל הסיפורים</button><button data-k="all">השמעת הסיפור</button><button data-k="slow" aria-pressed="${S.slow}">לאט</button><button data-k="tr" aria-pressed="${S.tr}">הצגת תרגום</button></div>
+  ${o.s.map((p,j)=>`<div class="ln"><button class="play" data-n="${j}" aria-label="השמעת משפט ${j+1}">${PLAY}</button><div><p class="f" lang="fr">${p[0]}</p>${p[2]?`<p class="tr">${p[2]}</p>`:''}${S.tr||S.op[j]?`<p>${p[1]}</p>`:`<button class="he" data-h="${j}">תרגום</button>`}</div></div>`).join('')}
+  <h2>מילים חדשות</h2><dl class="gl">${o.g.map(g=>`<div><dt lang="fr">${g[0]}</dt><dd>${g[1]}</dd></div>`).join('')}</dl>
+  <h2>הבנת את הסיפור?</h2>${o.q.map((q,i)=>{const a=S.an[i],k=(S.st+i*2)%3;return`<p class="qq">${q[0]}</p><div class="opts">${[0,1,2].map(v=>(v+k)%3+1).map(v=>`<button data-q="${i}" data-v="${v}" ${a!=null?'disabled':''} class="${a!=null?v===1?'ok':v===a?'no':'':''}">${q[v]}</button>`).join('')}</div>`}).join('')}
+  ${dn?`<h2>${ok} מתוך ${o.q.length} נכונות</h2><button class="next" data-k="redo">לענות שוב</button><button class="next" data-b="-1">לסיפור אחר</button>`:''}`;
+}
+const FR=(()=>{try{return window.top!==window}catch(e){return true}})();
+function links(){
+  const [h,m]=S.rt.split(':').map(Number),p=v=>String(v).padStart(2,'0'),b=new Date;b.setHours(h,m,0,0);if(b<new Date)b.setDate(b.getDate()+1);
+  const e=new Date(+b+9e5),f=d=>''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(d.getHours())+p(d.getMinutes())+'00';
+  const u=FR?'':location.origin+location.pathname,tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem',t='זמן לתרגל צרפתית';
+  $('gc').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:t,details:u,dates:f(b)+'/'+f(e),ctz:tz,recur:'RRULE:FREQ=DAILY'});
+  if($('ic'))$('ic').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sihon//HE','BEGIN:VEVENT','UID:sihon-daily@sihon','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(b),'DTEND:'+f(e),'RRULE:FREQ=DAILY','SUMMARY:'+t,...(u?['URL:'+u]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n'));
+}
+function stat(){
+  const ws=A.filter(x=>!x.s&&inl(x)),k=ws.filter(known).length;
+  let n=0,ok=0;for(const v of Object.values(D)){n+=v[0];ok+=v[1]}
+  let run=0,i=D[day()]?0:1;while(D[day(i)]){run++;i++}
+  const wk=[6,5,4,3,2,1,0].map(j=>{const d=new Date;d.setDate(d.getDate()-j);return[(D[day(j)]||[0])[0],'אבגדהוש'[d.getDay()]]}),mx=Math.max(1,...wk.map(v=>v[0]));
+  const tp=T.map((t,i)=>{let a=0,b=0;A.forEach(x=>{const w=W[x.f];if(x.t===i&&w){a+=w[0];b+=w[1]}});return[t[0],a,b]}).filter(v=>v[1]).sort((p,q)=>p[2]/p[1]-q[2]/q[1]);
+  const hd=hard();
+  $('stat').innerHTML=`<h2>${k} מתוך ${ws.length} מילים ברמה הזאת כבר בזיכרון</h2><div class="bar"><i style="width:${k/ws.length*100}%"></i></div><p class="hint">מילה נחשבת כזכורה אחרי הצלחה בשני ימי חזרה שונים. טעות מחזירה אותה להתחלה.</p>
+  <div class="big"><div><b>${run}</b><span>ימים ברצף</span></div><div><b>${n}</b><span>תשובות</span></div><div><b>${n?Math.round(ok/n*100)+'%':'–'}</b><span>נכונות</span></div></div>
+  ${dues().length?`<button class="next" data-a="rev" data-t="quiz">היום לחזרה: ${dues().length}</button>`:''}
+  ${n?`<h2>מתי המילים והמשפטים חוזרים</h2>${['טעויות, לחזרה מיידית','אחרי יום','אחרי 3 ימים','אחרי שבוע','אחרי חודש'].map((t,i)=>{const c=Object.values(W).filter(w=>w[3]===i).length;return`<div class="tp"><span>${t}</span><span>${c}</span><div class="bar"><i style="width:${c/Object.keys(W).length*100}%"></i></div></div>`}).join('')}<h2>תשובות בשבוע האחרון</h2><div class="days">${wk.map(v=>`<div>${v[0]||''}<i style="height:${v[0]/mx*96}px"></i>${v[1]}</div>`).join('')}</div>
+  ${hd.length?`<h2>כדאי לחזור על אלה</h2><button class="next" data-a="hard">תרגול המילים הקשות</button>${hd.slice(0,8).map(row).join('')}`:''}
+  <h2>הצלחה לפי נושא</h2>${tp.map(v=>`<div class="tp"><span>${v[0]}</span><span>${v[2]} מתוך ${v[1]}</span><div class="bar"><i style="width:${v[2]/v[1]*100}%"></i></div></div>`).join('')}
+  <button class="reset" data-a="${S.ask?'wipe':'ask'}">${S.ask?'למחוק הכול? לחיצה נוספת תאשר':'איפוס הסטטיסטיקה'}</button>`:'<p class="none">עוד אין נתונים. אחרי סבב תרגול אחד יופיעו כאן אחוזי ההצלחה והמילים שכדאי לחזור עליהן.</p><button class="next" data-t="quiz">להתחיל לתרגל</button>'}
+  <h2>תזכורת יומית</h2><p class="hint">התזכורת נשמרת ביומן שלך וחוזרת כל יום בשעה שבחרת.</p><div class="rem"><input type="time" id="rt" value="${S.rt}" aria-label="שעת התזכורת"><a id="gc" target="_blank" rel="noopener">הוספה ל-Google Calendar</a>${FR?'':'<a id="ic" download="sihon.ics">הוספה ליומן של iPhone או Outlook</a>'}</div>`;
+  links();
+}
 function draw(){
+  if(!has(S.t))S.t=0;
+  if(!S.z&&S.rev&&!dues().length)S.rev=false;
+  const statOn=S.tab==='stat',so=S.tab==='story',bk=so&&ST[S.st];
   const quizOn=S.tab==='quiz',favOn=S.tab==='fav',q=norm(S.q.trim());
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tab));
-  $('sfr').textContent=favOn?'Mes favoris':T[S.t][1];$('she').textContent=favOn?'המילים והמשפטים ששמרת':T[S.t][0];
-  $('topics').hidden=favOn;$('tools').hidden=quizOn;$('list').hidden=quizOn;$('quiz').hidden=!quizOn;
-  document.querySelectorAll('#topics button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.t));
+  const rv=quizOn&&S.rev,mx=quizOn&&S.mix&&!rv;$('sfr').textContent=statOn?'Mes progrès':so?bk?bk.f:'Histoires':favOn?'Mes favoris':rv?'Révision du jour':mx?'Toutes les rues':T[S.t][1];$('she').textContent=statOn?'ההתקדמות שלך':so?bk?bk.h:'סיפורים קצרים לקריאה ולהאזנה':favOn?'המילים והמשפטים ששמרת':rv?'חזרה יומית':mx?'כל הנושאים יחד':T[S.t][0];
+  document.querySelectorAll('#lv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.lv));
+  $('topics').hidden=favOn||statOn||mx||so;$('tools').hidden=quizOn||statOn||so;$('list').hidden=quizOn||statOn||so;$('story').hidden=!so;$('stat').hidden=!statOn;$('quiz').hidden=!quizOn;
+  document.querySelectorAll('#topics button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===S.t);b.hidden=!has(i)});
   $('slow').setAttribute('aria-pressed',S.slow);
-  if(quizOn)return quiz();
-  const r=A.filter(x=>(favOn?fav.has(x.f):q||x.t===S.t)&&(!q||norm(x.f+' '+x.h).includes(q)));
+  if(so)return story();if(statOn)return stat();if(quizOn)return quiz();
+  const r=A.filter(x=>(favOn?fav.has(x.f):q||x.t===S.t&&inl(x))&&(!q||norm(x.f+' '+x.h).includes(q)));
   $('list').innerHTML=r.length?['מילים','משפטים'].map((n,s)=>{const g=r.filter(x=>x.s===s);return g.length?`<h2>${n}</h2>`+g.map(row).join(''):''}).join(''):`<p class="none">${q?'לא נמצאו תוצאות. נסו מילה אחרת.':'עוד לא שמרת כלום. לחיצה על הכוכב ליד מילה או משפט תוסיף אותם לכאן.'}</p>`;
 }
 $('topics').innerHTML=T.map((t,i)=>`<button data-c="${i}">${t[0]}</button>`).join('');
 $('q').addEventListener('input',e=>{S.q=e.target.value;draw()});
+document.addEventListener('change',e=>{if(e.target.id==='rt'&&e.target.value){S.rt=e.target.value;save();links()}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,z=S.z;
   if(d.p){say(A[d.p]);return}
   if(d.s){const f=A[d.s].f;fav.has(f)?fav.delete(f):fav.add(f);save();if(S.tab==='fav')draw();else b.setAttribute('aria-pressed',fav.has(f));return}
-  if(d.t)S.tab=d.t;
-  else if(d.c){S.t=+d.c;S.q=$('q').value='';S.z=null;save()}
+  if(d.n){line(+d.n);return}
+  if(d.h){S.op[d.h]=true;b.outerHTML=`<p>${ST[S.st].s[d.h][1]}</p>`;return}
+  if(d.k==='all'){if(playing){stop();playing=false;b.textContent='השמעת הסיפור'}else{all();playing=true;b.textContent='עצירה'}return}
+  if(d.q){S.an[d.q]=+d.v;const o=ST[S.st];if(o.q.every((q,i)=>S.an[i]!=null)){R[o.f]=Math.max(R[o.f]||0,o.q.filter((q,i)=>S.an[i]===1).length);save()}story();return}
+  if(d.k==='slow'){S.slow=!S.slow;b.setAttribute('aria-pressed',S.slow);return}
+  if(d.k==='tr')S.tr=!S.tr;
+  if(d.k==='redo')S.an={};
+  if(d.b){S.st=+d.b;S.op={};S.an={};if(S.st>=0)load(4).catch(()=>{});scrollTo(0,0)}
+  if(S.tab==='story')stop();
+  if(d.a!=='ask')S.ask=false;
+  if(d.t){if(d.t==='story')S.st=-1;S.tab=d.t;if(d.a==='rev'){S.rev=true;S.z=null}}
+  else if(d.l){S.lv=+d.l;if(ST[S.st]&&ST[S.st].l>S.lv)S.st=-1;S.z=null;save();pre()}
+  else if(d.x){S.mix=S.rev||!S.mix;S.rev=false;S.z=null}
+  else if(d.a==='ask')S.ask=true;
+  else if(d.a==='wipe'){W={};D={};R={};save()}
+  else if(d.a==='hard'){S.rev=false;start(shuf(hard().slice(0,10).map(x=>x.i)));S.tab='quiz'}
+  else if(d.c){S.rev=false;S.t=+d.c;S.q=$('q').value='';S.z=null;save()}
   else if(b.id==='slow')S.slow=!S.slow;
   else if(d.m){S.mode=d.m;S.z=null}
-  else if(d.o){z.pick=+d.o;const x=z.ids[z.n];z.pick===x?z.ok++:z.bad.push(x);if(S.mode==='he')say(A[x])}
+  else if(d.o){z.pick=+d.o;const x=z.ids[z.n];z.pick===x?z.ok++:z.bad.push(x);log(A[x],z.pick===x);if(S.mode==='he')say(A[x])}
   else if(d.a==='next'){z.n++;deal()}
-  else if(d.a==='new')start();
+  else if(d.a==='new')S.z=null;
+  else if(d.a==='rev'){S.rev=true;S.z=null}
   else if(d.a==='again')start(shuf(z.bad));
   draw();
-  if(S.tab==='quiz'&&S.mode==='ear'&&(d.m||d.a||d.t)&&S.z.pick===null&&A[S.z.ids[S.z.n]])say(A[S.z.ids[S.z.n]]);
+  if(S.tab==='quiz'&&S.mode==='ear'&&S.z&&(d.m||d.a||d.t||d.l||d.c||d.x)&&S.z.pick===null&&A[S.z.ids[S.z.n]])say(A[S.z.ids[S.z.n]]);
 });
-addEventListener('claude:export',e=>e.detail.setRows('#list',A.map(x=>({'נושא':T[x.t][0],'צרפתית':x.f,'תעתיק':x.r,'עברית':x.h,'שמור':fav.has(x.f)?'כן':''}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',A.map(x=>({'נושא':T[x.t][0],'צרפתית':x.f,'תעתיק':x.r,'עברית':x.h,'רמה':[,100,250,500][x.l],'נכונות':(W[x.f]||[0,0])[1],'תשובות':(W[x.f]||[0])[0],'שמור':fav.has(x.f)?'כן':''}))));
 const h=window.claude?.hot;h?.snapshot?.(()=>S);
-const boot=d=>{if(d&&d.tab)S={...S,...d};$('q').value=S.q;draw()};
+const boot=d=>{if(d&&d.tab)S={...S,...d};$('q').value=S.q;pre();draw()};
 h?.ready?h.ready(boot):boot(h?.data);
 }
 </script></body></html>
