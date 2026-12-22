@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>שיחון צרפתי</title>
+<meta name="claude:search" content="שיחון צרפתי-עברי לטלפון: מילים ומשפטים לפי נושאים, עם תעתיק בעברית, השמעה, חיפוש, שמירת מועדפים ותרגול. French-Hebrew phrasebook and vocabulary trainer with a quiz, styled like a blue enamel Paris street sign.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1430);--ink:light-dark(#10204d,#eef2ff);--soft:light-dark(#4a5677,#b3bfe0);--line:light-dark(#d5dbec,#26356a);--blue:light-dark(#123a9c,#1c46b0);--link:light-dark(#123a9c,#a9c0ff);--green:#0d6b46;--red:light-dark(#c8102e,#ff7f8e);--field:light-dark(#eef1fa,#142250)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+[lang=fr]{direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:light-dark(#e6d9bf,#2b2a35);padding-block:18px 24px;background-image:linear-gradient(#0002 2px,transparent 2px),linear-gradient(90deg,#0001 2px,transparent 2px);background-size:100% 46px,92px 46px}
+h1{font-size:18px;font-weight:700;margin:0 0 14px;color:light-dark(#3b2f18,#f3ead8)}
+.sign{background:linear-gradient(170deg,#1f4fc0,#0e2f86);color:#fff;border:9px solid var(--green);border-radius:6px;box-shadow:inset 0 0 0 3px #fff,0 6px 0 #0003;text-align:center;padding:20px 26px 18px;position:relative}
+.sign::before,.sign::after{content:"";position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:#dfe6f7;box-shadow:inset -2px -2px 2px #0006}
+.sign::before{left:10px}.sign::after{right:10px}
+.sign b{display:block;font:800 clamp(30px,9vw,50px)/1.1 Overpass,Arial,sans-serif}
+.sign span{font-size:18px}
+</style>
+<header><div class="w"><h1>שיחון צרפתי</h1><div class="sign"><b lang="fr" id="sfr">Rue Bonjour</b><span id="she">ברכות והיכרות</span></div></div></header>
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--blue);color:#fff}
+nav .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav button{min-height:52px;font-weight:500;border-bottom:4px solid transparent}
+nav [aria-pressed=true]{border-color:#fff;font-weight:700}
+#topics{display:flex;gap:8px;overflow-x:auto;padding-block:14px 6px}
+#topics button,.modes button{flex:none;padding:0 16px;border-radius:6px;background:var(--field)}
+#topics [aria-pressed=true],.modes [aria-pressed=true]{background:var(--blue);color:#fff}
+.tools{display:flex;gap:10px;padding-block:8px}
+.tools input{flex:1;height:48px;padding:0 14px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+.tools button{padding:0 14px;border:1px solid var(--line);border-radius:6px}
+.tools [aria-pressed=true]{background:var(--green);color:#fff}
+h2{font-size:20px;margin:22px 0 4px}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+.row p{margin:0}.row .f{font:600 20px/1.3 Overpass,Arial,sans-serif;text-align:right}
+.tr{color:var(--soft);font-size:15px}.play{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+.star{color:var(--soft)}.star[aria-pressed=true]{color:var(--red)}.star[aria-pressed=true] path{fill:currentColor}
+svg{width:24px;height:24px;display:block;margin:auto}
+#msg{color:var(--red);margin:8px 0}.none{padding:28px 0;color:var(--soft)}
+</style>
+<nav><div class="w" id="tabs"><button data-t="book">שיחון</button><button data-t="quiz">תרגול</button><button data-t="fav">שמורים</button></div></nav>
+<main class="w">
+<div id="topics" aria-label="נושאים"></div>
+<div class="tools" id="tools"><input id="q" type="search" placeholder="חיפוש בעברית או בצרפתית" aria-label="חיפוש"><button id="slow">השמעה איטית</button></div>
+<p id="msg" role="status" hidden></p>
+<div id="list"></div>
+<style>
+.modes{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px}
+.ask{text-align:center;padding:26px 0 18px;min-height:150px}.ask strong{display:block;font-size:30px;line-height:1.25}
+.ask .play{margin:14px auto 0}
+.opts{display:grid;gap:10px}.opts button{min-height:56px;padding:10px 16px;border:2px solid var(--line);border-radius:6px;font-size:18px}
+.opts .ok{background:var(--green);border-color:var(--green);color:#fff}.opts .no{border-color:var(--red);color:var(--red)}
+.bar{height:8px;background:var(--field);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.next{width:100%;margin-top:14px;background:var(--blue);color:#fff;border-radius:6px;font-weight:700;min-height:54px}
+footer{color:var(--soft);font-size:14px;padding-block:32px}
+</style>
+<section id="quiz" hidden><div class="modes" id="modes"></div><div id="qz" aria-live="polite"></div></section>
+<footer>התעתיק בעברית מקורב. ה-r הצרפתית גרונית, ו-u נהגית כמו ״אי״ בשפתיים מעוגלות. כדאי להקשיב ולחזור בקול. ההקלטות הן קול ממוחשב, על בסיס מאגר הקול SIWIS (CC BY 4.0).</footer>
+</main>
+<script>
+{
+const T=[
+["ברכות והיכרות","Rue Bonjour",`Bonjour|בּוֹנז׳וּר|שלום, בוקר טוב
+Bonsoir|בונסוּאר|ערב טוב
+Bonne nuit|בּוֹן נוּאי|לילה טוב
+Salut|סאליוּ|היי (לא רשמי)
+Au revoir|או רֶבוּאר|להתראות
+À bientôt|א בּיֶינטו|נתראה בקרוב
+Merci|מֶרסי|תודה
+Oui / Non|וּוי / נון|כן / לא
+--
+Comment allez-vous ?|קוֹמאן טאלֶה ווּ|מה שלומך? (רשמי)
+Ça va ?|סה וָוה|מה נשמע?
+Ça va bien, merci.|סה וָוה בּיֶין, מֶרסי|הכול טוב, תודה
+Comment vous appelez-vous ?|קוֹמאן ווּזַפְּלֶה ווּ|איך קוראים לך? (רשמי)
+Je m’appelle…|ז׳ה מַפֶּל|קוראים לי…
+Enchanté(e).|אַנשאנטֶה|נעים מאוד
+Je viens d’Israël.|ז׳ה וייֶן דיסראל|אני מישראל
+Bonne journée !|בּוֹן ז׳וּרנֶה|יום טוב!`],
+["משפטי חובה","Rue du Secours",`S’il vous plaît|סיל ווּ פְּלֶה|בבקשה (כשמבקשים)
+De rien|דֶה רייֶן|על לא דבר
+Pardon|פּארדוֹן|סליחה
+Excusez-moi|אֶקסקיוּזֶה מוּאה|סלח לי, סלחי לי
+Peut-être|פֶּטֶטר|אולי
+D’accord|דאקוֹר|בסדר
+--
+Je ne comprends pas.|ז׳ה נֶה קוֹמפְּראן פָּה|אני לא מבין / מבינה
+Je parle un peu français.|ז׳ה פַּרל אֶן פֶּה פראנסֶה|אני מדבר / מדברת קצת צרפתית
+Parlez-vous anglais ?|פַּרלֶה ווּ אַנגלֶה|אתם מדברים אנגלית?
+Pouvez-vous répéter ?|פּוּבֶה ווּ רֶפֶּטֶה|אפשר לחזור על זה?
+Plus lentement, s’il vous plaît.|פְּליוּ לַנטמאן, סיל ווּ פְּלֶה|לאט יותר, בבקשה
+Que veut dire ce mot ?|קֶה וֶוה דיר סֶה מוֹ|מה פירוש המילה הזאת?
+Comment dit-on… en français ?|קוֹמאן דיטוֹן… אַן פראנסֶה|איך אומרים… בצרפתית?
+Je ne sais pas.|ז׳ה נֶה סֶה פָּה|אני לא יודע / יודעת`],
+["מספרים","Rue des Nombres",`Un|אֶן|אחד
+Deux|דֶה|שניים
+Trois|טרוּאה|שלושה
+Quatre|קאטר|ארבעה
+Cinq|סֶנק|חמישה
+Six|סיס|שישה
+Sept|סֶט|שבעה
+Huit|וּאיט|שמונה
+Neuf|נֶף|תשעה
+Dix|דיס|עשרה
+Vingt|וֶון|עשרים
+Cinquante|סֶנקאנט|חמישים
+Cent|סאן|מאה
+Mille|מיל|אלף
+--
+Quel est votre numéro ?|קֶל אֶה ווֹטר נוּמֶרוֹ|מה המספר שלך? (רשמי)
+J’en voudrais deux.|ז׳אן ווּדרֶה דֶה|הייתי רוצה שניים כאלה`],
+["בית קפה ומסעדה","Rue du Café",`Un café|אֶן קאפֶה|קפה (אספרסו)
+Un café au lait|אֶן קאפֶה או לֶה|קפה עם חלב
+L’eau|לוֹ|המים
+Le pain|לֶה פֶּן|הלחם
+Le fromage|לֶה פרוֹמאז׳|הגבינה
+La viande|לה וִיאַנד|הבשר
+Le poisson|לֶה פּוּאסוֹן|הדג
+Les légumes|לֶה לֶגיוּם|הירקות
+Le petit déjeuner|לֶה פֶּטי דֶז׳ֶנֶה|ארוחת הבוקר
+--
+Une table pour deux, s’il vous plaît.|יוּן טאבּל פּוּר דֶה, סיל ווּ פְּלֶה|שולחן לשניים, בבקשה
+La carte, s’il vous plaît.|לה קארט, סיל ווּ פְּלֶה|את התפריט, בבקשה
+Je voudrais un café.|ז׳ה ווּדרֶה אֶן קאפֶה|הייתי רוצה קפה
+Une carafe d’eau, s’il vous plaît.|יוּן קאראף דוֹ, סיל ווּ פְּלֶה|קנקן מי ברז, בבקשה
+Je suis végétarien / végétarienne.|ז׳ה סוּאי וֶז׳ֶטאריֶין / וֶז׳ֶטאריֶין (נ׳: ־יֶן)|אני צמחוני / צמחונית
+Je suis allergique aux noix.|ז׳ה סוּאי אַלֶרז׳יק או נוּאה|יש לי אלרגיה לאגוזים
+C’est délicieux !|סֶה דֶליסיֶה|זה טעים מאוד!
+L’addition, s’il vous plaît.|לאדיסיוֹן, סיל ווּ פְּלֶה|את החשבון, בבקשה`],
+["כיוונים ותחבורה","Rue de la Gare",`La gare|לה גאר|תחנת הרכבת
+Le métro|לֶה מֶטרוֹ|המטרו
+Le train|לֶה טרֶן|הרכבת
+Le billet|לֶה בּיֶיה|הכרטיס
+L’aéroport|לאאֶרוֹפּוֹר|שדה התעופה
+La rue|לה ריוּ|הרחוב
+À gauche|א גוֹש|שמאלה
+À droite|א דרוּאט|ימינה
+Tout droit|טוּ דרוּאה|ישר
+--
+Où est la gare ?|אוּ אֶה לה גאר|איפה תחנת הרכבת?
+Où sont les toilettes ?|אוּ סוֹן לֶה טוּאלֶט|איפה השירותים?
+Un billet pour Paris, s’il vous plaît.|אֶן בּיֶיה פּוּר פּארי, סיל ווּ פְּלֶה|כרטיס לפריז, בבקשה
+À quelle heure part le train ?|א קֶל אֶר פַּאר לֶה טרֶן|באיזו שעה יוצאת הרכבת?
+C’est loin d’ici ?|סֶה לוּאֶן דיסי|זה רחוק מכאן?
+Je suis perdu(e).|ז׳ה סוּאי פֶּרדיוּ|הלכתי לאיבוד
+Arrêtez-vous ici, s’il vous plaît.|אַרֶטֶה ווּ איסי, סיל ווּ פְּלֶה|עצרו כאן, בבקשה`],
+["מלון","Rue de l’Hôtel",`La chambre|לה שאמבּר|החדר
+La clé|לה קלֶה|המפתח
+Le lit|לֶה לי|המיטה
+La douche|לה דוּש|המקלחת
+La serviette|לה סֶרויֶיט|המגבת
+L’ascenseur|לאסאנסֶר|המעלית
+--
+J’ai une réservation.|ז׳ֶה יוּן רֶזֶרבאסיוֹן|יש לי הזמנה
+Avez-vous une chambre libre ?|אַבֶה ווּ יוּן שאמבּר ליבּר|יש לכם חדר פנוי?
+Le petit déjeuner est inclus ?|לֶה פֶּטי דֶז׳ֶנֶה אֶטֶנקליוּ|ארוחת הבוקר כלולה?
+Quel est le code du wifi ?|קֶל אֶה לֶה קוֹד דיוּ ויפי|מה הסיסמה של ה-Wi-Fi?
+La climatisation ne marche pas.|לה קלימאטיזאסיוֹן נֶה מארש פָּה|המזגן לא עובד
+Je voudrais régler la note.|ז׳ה ווּדרֶה רֶגלֶה לה נוֹט|אני רוצה לשלם את החשבון`],
+["קניות","Rue du Marché",`Le magasin|לֶה מאגאזֶן|החנות
+Le marché|לֶה מארשֶה|השוק
+Le prix|לֶה פּרי|המחיר
+L’argent|לארז׳אן|הכסף
+Ouvert|אוּבֶר|פתוח
+Fermé|פֶרמֶה|סגור
+Grand / Petit|גראן / פֶּטי|גדול / קטן
+Cher|שֶר|יקר
+--
+Combien ça coûte ?|קוֹמבּיֶין סה קוּט|כמה זה עולה?
+Je regarde seulement, merci.|ז׳ה רֶגארד סֶלמאן, מֶרסי|אני רק מסתכל / מסתכלת, תודה
+Je peux l’essayer ?|ז׳ה פֶּה לֶסֶיֶיה|אפשר למדוד את זה?
+Avez-vous une taille plus grande ?|אַבֶה ווּ יוּן טאי פְּליוּ גראנד|יש לכם מידה גדולה יותר?
+C’est trop cher.|סֶה טרוֹ שֶר|זה יקר מדי
+Je le prends.|ז׳ה לֶה פּראן|אני לוקח / לוקחת את זה
+Je peux payer par carte ?|ז׳ה פֶּה פֶּיֶה פַּאר קארט|אפשר לשלם בכרטיס?`],
+["זמן וימים","Rue de l’Horloge",`Aujourd’hui|אוֹז׳וּרדוּאי|היום
+Demain|דֶמֶן|מחר
+Hier|אִיֶיר|אתמול
+Maintenant|מֶנטנאן|עכשיו
+Le matin|לֶה מאטֶן|הבוקר
+Le soir|לֶה סוּאר|הערב
+Dimanche|דימאנש|יום ראשון
+Lundi|לֶנדי|יום שני
+Mardi|מארדי|יום שלישי
+Mercredi|מֶרקרֶדי|יום רביעי
+Jeudi|ז׳ֶדי|יום חמישי
+Vendredi|ואנדרֶדי|יום שישי
+Samedi|סאמדי|יום שבת
+--
+Quelle heure est-il ?|קֶל אֶר אֶטיל|מה השעה?
+Il est trois heures.|איל אֶה טרוּאזֶר|השעה שלוש
+Vous ouvrez à quelle heure ?|ווּ אוּברֶה א קֶל אֶר|באיזו שעה אתם פותחים?
+À demain !|א דֶמֶן|נתראה מחר!`],
+["משפחה ואנשים","Rue de la Famille",`La mère|לה מֶר|האימא
+Le père|לֶה פֶּר|האבא
+Le frère|לֶה פרֶר|האח
+La sœur|לה סֶר|האחות
+Le fils|לֶה פיס|הבן
+La fille|לה פִיי|הבת
+Le mari|לֶה מארי|הבעל
+La femme|לה פאם|האישה
+L’ami / L’amie|לאמי|החבר / החברה
+--
+Voici ma famille.|ווּאסי מה פאמי|זאת המשפחה שלי
+J’ai deux enfants.|ז׳ֶה דֶזאנפאן|יש לי שני ילדים
+Quel âge avez-vous ?|קֶל אז׳ אַבֶה ווּ|בן / בת כמה אתם? (רשמי)
+Où habitez-vous ?|אוּ אַבּיטֶה ווּ|איפה אתם גרים?
+J’habite à Tel-Aviv.|ז׳אבּיט א טֶל אביב|אני גר / גרה בתל אביב`],
+["חירום ובריאות","Rue de l’Hôpital",`Au secours !|או סֶקוּר|הצילו!
+L’hôpital|לוֹפּיטאל|בית החולים
+La pharmacie|לה פארמאסי|בית המרקחת
+Le médecin|לֶה מֶדסֶן|הרופא
+La police|לה פּוֹליס|המשטרה
+Le passeport|לֶה פּאספּוֹר|הדרכון
+--
+Appelez une ambulance !|אַפְּלֶה יוּן אמבּיוּלאנס|תזמינו אמבולנס!
+J’ai besoin d’un médecin.|ז׳ֶה בֶּזוּאֶן דֶן מֶדסֶן|אני צריך / צריכה רופא
+J’ai mal ici.|ז׳ֶה מאל איסי|כואב לי כאן
+J’ai perdu mon passeport.|ז׳ֶה פֶּרדיוּ מוֹן פּאספּוֹר|איבדתי את הדרכון
+On m’a volé mon sac.|אוֹן מה ווֹלֶה מוֹן סאק|גנבו לי את התיק
+Pouvez-vous m’aider ?|פּוּבֶה ווּ מֶדֶה|אפשר לעזור לי?`]
+];
+const A=[];T.forEach((t,ti)=>{let s=0;t[2].split('\n').forEach(l=>{if(l==='--'){s=1;return}const[f,r,h]=l.split('|');A.push({f,r,h,s,t:ti,i:A.length})})});
+A.find(x=>x.f.startsWith('Je suis végét')).r='ז׳ה סוּאי וֶז׳ֶטאריֶין (נ׳: וֶז׳ֶטאריֶן)';
+const $=i=>document.getElementById(i),KEY='sihon-fr';
+let fav=new Set,S={tab:'book',t:0,slow:false,mode:'fr',q:'',z:null};
+try{const d=JSON.parse(localStorage[KEY]||'{}');fav=new Set(d.fav||[]);S.t=T[d.t]?d.t:0}catch(e){}
+const save=()=>{try{localStorage[KEY]=JSON.stringify({fav:[...fav],t:S.t})}catch(e){}};
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 3 2.700 5.800 6.300.7-4.700 4.300 1.300 6.200-5.600-3.200L6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg>';
+const slug=f=>f.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let snd=null,clips=null;
+const load=()=>clips||(clips=fetch('audio.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{clips=null;throw e}));
+load().catch(()=>{});
+const say=async x=>{
+  if(snd)snd.pause();
+  const a=snd=new Audio(),m=$('msg');m.hidden=true;
+  try{
+  const c=await load();if(a!==snd)return;
+  a.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(c[slug(x.f)]),k=>k.charCodeAt(0))],{type:'audio/mpeg'}));
+  a.onended=()=>URL.revokeObjectURL(a.src);
+  a.defaultPlaybackRate=a.playbackRate=S.slow?.7:1;a.preservesPitch=true;
+  await a.play();
+  }catch(e){if(a!==snd||e.name==='AbortError')return;m.textContent=e.name==='NotAllowedError'?'הדפדפן חסם את ההשמעה. לחצו שוב על הרמקול.':'ההקלטה לא נטענה. בדקו את החיבור לאינטרנט ולחצו שוב.';m.hidden=false}
+};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g,'').replace(/’/g,"'").replace(/œ/g,'oe');
+const row=x=>`<div class="row"><button class="play" data-p="${x.i}" aria-label="השמעה: ${x.h}">${PLAY}</button><div><p class="f" lang="fr">${x.f}</p><p>${x.h}</p><p class="tr">${x.r}</p></div><button class="star" data-s="${x.i}" aria-pressed="${fav.has(x.f)}" aria-label="שמירה: ${x.h}">${STAR}</button></div>`;
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(ids){S.z={ids:ids||shuf(A.filter(x=>x.t===S.t)).slice(0,10).map(x=>x.i),n:0,ok:0,bad:[],pick:null,opt:[]};deal()}
+function deal(){const z=S.z,x=A[z.ids[z.n]];if(!x)return;
+  z.pick=null;const pool=A.filter(y=>y.t===x.t&&y.i!==x.i);
+  z.opt=shuf([x,...shuf(pool.filter(y=>y.s===x.s)).concat(shuf(pool.filter(y=>y.s!==x.s))).slice(0,3)]).map(y=>y.i)}
+function quiz(){
+  $('modes').innerHTML=[['fr','מצרפתית לעברית'],['he','מעברית לצרפתית'],['ear','לפי שמיעה']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('');
+  if(!S.z)start();
+  const z=S.z,x=A[z.ids[z.n]];
+  if(!x){$('qz').innerHTML=`<div class="ask"><strong>${z.ok} מתוך ${z.ids.length} נכונות</strong><p>${z.bad.length?'כדאי לחזור על מה שהתפספס.':'הכול נכון. אפשר לעבור לנושא הבא.'}</p></div>${z.bad.length?'<button class="next" data-a="again">תרגול הטעויות</button>':''}<button class="next" data-a="new">סבב חדש</button>`;return}
+  const done=z.pick!==null,he=S.mode==='he',fr=y=>`<span lang="fr">${y.f}</span>`;
+  $('qz').innerHTML=`<div class="bar"><i style="width:${z.n/z.ids.length*100}%"></i></div><div class="ask">${S.mode==='ear'&&!done?'<strong>מה שמעת?</strong>':he?`<strong>${x.h}</strong>`:`<strong lang="fr">${x.f}</strong>`}${done?`<span class="tr">${x.r}</span>`:''}${he&&!done?'':`<button class="play" data-p="${x.i}" aria-label="השמעה">${PLAY}</button>`}</div><div class="opts">${z.opt.map(i=>`<button data-o="${i}" ${done?'disabled':''} class="${done?i===x.i?'ok':i===z.pick?'no':'':''}">${he?fr(A[i]):A[i].h}</button>`).join('')}</div>${done?'<button class="next" data-a="next">הבא</button>':''}`;
+}
+function draw(){
+  const quizOn=S.tab==='quiz',favOn=S.tab==='fav',q=norm(S.q.trim());
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tab));
+  $('sfr').textContent=favOn?'Mes favoris':T[S.t][1];$('she').textContent=favOn?'המילים והמשפטים ששמרת':T[S.t][0];
+  $('topics').hidden=favOn;$('tools').hidden=quizOn;$('list').hidden=quizOn;$('quiz').hidden=!quizOn;
+  document.querySelectorAll('#topics button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.t));
+  $('slow').setAttribute('aria-pressed',S.slow);
+  if(quizOn)return quiz();
+  const r=A.filter(x=>(favOn?fav.has(x.f):q||x.t===S.t)&&(!q||norm(x.f+' '+x.h).includes(q)));
+  $('list').innerHTML=r.length?['מילים','משפטים'].map((n,s)=>{const g=r.filter(x=>x.s===s);return g.length?`<h2>${n}</h2>`+g.map(row).join(''):''}).join(''):`<p class="none">${q?'לא נמצאו תוצאות. נסו מילה אחרת.':'עוד לא שמרת כלום. לחיצה על הכוכב ליד מילה או משפט תוסיף אותם לכאן.'}</p>`;
+}
+$('topics').innerHTML=T.map((t,i)=>`<button data-c="${i}">${t[0]}</button>`).join('');
+$('q').addEventListener('input',e=>{S.q=e.target.value;draw()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,z=S.z;
+  if(d.p){say(A[d.p]);return}
+  if(d.s){const f=A[d.s].f;fav.has(f)?fav.delete(f):fav.add(f);save();if(S.tab==='fav')draw();else b.setAttribute('aria-pressed',fav.has(f));return}
+  if(d.t)S.tab=d.t;
+  else if(d.c){S.t=+d.c;S.q=$('q').value='';S.z=null;save()}
+  else if(b.id==='slow')S.slow=!S.slow;
+  else if(d.m){S.mode=d.m;S.z=null}
+  else if(d.o){z.pick=+d.o;const x=z.ids[z.n];z.pick===x?z.ok++:z.bad.push(x);if(S.mode==='he')say(A[x])}
+  else if(d.a==='next'){z.n++;deal()}
+  else if(d.a==='new')start();
+  else if(d.a==='again')start(shuf(z.bad));
+  draw();
+  if(S.tab==='quiz'&&S.mode==='ear'&&(d.m||d.a||d.t)&&S.z.pick===null&&A[S.z.ids[S.z.n]])say(A[S.z.ids[S.z.n]]);
+});
+addEventListener('claude:export',e=>e.detail.setRows('#list',A.map(x=>({'נושא':T[x.t][0],'צרפתית':x.f,'תעתיק':x.r,'עברית':x.h,'שמור':fav.has(x.f)?'כן':''}))));
+const h=window.claude?.hot;h?.snapshot?.(()=>S);
+const boot=d=>{if(d&&d.tab)S={...S,...d};$('q').value=S.q;draw()};
+h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>
