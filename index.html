@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>שיחון צרפתי</title>
-<meta name="claude:search" content="שיחון צרפתי-עברי לטלפון: מילים ומשפטים לפי נושאים, עם תעתיק בעברית, השמעה, חיפוש, בחירת רמה (100, 250 או 500 מילים), מועדפים, סיפורים קצרים עם שאלות, תרגול חזרה במרווחים, סטטיסטיקת התקדמות ותזכורת יומית ליומן. French-Hebrew phrasebook and vocabulary trainer with levels, a quiz and progress stats, styled like a blue enamel Paris street sign.">
+<meta name="claude:search" content="שיחון צרפתי-עברי לטלפון: מילים ומשפטים לפי נושאים, עם תעתיק בעברית, השמעה, חיפוש, בחירת רמה (100, 250, 500 או 1000 מילים), מועדפים, סיפורים קצרים ואגדות קלאסיות עם שאלות, חוקי דקדוק בסיסיים עם תרגול ותרגול כתיבה, תרגול חזרה במרווחים, סטטיסטיקת התקדמות ותזכורת יומית ליומן. French-Hebrew phrasebook and vocabulary trainer with levels, a quiz and progress stats, styled like a blue enamel Paris street sign.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -24,18 +24,20 @@ h1{font-size:18px;font-weight:700;margin:0 0 14px;color:light-dark(#3b2f18,#f3ea
 .sign::before{left:10px}.sign::after{right:10px}
 .sign b{display:block;font:800 clamp(30px,9vw,50px)/1.1 Overpass,Arial,sans-serif}
 .sign span{font-size:18px}
-#lvl{margin:20px 0 8px;font-weight:500;color:light-dark(#3b2f18,#f3ead8)}
-.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.lv button{background:light-dark(#fffaf0,#3a3947);color:light-dark(#3b2f18,#f3ead8);border:3px solid light-dark(#bfae8a,#5a586b);border-radius:6px;padding:6px 4px;font-size:15px;line-height:1.25}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 4px}
+#info{padding:0 2px;text-decoration:underline;text-underline-offset:4px;color:light-dark(#123a9c,#a9c0ff);font-weight:500}
+#lvl{margin:0;font-weight:500;color:light-dark(#3b2f18,#f3ead8)}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lv button{background:light-dark(#fffaf0,#3a3947);color:light-dark(#3b2f18,#f3ead8);border:3px solid light-dark(#bfae8a,#5a586b);border-radius:6px;padding:6px 2px;font-size:14px;line-height:1.25}
 .lv b{display:block;font:800 24px/1.1 Overpass,Arial,sans-serif}
 .lv [aria-pressed=true]{background:#123a9c;color:#fff;border-color:var(--green);box-shadow:inset 0 0 0 2px #fff}
 </style>
 <header><div class="w"><h1>שיחון צרפתי</h1><div class="sign"><b lang="fr" id="sfr">Rue Bonjour</b><span id="she">ברכות והיכרות</span></div>
-<p id="lvl">כמה מילים ללמוד?</p><div class="lv" id="lv" role="group" aria-labelledby="lvl"><button data-l="1"><b>100</b> בסיס</button><button data-l="2"><b>250</b> מטיילים</button><button data-l="3"><b>500</b> רמה A1</button></div></div></header>
+<div class="lh"><p id="lvl">כמה מילים ללמוד?</p><button id="info" data-k="info" aria-haspopup="dialog">מה יש בכל רמה?</button></div><div class="lv" id="lv" role="group" aria-labelledby="lvl"><button data-l="1"><b>100</b> בסיס</button><button data-l="2"><b>250</b> מטיילים</button><button data-l="3"><b>500</b> רמה A1</button><button data-l="4"><b>1000</b> רמה A2</button></div></div></header>
 <style>
 nav{position:sticky;top:0;z-index:2;background:var(--blue);color:#fff}
-nav .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-nav button{padding:0;font-size:15px;min-height:52px;font-weight:500;border-bottom:4px solid transparent}
+nav .w{display:flex;justify-content:space-between;padding-inline:clamp(8px,3vw,16px)}
+nav button{flex:none;padding:0 3px;font-size:clamp(14px,4vw,17px);min-height:52px;font-weight:500;border-bottom:4px solid transparent}
 nav [aria-pressed=true]{border-color:#fff;font-weight:700}
 #topics{display:flex;gap:8px;overflow-x:auto;padding-block:14px 6px}
 #topics button,.modes button{flex:none;padding:0 16px;border-radius:6px;background:var(--field)}
@@ -52,7 +54,7 @@ h2{font-size:20px;margin:22px 0 4px}
 svg{width:24px;height:24px;display:block;margin:auto}
 #msg{color:var(--red);margin:8px 0}.none{padding:28px 0;color:var(--soft)}
 </style>
-<nav><div class="w" id="tabs"><button data-t="book">שיחון</button><button data-t="quiz">תרגול</button><button data-t="story">סיפורים</button><button data-t="fav">שמורים</button><button data-t="stat">התקדמות</button></div></nav>
+<nav><div class="w" id="tabs"><button data-t="book">שיחון</button><button data-t="quiz">תרגול</button><button data-t="story">סיפורים</button><button data-t="gram">דקדוק</button><button data-t="fav">שמורים</button><button data-t="stat">התקדמות</button></div></nav>
 <main class="w">
 <div id="topics" aria-label="נושאים"></div>
 <div class="tools" id="tools"><input id="q" type="search" placeholder="חיפוש בעברית או בצרפתית" aria-label="חיפוש"><button id="slow">השמעה איטית</button></div>
@@ -87,9 +89,24 @@ footer{color:var(--soft);font-size:14px;padding-block:32px}
 .ln{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 6px;border-radius:6px;align-items:start}.ln.on{background:var(--field)}
 .ln p{margin:0}.ln .f{font:600 21px/1.4 Overpass,Arial,sans-serif;text-align:right}.ln .he{min-height:44px;padding:0;color:light-dark(#123a9c,#a9c0ff);font-size:15px}
 .gl{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}.gl div{display:flex;gap:8px}.gl dt{font-weight:700}.gl dd{margin:0}
+.ch{align-items:center;gap:4px}.ch button{min-width:44px;padding:0}.ch .dn:not([aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--green)}
+.ks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.ks button{min-width:44px;border-radius:6px;background:var(--field);font-size:19px}
+#ty{width:100%;height:56px;padding:0 14px;font-size:20px;text-align:left;border:2px solid var(--line);border-radius:6px;background:var(--field)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.two button{border:1px solid var(--line);border-radius:6px}
+.wd{text-align:center;padding:16px;border:2px solid var(--red);border-radius:6px}.wd.yes{border-color:var(--green)}.wd p{margin:4px 0}.wd .f{font:600 24px/1.35 Overpass,Arial,sans-serif}
 .qq{margin:18px 0 8px;font-weight:500}
 </style>
 <section id="story" hidden></section>
+<style>.bk .g{font:500 19px/1.35 Rubik,Arial,sans-serif}.bk [lang=fr]{text-align:right}.ex{margin:14px 0 0;max-width:62ch}.fx [lang=fr]{font-weight:600;font-size:19px}</style>
+<section id="gram" hidden></section>
+<style>
+dialog{width:min(640px,calc(100vw - 24px));max-height:88vh;max-height:88dvh;padding:0;border:0;border-radius:8px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0009}
+.dh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;padding:6px 16px}.dh h2{margin:0}.dh button{padding:0 8px;font-weight:500}
+.lb{padding:18px 16px;border-bottom:1px solid var(--line)}.lb h3{margin:0;font-size:22px}.lb h3 b{font-family:Overpass,Arial,sans-serif;font-size:30px}.lb p{margin:8px 0}.lb .bar{margin:10px 0 4px}
+.lb button{padding:0 16px;margin-top:6px;border-radius:6px;background:var(--field)}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">מה יש בכל רמה</h2><button data-k="close">סגירה</button></div><div id="db"></div></dialog>
 <footer>התעתיק בעברית מקורב. ה-r הצרפתית גרונית, ו-u נהגית כמו ״אי״ בשפתיים מעוגלות. כדאי להקשיב ולחזור בקול. ההקלטות הן קול ממוחשב, על בסיס מאגר הקול SIWIS (CC BY 4.0).</footer>
 </main>
 <script>
@@ -186,6 +203,21 @@ La rue|לה ריוּ|הרחוב
 À gauche|א גוֹש|שמאלה
 À droite|א דרוּאט|ימינה
 Tout droit|טוּ דרוּאה|ישר
+La valise|לה ואליז|המזוודה|5
+Le bagage|לֶה בּאגאז׳|המטען|5
+Le voyageur|לֶה ווּאיאז׳ֶר|הנוסע, המטייל|5
+Le retard|לֶה רֶטאר|האיחור|5
+Le départ|לֶה דֶפּאר|היציאה|5
+L’arrivée|לאריבֶה|ההגעה|5
+Le quai|לֶה קֶה|הרציף|5
+La correspondance|לה קוֹרֶספּוֹנדאנס|הרכבת או הטיסה בהחלפה|5
+Le siège|לֶה סיֶיז׳|המושב|5
+Le vol|לֶה ווֹל|הטיסה, הגניבה|5
+La douane|לה דוּאן|המכס|5
+Le plan|לֶה פְּלאן|המפה, התוכנית|5
+Le guide|לֶה גיד|המדריך|5
+Le touriste|לֶה טוּריסט|התייר|5
+L’aller-retour|לאלֶה רֶטוּר|הלוך ושוב|5
 --
 Où est la gare ?|אוּ אֶה לה גאר|איפה תחנת הרכבת?
 Où sont les toilettes ?|אוּ סוֹן לֶה טוּאלֶט|איפה השירותים?
@@ -215,6 +247,19 @@ Ouvert|אוּבֶר|פתוח
 Fermé|פֶרמֶה|סגור
 Grand / Petit|גראן / פֶּטי|גדול / קטן
 Cher|שֶר|יקר
+La réduction|לה רֶדיוּקסיוֹן|ההנחה|5
+Les soldes|לֶה סוֹלד|המבצעים (סוף עונה)|5
+La caisse|לה קֶס|הקופה|5
+Le reçu|לֶה רֶסיוּ|הקבלה|5
+La monnaie|לה מוֹנֶה|העודף, הכסף הקטן|5
+La pièce|לה פּיֶיס|המטבע, החדר|5
+La qualité|לה קאליטֶה|האיכות|5
+La marque|לה מארק|המותג|5
+Rembourser|ראנבּוּרסֶה|להחזיר כסף|5
+Échanger|אֶשאנז׳ֶה|להחליף (מוצר)|5
+Le distributeur|לֶה דיסטריבּיוּטֶר|הכספומט|5
+La livraison|לה ליברֶזוֹן|המשלוח|5
+Le compte|לֶה קוֹנט|החשבון|5
 --
 Combien ça coûte ?|קוֹמבּיֶין סה קוּט|כמה זה עולה?
 Je regarde seulement, merci.|ז׳ה רֶגארד סֶלמאן, מֶרסי|אני רק מסתכל / מסתכלת, תודה
@@ -236,6 +281,19 @@ Mercredi|מֶרקרֶדי|יום רביעי
 Jeudi|ז׳ֶדי|יום חמישי
 Vendredi|ואנדרֶדי|יום שישי
 Samedi|סאמדי|יום שבת
+Le jour|לֶה ז׳וּר|היום|4
+La nuit|לה נוּאי|הלילה|4
+L’heure|לֶר|השעה|4
+La minute|לה מיניוּט|הדקה|4
+Midi|מידי|12 בצהריים|4
+Minuit|מינוּאי|חצות|4
+L’après-midi|לאפּרֶה מידי|אחר הצהריים|4
+L’avenir|לאבֶניר|העתיד|4
+Le passé|לֶה פּאסֶה|העבר|4
+Le week-end|לֶה ויקֶנד|סוף השבוע|4
+Avant-hier|אבאנטיֶיר|שלשום|4
+Après-demain|אפּרֶה דֶמֶן|מחרתיים|4
+Le calendrier|לֶה קאלאנדרייֶה|לוח השנה|5
 --
 Quelle heure est-il ?|קֶל אֶר אֶטיל|מה השעה?
 Il est trois heures.|איל אֶה טרוּאזֶר|השעה שלוש
@@ -250,6 +308,24 @@ La fille|לה פִיי|הבת
 Le mari|לֶה מארי|הבעל
 La femme|לה פאם|האישה
 L’ami / L’amie|לאמי|החבר / החברה
+Le grand-père|לֶה גראן פֶּר|הסבא|4
+La grand-mère|לה גראן מֶר|הסבתא|4
+Les parents|לֶה פּאראן|ההורים|4
+L’enfant|לאנפאן|הילד|4
+Le bébé|לֶה בֶּבֶּה|התינוק|4
+Le garçon|לֶה גארסוֹן|הבן, הנער|4
+L’oncle|לוֹנקל|הדוד|4
+La tante|לה טאנט|הדודה|4
+Le cousin|לֶה קוּזֶן|בן הדוד|4
+Le mariage|לֶה מאריאז׳|החתונה|4
+L’homme|לוֹם|האיש|4
+L’adulte|לאדיוּלט|המבוגר|4
+Le neveu|לֶה נֶבֶה|האחיין|4
+Les gens|לֶה ז׳אן|האנשים|4
+Le prénom|לֶה פּרֶנוֹן|השם הפרטי|5
+L’adresse|לאדרֶס|הכתובת|5
+L’anniversaire|לאניבֶרסֶר|יום ההולדת|5
+La vie|לה וי|החיים|5
 --
 Voici ma famille.|ווּאסי מה פאמי|זאת המשפחה שלי
 J’ai deux enfants.|ז׳ֶה דֶזאנפאן|יש לי שני ילדים
@@ -262,13 +338,44 @@ La pharmacie|לה פארמאסי|בית המרקחת
 Le médecin|לֶה מֶדסֶן|הרופא
 La police|לה פּוֹליס|המשטרה
 Le passeport|לֶה פּאספּוֹר|הדרכון
+La fièvre|לה פיֶיבר|החום (מחלה)|4
+La toux|לה טוּ|השיעול|4
+Le rhume|לֶה ריוּם|הצינון|4
+Le médicament|לֶה מֶדיקאמאן|התרופה|4
+L’ordonnance|לוֹרדוֹנאנס|המרשם|4
+La blessure|לה בְּלֶסיוּר|הפצע|4
+Le sang|לֶה סאן|הדם|4
+L’infirmière|לֶנפירמיֶיר|האחות (בבית חולים)|4
+Le dentiste|לֶה דאנטיסט|רופא השיניים|4
+La santé|לה סאנטֶה|הבריאות|4
+L’accident|לאקסידאן|התאונה|4
+Le danger|לֶה דאנז׳ֶה|הסכנה|4
+La douleur|לה דוּלֶר|הכאב|5
+La maladie|לה מאלאדי|המחלה|5
+Le comprimé|לֶה קוֹנפּרימֶה|הכדור (תרופה)|5
+L’allergie|לאלֶרז׳י|האלרגיה|5
+Le pansement|לֶה פּאנסמאן|התחבושת, הפלסטר|5
+La piqûre|לה פּיקיוּר|הזריקה, העקיצה|5
+L’urgence|ליוּרז׳אנס|מקרה החירום|5
+L’estomac|לֶסטוֹמה|הקיבה|5
+La gorge|לה גוֹרז׳|הגרון|5
+Le muscle|לֶה מיוּסקל|השריר|5
+L’os|לוֹס|העצם|5
+Le régime|לֶה רֶז׳ים|הדיאטה|5
 --
 Appelez une ambulance !|אַפְּלֶה יוּן אמבּיוּלאנס|תזמינו אמבולנס!
 J’ai besoin d’un médecin.|ז׳ֶה בֶּזוּאֶן דֶן מֶדסֶן|אני צריך / צריכה רופא
 J’ai mal ici.|ז׳ֶה מאל איסי|כואב לי כאן
 J’ai perdu mon passeport.|ז׳ֶה פֶּרדיוּ מוֹן פּאספּוֹר|איבדתי את הדרכון
 On m’a volé mon sac.|אוֹן מה ווֹלֶה מוֹן סאק|גנבו לי את התיק
-Pouvez-vous m’aider ?|פּוּבֶה ווּ מֶדֶה|אפשר לעזור לי?`],
+Pouvez-vous m’aider ?|פּוּבֶה ווּ מֶדֶה|אפשר לעזור לי?
+Depuis quand êtes-vous malade ?|דֶפּוּאי קאן אֶט ווּ מאלאד|ממתי אתם חולים?|5
+J’ai de la fièvre depuis hier.|ז׳ֶה דֶה לה פיֶיבר דֶפּוּאי אִיֶיר|יש לי חום מאתמול|5
+J’ai mal à la gorge.|ז׳ֶה מאל א לה גוֹרז׳|כואב לי הגרון|5
+Je suis tombé dans l’escalier.|ז׳ה סוּאי טוֹנבֶּה דאן לֶסקאליֶיה|נפלתי במדרגות|5
+Je prends déjà un médicament.|ז׳ה פּראן דֶז׳ה אֶן מֶדיקאמאן|אני כבר לוקח / לוקחת תרופה|5
+Combien de fois par jour ?|קוֹמבּיֶין דֶה פוּאה פַּאר ז׳וּר|כמה פעמים ביום?|5
+C’est grave, docteur ?|סֶה גראב, דוֹקטֶר|זה חמור, דוקטור?|5`],
 ["פעלים","Rue des Verbes",`Être|אֶטר|להיות
 Avoir|אבוּאר|להיות בעל־ (״יש לי״)
 Aller|אלֶה|ללכת, לנסוע
@@ -329,6 +436,100 @@ Laver|לאבֶה|לשטוף|3
 Jouer|ז׳וּאֶה|לשחק|3
 Rire|ריר|לצחוק|3
 Perdre|פֶּרדר|לאבד|3
+Devenir|דֶבֶניר|להפוך ל־|4
+Tenir|טֶניר|להחזיק|4
+Mettre|מֶטר|לשים, ללבוש|4
+Laisser|לֶסֶה|להשאיר, להרשות|4
+Porter|פּוֹרטֶה|לשאת, ללבוש|4
+Garder|גארדֶה|לשמור|4
+Changer|שאנז׳ֶה|להחליף, לשנות|4
+Montrer|מוֹנטרֶה|להראות|4
+Raconter|ראקוֹנטֶה|לספר|4
+Crier|קריֶיה|לצעוק|4
+Chanter|שאנטֶה|לשיר|4
+Danser|דאנסֶה|לרקוד|4
+Pleurer|פְּלֶרֶה|לבכות|4
+Sourire|סוּריר|לחייך|4
+Tomber|טוֹנבֶּה|ליפול|4
+Se lever|סֶה לֶבֶה|לקום|4
+Se coucher|סֶה קוּשֶה|ללכת לישון|4
+S’asseoir|סאסוּאר|לשבת|4
+Se réveiller|סֶה רֶבֶיֶיה|להתעורר|4
+S’habiller|סאבּיֶיה|להתלבש|4
+Couper|קוּפֶּה|לחתוך|4
+Casser|קאסֶה|לשבור|4
+Réparer|רֶפּארֶה|לתקן|4
+Construire|קוֹנסטרוּאיר|לבנות|4
+Dessiner|דֶסינֶה|לצייר|4
+Choisir|שוּאזיר|לבחור|4
+Essayer|אֶסֶיֶיה|לנסות|4
+Réussir|רֶאיוּסיר|להצליח|4
+Gagner|גאניֶיה|לנצח, להרוויח|4
+Utiliser|יוּטיליזֶה|להשתמש|4
+Remplir|ראנפְּליר|למלא|4
+Jeter|ז׳ֶטֶה|לזרוק|4
+Attraper|אטראפֶּה|לתפוס|4
+Pousser|פּוּסֶה|לדחוף|4
+Tirer|טירֶה|למשוך|4
+Toucher|טוּשֶה|לגעת|4
+Sentir|סאנטיר|להריח, להרגיש|4
+Entendre|אנטאנדר|לשמוע|4
+Expliquer|אֶקספְּליקֶה|להסביר|4
+Promettre|פּרוֹמֶטר|להבטיח|4
+Inviter|אֶנביטֶה|להזמין (אורח)|4
+Rencontrer|ראנקוֹנטרֶה|לפגוש|4
+Visiter|ויזיטֶה|לבקר במקום|4
+Voyager|ווּאיאז׳ֶה|לטייל, לנסוע|4
+Traverser|טראבֶרסֶה|לחצות|4
+Tourner|טוּרנֶה|לפנות, להסתובב|4
+Continuer|קוֹנטיניוּאֶה|להמשיך|4
+Arrêter|ארֶטֶה|לעצור|4
+Suivre|סוּאיבר|לעקוב, ללכת אחרי|4
+Revenir|רֶבֶניר|לחזור|4
+Rentrer|ראנטרֶה|לחזור הביתה|4
+Vivre|ויבר|לחיות|4
+Mourir|מוּריר|למות|4
+Espérer|אֶספֶּרֶה|לקוות|4
+Préférer|פּרֶפֶרֶה|להעדיף|4
+Détester|דֶטֶסטֶה|לשנוא|4
+Frapper|פראפֶּה|לדפוק, להכות|4
+Sauter|סוֹטֶה|לקפוץ|4
+Accepter|אקסֶפּטֶה|להסכים, לקבל|5
+Refuser|רֶפיוּזֶה|לסרב|5
+Annuler|אניוּלֶה|לבטל|5
+Réserver|רֶזֶרבֶה|להזמין מקום|5
+Organiser|אוֹרגאניזֶה|לארגן|5
+Préparer|פּרֶפּארֶה|להכין|5
+Proposer|פּרוֹפּוֹזֶה|להציע|5
+Permettre|פֶּרמֶטר|להרשות|5
+Recevoir|רֶסֶבוּאר|לקבל|5
+Emprunter|אנפּרֶנטֶה|לשאול (חפץ)|5
+Prêter|פּרֶטֶה|להשאיל|5
+Rendre|ראנדר|להחזיר|5
+Remercier|רֶמֶרסיֶיה|להודות|5
+S’excuser|סֶקסקיוּזֶה|להתנצל|5
+Se tromper|סֶה טרוֹנפֶּה|לטעות|5
+Se dépêcher|סֶה דֶפֶּשֶה|למהר|5
+Se reposer|סֶה רֶפּוֹזֶה|לנוח|5
+Se promener|סֶה פּרוֹמנֶה|לטייל ברגל|5
+S’inquiéter|סֶנקיֶיטֶה|לדאוג|5
+S’amuser|סאמיוּזֶה|ליהנות, להשתעשע|5
+Se marier|סֶה מאריֶיה|להתחתן|5
+Déménager|דֶמֶנאז׳ֶה|לעבור דירה|5
+Louer|לוּאֶה|לשכור, להשכיר|5
+Dépenser|דֶפּאנסֶה|לבזבז, להוציא כסף|5
+Fumer|פיוּמֶה|לעשן|5
+Respirer|רֶספּירֶה|לנשום|5
+Nager|נאז׳ֶה|לשחות|5
+Nettoyer|נֶטוּאיֶיה|לנקות|5
+Ranger|ראנז׳ֶה|לסדר|5
+Apporter|אפּוֹרטֶה|להביא|5
+Discuter|דיסקיוּטֶה|לשוחח, לדון|5
+Décider|דֶסידֶה|להחליט|5
+Ressembler|רֶסאנבְּלֶה|להיות דומה|5
+Améliorer|אמֶליוֹרֶה|לשפר|5
+Quitter|קיטֶה|לעזוב|5
+Embrasser|אנבּראסֶה|לנשק, לחבק|5
 --
 Je veux apprendre le français.|ז׳ה וֶה אפּראנדר לֶה פראנסֶה|אני רוצה ללמוד צרפתית|2
 Je cherche la gare.|ז׳ה שֶרש לה גאר|אני מחפש / מחפשת את תחנת הרכבת|2
@@ -369,6 +570,51 @@ Souvent|סוּבאן|לעיתים קרובות|3
 Aussi|אוֹסי|גם|3
 Encore|אנקוֹר|עוד, שוב|3
 Déjà|דֶז׳ה|כבר|3
+Donc|דוֹנק|לכן|4
+Alors|אלוֹר|אז|4
+Puis|פּוּאי|ואז|4
+Ensuite|אנסוּאיט|אחר כך|4
+Enfin|אנפֶן|סוף סוף, לבסוף|4
+Si|סי|אם|4
+Presque|פּרֶסק|כמעט|4
+Seulement|סֶלמאן|רק|4
+Vraiment|וְרֶמאן|באמת|4
+Tout de suite|טוּ דֶה סוּאיט|מיד|4
+Bientôt|בּיֶינטוֹ|בקרוב|4
+Tard|טאר|מאוחר|4
+Tôt|טוֹ|מוקדם|4
+Vite|ויט|מהר|4
+Ensemble|אנסאמבּל|יחד|4
+Partout|פּארטוּ|בכל מקום|4
+Ici|איסי|כאן|4
+Là-bas|לה בָּה|שם|4
+Loin|לוּאֶן|רחוק|4
+Près|פּרֶה|קרוב|4
+Contre|קוֹנטר|נגד|4
+Depuis|דֶפּוּאי|מאז|4
+Jusqu’à|ז׳יוּסקה|עד|4
+Quelqu’un|קֶלקֶן|מישהו|4
+Personne|פֶּרסוֹן|אף אחד|4
+Rien|רייֶן|שום דבר|4
+Quelque chose|קֶלקֶה שוֹז|משהו|4
+Chaque|שאק|כל (אחד)|4
+Plusieurs|פְּליוּזיֶר|כמה, מספר|4
+Pourtant|פּוּרטאן|ובכל זאת|5
+D’abord|דאבּוֹר|קודם כול|5
+Surtout|סיוּרטוּ|בעיקר|5
+Environ|אנבירוֹן|בערך|5
+Parfois|פּארפוּאה|לפעמים|5
+Rarement|רארמאן|לעיתים רחוקות|5
+D’habitude|דאבּיטיוּד|בדרך כלל|5
+Heureusement|אֶרֶזמאן|למרבה המזל|5
+Malheureusement|מאלֶרֶזמאן|לצערי|5
+Malgré|מאלגרֶה|למרות|5
+Grâce à|גראס א|הודות ל־|5
+À cause de|א קוֹז דֶה|בגלל|5
+Plutôt|פְּליוּטוֹ|מוטב, די|5
+Ailleurs|איֶיר|במקום אחר|5
+Soudain|סוּדֶן|פתאום|5
+Longtemps|לוֹנטאן|זמן רב|5
 --
 Pourquoi pas ?|פּוּרקוּאה פָּה|למה לא?|2
 C’est quoi ?|סֶה קוּאה|מה זה?|2
@@ -413,6 +659,57 @@ Même|מֶם|אותו דבר|3
 Différent|דיפֶראן|שונה|3
 Vrai|וְרֶה|נכון|3
 Faux|פוֹ|לא נכון|3
+Gentil|ז׳אנטי|נחמד|4
+Méchant|מֶשאן|רשע|4
+Intelligent|אֶנטֶליז׳אן|חכם|4
+Bête|בֶּט|טיפש|4
+Courageux|קוּראז׳ֶה|אמיץ|4
+Seul|סֶל|לבד|4
+Prêt|פּרֶה|מוכן|4
+Prochain|פּרוֹשֶן|הבא|4
+Large|לארז׳|רחב|4
+Étroit|אֶטרוּאה|צר|4
+Profond|פּרוֹפוֹן|עמוק|4
+Rond|רוֹן|עגול|4
+Carré|קארֶה|מרובע|4
+Sec|סֶק|יבש|4
+Mouillé|מוּיֶיה|רטוב|4
+Cassé|קאסֶה|שבור|4
+Dangereux|דאנז׳רֶה|מסוכן|4
+Tranquille|טראנקיל|שקט, שליו|4
+Bruyant|בּרוּאיאן|רועש|4
+Simple|סֶנפְּל|פשוט|4
+Compliqué|קוֹנפְּליקֶה|מסובך|4
+Utile|יוּטיל|שימושי|4
+Moderne|מוֹדֶרן|מודרני|4
+Ancien|אנסיֶין|עתיק|4
+Magnifique|מאניפיק|נהדר|4
+Laid|לֶה|מכוער|4
+Étrange|אֶטראנז׳|מוזר|4
+Célèbre|סֶלֶבּר|מפורסם|4
+Sucré|סיוּקרֶה|מתוק|4
+Amer|אמֶר|מר|4
+Parfait|פּארפֶה|מושלם|4
+Nécessaire|נֶסֶסֶר|הכרחי|5
+Normal|נוֹרמאל|רגיל|5
+Grave|גראב|חמור, רציני|5
+Urgent|יוּרז׳אן|דחוף|5
+Agréable|אגרֶאבּל|נעים|5
+Confortable|קוֹנפוֹרטאבּל|נוח|5
+Pratique|פּראטיק|מעשי, נוח לשימוש|5
+Sympathique|סֶנפּאטיק|חביב|5
+Sérieux|סֶריֶה|רציני|5
+Poli|פּוֹלי|מנומס|5
+Bavard|בּאבאר|פטפטן|5
+Paresseux|פּארֶסֶה|עצלן|5
+Sportif|ספּוֹרטיף|ספורטיבי|5
+Âgé|אז׳ֶה|מבוגר, קשיש|5
+Célibataire|סֶליבּאטֶר|רווק|5
+Marié|מאריֶיה|נשוי|5
+Absent|אבּסאן|נעדר|5
+Présent|פּרֶזאן|נוכח|5
+Pressé|פּרֶסֶה|ממהר|5
+Suivant|סוּאיבאן|הבא, העוקב|5
 --
 C’est très bon.|סֶה טרֶה בּוֹן|זה טוב מאוד|2
 L’eau est froide.|לוֹ אֶה פרוּאד|המים קרים|2
@@ -478,6 +775,31 @@ La fourchette|לה פוּרשֶט|המזלג|3
 Le couteau|לֶה קוּטוֹ|הסכין|3
 Le verre|לֶה וֶר|הכוס|3
 L’assiette|לאסיֶיט|הצלחת|3
+La farine|לה פארין|הקמח|4
+Le yaourt|לֶה יאוּרט|היוגורט|4
+La crème|לה קרֶם|השמנת|4
+Le chocolat|לֶה שוֹקוֹלה|השוקולד|4
+Le biscuit|לֶה בּיסקוּאי|הביסקוויט|4
+Le croissant|לֶה קרוּאסאן|הקרואסון|4
+La tarte|לה טארט|הפאי|4
+L’orange|לוֹראנז׳|התפוז|4
+La poire|לה פּוּאר|האגס|4
+La cerise|לה סֶריז|הדובדבן|4
+L’ananas|לאנאנאס|האננס|4
+La pastèque|לה פּאסטֶק|האבטיח|4
+L’aubergine|לוֹבֶּרז׳ין|החציל|4
+La courgette|לה קוּרז׳ֶט|הקישוא|4
+Le poivron|לֶה פּוּאברוֹן|הגמבה|4
+Les haricots|לֶה אריקוֹ|השעועית|4
+L’agneau|לאניוֹ|בשר הטלה|4
+Le bol|לֶה בּוֹל|הקערה|4
+La bouteille|לה בּוּטֶיי|הבקבוק|4
+Le repas|לֶה רֶפָּה|הארוחה|4
+La recette|לה רֶסֶט|המתכון|4
+Le fruit|לֶה פרוּאי|הפרי|5
+La boisson|לה בּוּאסוֹן|המשקה|5
+Le goût|לֶה גוּ|הטעם|5
+L’épice|לֶפּיס|התבלין|5
 --
 J’ai faim.|ז׳ֶה פֶן|אני רעב / רעבה|2
 J’ai soif.|ז׳ֶה סוּאף|אני צמא / צמאה|2
@@ -534,6 +856,28 @@ Le téléphone|לֶה טֶלֶפוֹן|הטלפון|3
 L’ordinateur|לוֹרדינאטֶר|המחשב|3
 La lumière|לה ליוּמיֶיר|האור|3
 Le voisin|לֶה ווּאזֶן|השכן|3
+Le toit|לֶה טוּאה|הגג|4
+Le plafond|לֶה פְּלאפוֹן|התקרה|4
+Le sol|לֶה סוֹל|הרצפה|4
+La cave|לה קאב|המרתף|4
+Le balcon|לֶה בּאלקוֹן|המרפסת|4
+L’étage|לֶטאז׳|הקומה|4
+Le couloir|לֶה קוּלוּאר|המסדרון|4
+Le tapis|לֶה טאפּי|השטיח|4
+Le rideau|לֶה רידוֹ|הווילון|4
+L’étagère|לֶטאז׳ֶר|המדף|4
+Le tiroir|לֶה טירוּאר|המגירה|4
+Le lavabo|לֶה לאבאבּוֹ|הכיור|4
+La casserole|לה קאסרוֹל|הסיר|4
+Le lave-vaisselle|לֶה לאב וֶסֶל|מדיח הכלים|4
+La bougie|לה בּוּז׳י|הנר|4
+Le balai|לֶה בּאלֶה|המטאטא|4
+Le chauffage|לֶה שוֹפאז׳|החימום|4
+L’outil|לוּטי|כלי העבודה|4
+Le loyer|לֶה לוּאיֶיה|שכר הדירה|5
+Le propriétaire|לֶה פּרוֹפּריֶיטֶר|בעל הבית|5
+Le meuble|לֶה מֶבּל|הרהיט|5
+La prise|לה פּריז|השקע|5
 --
 Je suis à la maison.|ז׳ה סוּאי א לה מֶזוֹן|אני בבית|2
 La porte est ouverte.|לה פּוֹרט אֶטוּבֶרט|הדלת פתוחה|3`],
@@ -585,6 +929,26 @@ La pierre|לה פּיֶיר|האבן|3
 Le sable|לֶה סאבּל|החול|3
 Le feu|לֶה פֶה|האש|3
 La température|לה טאמפֶּראטיוּר|הטמפרטורה|3
+La colline|לה קוֹלין|הגבעה|4
+La vallée|לה ואלֶה|העמק|4
+La rivière|לה ריביֶיר|הנחל|4
+Le désert|לֶה דֶזֶר|המדבר|4
+Le champ|לֶה שאן|השדה|4
+La feuille|לה פֶיי|העלה, הדף|4
+La branche|לה בּראנש|הענף|4
+L’ombre|לוֹנבּר|הצל|4
+Le brouillard|לֶה בּרוּיאר|הערפל|4
+La tempête|לה טאנפֶּט|הסערה|4
+L’arc-en-ciel|לארקאנסיֶיל|הקשת בענן|4
+Le monde|לֶה מוֹנד|העולם|4
+La nature|לה נאטיוּר|הטבע|4
+La vague|לה ואג|הגל|4
+Le bois|לֶה בּוּאה|העץ (חומר), החורשה|4
+La météo|לה מֶטֶאוֹ|תחזית מזג האוויר|5
+Le climat|לֶה קלימה|האקלים|5
+Le degré|לֶה דֶגרֶה|המעלה|5
+La pollution|לה פּוֹליוּסיוֹן|הזיהום|5
+Les déchets|לֶה דֶשֶה|האשפה, הפסולת|5
 --
 Il fait beau.|איל פֶה בּוֹ|מזג האוויר יפה|2
 Il pleut.|איל פְּלֶה|יורד גשם|2
@@ -605,6 +969,26 @@ Le canard|לֶה קאנאר|הברווז|3
 La tortue|לה טוֹרטיוּ|הצב|3
 Le papillon|לֶה פּאפּיוֹן|הפרפר|3
 L’abeille|לאבֶּיי|הדבורה|3
+Le loup|לֶה לוּ|הזאב|4
+Le renard|לֶה רֶנאר|השועל|4
+L’ours|לוּרס|הדוב|4
+Le lièvre|לֶה ליֶיבר|הארנבת|4
+Le corbeau|לֶה קוֹרבּוֹ|העורב|4
+Le cochon|לֶה קוֹשוֹן|החזיר|4
+La chèvre|לה שֶבר|העז|4
+L’âne|לאן|החמור|4
+La poule|לה פּוּל|התרנגולת|4
+Le coq|לֶה קוֹק|התרנגול|4
+Le serpent|לֶה סֶרפּאן|הנחש|4
+La grenouille|לה גרֶנוּיי|הצפרדע|4
+Le tigre|לֶה טיגר|הנמר|4
+Le dauphin|לֶה דוֹפֶן|הדולפין|4
+La baleine|לה בּאלֶן|הלווייתן|4
+Le requin|לֶה רֶקֶן|הכריש|4
+Le moustique|לֶה מוּסטיק|היתוש|4
+La mouche|לה מוּש|הזבוב|4
+La fourmi|לה פוּרמי|הנמלה|4
+L’araignée|לארֶניֶיה|העכביש|4
 --
 J’ai un chien.|ז׳ֶה אֶן שיֶין|יש לי כלב|2
 Il est gentil ?|איל אֶה ז׳אנטי|הוא ידידותי? (על כלב)|3`],
@@ -633,6 +1017,22 @@ Le vélo|לֶה וֶלוֹ|האופניים|3
 L’avion|לאביוֹן|המטוס|3
 Le bateau|לֶה בּאטוֹ|הסירה|3
 Le village|לֶה וילאז׳|הכפר|3
+Le trottoir|לֶה טרוֹטוּאר|המדרכה|4
+Le carrefour|לֶה קארפוּר|הצומת|4
+L’immeuble|לימֶבּל|הבניין|4
+La mosquée|לה מוֹסקֶה|המסגד|4
+Le château|לֶה שאטוֹ|הטירה|4
+La tour|לה טוּר|המגדל|4
+Le stade|לֶה סטאד|האצטדיון|4
+La fontaine|לה פוֹנטֶן|המזרקה|4
+Le quartier|לֶה קארטיֶיה|השכונה|4
+Le permis de conduire|לֶה פֶּרמי דֶה קוֹנדוּאיר|רישיון הנהיגה|4
+Le passager|לֶה פּאסאז׳ֶה|הנוסע|4
+Le chauffeur|לֶה שוֹפֶר|הנהג|4
+La moto|לה מוֹטוֹ|האופנוע|4
+Le camion|לֶה קאמיוֹן|המשאית|4
+L’essence|לֶסאנס|הדלק|4
+Le parking|לֶה פּארקינג|החניון|4
 --
 Où est l’arrêt de bus ?|אוּ אֶה לארֶה דֶה בּיוּס|איפה תחנת האוטובוס?|2
 Le musée est fermé aujourd’hui.|לֶה מיוּזֶה אֶה פֶרמֶה אוֹז׳וּרדוּאי|המוזיאון סגור היום|3`],
@@ -660,6 +1060,43 @@ Le patron|לֶה פּאטרוֹן|הבוס|3
 Le collègue|לֶה קוֹלֶג|העמית לעבודה|3
 Le métier|לֶה מֶטיֶיה|המקצוע|3
 L’entreprise|לאנטרֶפּריז|החברה (עסק)|3
+La leçon|לה לֶסוֹן|השיעור|4
+L’examen|לֶגזאמֶן|המבחן|4
+La note|לה נוֹט|הציון|4
+La règle|לה רֶגל|הכלל, הסרגל|4
+Le dictionnaire|לֶה דיקסיוֹנֶר|המילון|4
+Les devoirs|לֶה דֶבוּאר|שיעורי הבית|4
+Les mathématiques|לֶה מאטֶמאטיק|המתמטיקה|4
+La science|לה סיאנס|המדע|4
+L’avocat|לאבוֹקה|עורך הדין, האבוקדו|4
+L’ingénieur|לֶנז׳ֶניֶיר|המהנדס|4
+Le vendeur|לֶה ואנדֶר|המוכר|4
+Le cuisinier|לֶה קוּאיזיניֶיה|הטבח|4
+Le serveur|לֶה סֶרבֶר|המלצר|4
+Le coiffeur|לֶה קוּאפֶר|הספר|4
+Le boulanger|לֶה בּוּלאנז׳ֶה|האופה|4
+Le pompier|לֶה פּוֹנפּיֶיה|הכבאי|4
+Le salaire|לֶה סאלֶר|המשכורת|4
+Le client|לֶה קליאן|הלקוח|4
+Le rendez-vous|לֶה ראנדֶה ווּ|הפגישה, התור|4
+Le chef|לֶה שֶף|המנהל, השף|5
+L’emploi|לאנפְּלוּאה|המשרה|5
+L’expérience|לֶקספֶּריאנס|הניסיון|5
+Le projet|לֶה פּרוֹז׳ֶה|הפרויקט|5
+Le contrat|לֶה קוֹנטרה|החוזה|5
+L’entretien|לאנטרֶטיֶין|הריאיון|5
+La formation|לה פוֹרמאסיוֹן|ההכשרה|5
+Le diplôme|לֶה דיפְּלוֹם|התעודה|5
+Le journaliste|לֶה ז׳וּרנאליסט|העיתונאי|5
+L’acteur|לאקטֶר|השחקן|5
+L’artiste|לארטיסט|האמן|5
+Le musicien|לֶה מיוּזיסיֶין|המוזיקאי|5
+Le policier|לֶה פּוֹליסיֶיה|השוטר|5
+Le facteur|לֶה פאקטֶר|הדוור|5
+Le problème|לֶה פּרוֹבְּלֶם|הבעיה|5
+La solution|לה סוֹליוּסיוֹן|הפתרון|5
+L’idée|לידֶה|הרעיון|5
+L’avis|לאבי|הדעה|5
 --
 Je travaille dans un bureau.|ז׳ה טראבאי דאנזֶן בּיוּרוֹ|אני עובד / עובדת במשרד|2
 J’ai une question.|ז׳ֶה יוּן קֶסטיוֹן|יש לי שאלה|3`],
@@ -699,6 +1136,22 @@ Drôle|דרוֹל|מצחיק|3
 La peur|לה פֶּר|הפחד|3
 L’amour|לאמוּר|האהבה|3
 Le rêve|לֶה רֶב|החלום|3
+La joie|לה ז׳וּאה|השמחה|4
+Inquiet|אֶנקיֶיה|מודאג|4
+Jaloux|ז׳אלוּ|קנאי|4
+Timide|טימיד|ביישן|4
+Curieux|קיוּריֶה|סקרן|4
+Déçu|דֶסיוּ|מאוכזב|4
+L’espoir|לֶספּוּאר|התקווה|4
+La confiance|לה קוֹנפיאנס|האמון|5
+La honte|לה אוֹנט|הבושה|5
+La surprise|לה סיוּרפּריז|ההפתעה|5
+La chance|לה שאנס|המזל|5
+Le bonheur|לֶה בּוֹנֶר|האושר|5
+La colère|לה קוֹלֶר|הכעס|5
+Le courage|לֶה קוּראז׳|האומץ|5
+La liberté|לה ליבֶּרטֶה|החירות|5
+La paix|לה פֶּה|השלום|5
 --
 Je suis fatigué(e).|ז׳ה סוּאי פאטיגֶה|אני עייף / עייפה|2
 Je t’aime.|ז׳ה טֶם|אני אוהב / אוהבת אותך|2
@@ -717,9 +1170,125 @@ Le cadeau|לֶה קאדוֹ|המתנה|3
 La piscine|לה פּיסין|הבריכה|3
 Le ballon|לֶה בּאלוֹן|הכדור|3
 Le journal|לֶה ז׳וּרנאל|העיתון|3
+Le dessin|לֶה דֶסֶן|הציור (רישום)|4
+La peinture|לה פֶּנטיוּר|הציור, הצבע|4
+Le roman|לֶה רוֹמאן|הרומן|4
+Le concert|לֶה קוֹנסֶר|הקונצרט|4
+La guitare|לה גיטאר|הגיטרה|4
+Le piano|לֶה פּיאנוֹ|הפסנתר|4
+La course|לה קוּרס|המרוץ|4
+L’équipe|לֶקיפּ|הקבוצה|4
+Le jouet|לֶה ז׳וּאֶה|הצעצוע|4
+L’émission|לֶמיסיוֹן|תוכנית הטלוויזיה|5
+La série|לה סֶרי|הסדרה|5
+L’exposition|לֶקספּוֹזיסיוֹן|התערוכה|5
+Le match|לֶה מאטש|המשחק (ספורט)|5
+Le joueur|לֶה ז׳וּאֶר|השחקן (ספורט)|5
+La randonnée|לה ראנדוֹנֶה|הטיול הרגלי|5
+La lecture|לה לֶקטיוּר|הקריאה|5
 --
 J’aime la musique.|ז׳ֶם לה מיוּזיק|אני אוהב / אוהבת מוזיקה|2
-On va au cinéma ?|אוֹן וָה או סינֶמה|הולכים לקולנוע?|3`]
+On va au cinéma ?|אוֹן וָה או סינֶמה|הולכים לקולנוע?|3`],
+["אגדות","Rue des Contes",`Le conte|לֶה קוֹנט|האגדה|4
+Le roi|לֶה רוּאה|המלך|4
+La reine|לה רֶן|המלכה|4
+Le prince|לֶה פּרֶנס|הנסיך|4
+La princesse|לה פּרֶנסֶס|הנסיכה|4
+La fée|לה פֶה|הפיה|4
+La sorcière|לה סוֹרסיֶיר|המכשפה|4
+L’ogre|לוֹגר|הענק הרשע|4
+Le carrosse|לֶה קארוֹס|הכרכרה|4
+La citrouille|לה סיטרוּיי|הדלעת|4
+Le bal|לֶה בּאל|הנשף|4
+La botte|לה בּוֹט|המגף|4
+Le panier|לֶה פּאניֶיה|הסל|4
+Le moulin|לֶה מוּלֶן|הטחנה|4
+Le trésor|לֶה טרֶזוֹר|האוצר|4
+La couronne|לה קוּרוֹן|הכתר|4
+Le royaume|לֶה רוּאיוֹם|הממלכה|4
+La magie|לה מאז׳י|הקסם|4
+Le secret|לֶה סֶקרֶה|הסוד|4
+--
+Il était une fois…|איל אֶטֶה יוּן פוּאה|היה היה פעם…|4
+Elle a une bonne idée.|אֶל א יוּן בּוֹנידֶה|יש לה רעיון טוב|4
+C’est une belle histoire.|סֶטיוּן בֶּליסטוּאר|זה סיפור יפה|4`],
+["מחשב ואינטרנט","Rue du Numérique",`Internet|אֶנטֶרנֶט|אינטרנט|5
+Le site|לֶה סיט|האתר|5
+Le mot de passe|לֶה מוֹ דֶה פּאס|הסיסמה|5
+L’écran|לֶקראן|המסך|5
+Le clavier|לֶה קלאביֶיה|המקלדת|5
+L’application|לאפְּליקאסיוֹן|האפליקציה|5
+Le message|לֶה מֶסאז׳|ההודעה|5
+Le courriel|לֶה קוּריֶיל|הדואר האלקטרוני|5
+Le fichier|לֶה פישיֶיה|הקובץ|5
+Télécharger|טֶלֶשארז׳ֶה|להוריד (קובץ)|5
+Cliquer|קליקֶה|ללחוץ, להקליק|5
+Enregistrer|אנרֶז׳יסטרֶה|לשמור, להקליט|5
+Le chargeur|לֶה שארז׳ֶר|המטען (לטלפון)|5
+La batterie|לה בּאטרי|הסוללה|5
+Le réseau|לֶה רֶזוֹ|הרשת, הקליטה|5
+L’imprimante|לֶנפּרימאנט|המדפסת|5
+--
+Il n’y a pas de réseau ici.|איל ניה פָּה דֶה רֶזוֹ איסי|אין כאן קליטה|5
+J’ai oublié mon mot de passe.|ז׳ֶה אוּבּליֶיה מוֹן מוֹ דֶה פּאס|שכחתי את הסיסמה|5`],
+["ארצות ועולם","Rue du Monde",`Le pays|לֶה פֶּיי|המדינה, הארץ|5
+La France|לה פראנס|צרפת|5
+Israël|איסראֶל|ישראל|5
+L’Espagne|לֶספּאן|ספרד|5
+L’Italie|ליטאלי|איטליה|5
+L’Allemagne|לאלמאן|גרמניה|5
+L’Angleterre|לאנגלֶטֶר|אנגליה|5
+Les États-Unis|לֶזֶטאזיוּני|ארצות הברית|5
+L’Europe|לֶרוֹפּ|אירופה|5
+La capitale|לה קאפּיטאל|עיר הבירה|5
+La frontière|לה פרוֹנטיֶיר|הגבול|5
+Le drapeau|לֶה דראפּוֹ|הדגל|5
+L’étranger|לֶטראנז׳ֶה|הזר, חו״ל|5
+Français|פראנסֶה|צרפתי|5
+Israélien|איסראֶליֶין|ישראלי|5
+Anglais|אנגלֶה|אנגלי|5
+Le nord|לֶה נוֹר|הצפון|5
+Le sud|לֶה סיוּד|הדרום|5
+L’est|לֶסט|המזרח|5
+L’ouest|לוּאֶסט|המערב|5
+--
+Je suis déjà allé en France.|ז׳ה סוּאי דֶז׳ה אלֶה אן פראנס|כבר הייתי בצרפת|5
+Tu viens de quel pays ?|טיוּ וייֶן דֶה קֶל פֶּיי|מאיזו ארץ את/ה?|5`],
+["לספר ולתאר","Rue des Récits",`--
+Hier, j’ai visité un musée.|אִיֶיר, ז׳ֶה ויזיטֶה אֶן מיוּזֶה|אתמול ביקרתי במוזיאון|5
+Le week-end dernier, je suis resté à la maison.|לֶה ויקֶנד דֶרניֶיה, ז׳ה סוּאי רֶסטֶה א לה מֶזוֹן|בסוף השבוע האחרון נשארתי בבית|5
+Nous avons bien mangé.|נוּזאבוֹן בּיֶין מאנז׳ֶה|אכלנו טוב|5
+Il a plu toute la journée.|איל א פְּליוּ טוּט לה ז׳וּרנֶה|ירד גשם כל היום|5
+C’était vraiment bien.|סֶטֶה וְרֶמאן בּיֶין|זה היה ממש טוב|5
+Quand j’étais petit, j’habitais ici.|קאן ז׳ֶטֶה פֶּטי, ז׳אבּיטֶה איסי|כשהייתי קטן גרתי כאן|5
+Mon frère est grand et sportif.|מוֹן פרֶר אֶה גראן אֶה ספּוֹרטיף|אח שלי גבוה וספורטיבי|5
+Elle a les cheveux longs et les yeux bruns.|אֶל א לֶה שבֶה לוֹן אֶה לֶזיֶה בּרֶן|יש לה שיער ארוך ועיניים חומות|5
+Il porte des lunettes.|איל פּוֹרט דֶה ליוּנֶט|הוא מרכיב משקפיים|5
+Elle est très sympathique.|אֶל אֶה טרֶה סֶנפּאטיק|היא מאוד חביבה|5`],
+["פגישות ותוכניות","Rue des Rendez-vous",`--
+Tu es libre samedi soir ?|טיוּ אֶה ליבּר סאמדי סוּאר|את/ה פנוי/ה בשבת בערב?|5
+On se retrouve à quelle heure ?|אוֹן סֶה רֶטרוּב א קֶל אֶר|באיזו שעה ניפגש?|5
+Rendez-vous devant le cinéma.|ראנדֶה ווּ דֶבאן לֶה סינֶמה|ניפגש מול הקולנוע|5
+Je suis désolé, je ne peux pas venir.|ז׳ה סוּאי דֶזוֹלֶה, ז׳ה נֶה פֶּה פָּה וֶניר|אני מצטער, אני לא יכול לבוא|5
+Avec plaisir !|אבֶק פְּלֶזיר|בשמחה!|5
+Ça dépend.|סה דֶפּאן|זה תלוי|5
+Je serai en retard.|ז׳ה סֶרֶה אן רֶטאר|אני אאחר|5
+Attends-moi, j’arrive !|אטאן מוּאה, ז׳אריב|חכה לי, אני מגיע!|5
+On pourrait dîner ensemble.|אוֹן פּוּרֶה דינֶה אנסאמבּל|אפשר לאכול ערב יחד|5
+Je voudrais prendre rendez-vous.|ז׳ה ווּדרֶה פּראנדר ראנדֶה ווּ|הייתי רוצה לקבוע תור|5`],
+["בעיות ותלונות","Rue des Problèmes",`--
+Il y a un problème avec ma chambre.|איליה אֶן פּרוֹבְּלֶם אבֶק מה שאמבּר|יש בעיה עם החדר שלי|5
+Il n’y a pas d’eau chaude.|איל ניה פָּה דוֹ שוֹד|אין מים חמים|5
+Le wifi ne marche pas.|לֶה ויפי נֶה מארש פָּה|ה־Wi-Fi לא עובד|5
+C’est trop bruyant, je ne peux pas dormir.|סֶה טרוֹ בּרוּאיאן, ז׳ה נֶה פֶּה פָּה דוֹרמיר|רועש מדי, אני לא יכול לישון|5
+Pourrais-je changer de chambre ?|פּוּרֶז׳ שאנז׳ֶה דֶה שאמבּר|אפשר להחליף חדר?|5
+Ce n’est pas ce que j’ai commandé.|סֶה נֶה פָּה סֶה קֶה ז׳ֶה קוֹמאנדֶה|זה לא מה שהזמנתי|5
+Il y a une erreur dans l’addition.|איליה יוּן אֶרֶר דאן לאדיסיוֹן|יש טעות בחשבון|5
+Je voudrais être remboursé.|ז׳ה ווּדרֶה אֶטר ראנבּוּרסֶה|הייתי רוצה לקבל החזר|5
+Mon train a été annulé.|מוֹן טרֶן א אֶטֶה אניוּלֶה|הרכבת שלי בוטלה|5
+J’ai raté ma correspondance.|ז׳ֶה ראטֶה מה קוֹרֶספּוֹנדאנס|פספסתי את ההחלפה|5
+Ma valise n’est pas arrivée.|מה ואליז נֶה פָּה אריבֶה|המזוודה שלי לא הגיעה|5
+Qu’est-ce qu’on peut faire ?|קֶס קוֹן פֶּה פֶר|מה אפשר לעשות?|5`]
 ];
 const ST=[
 {"l":1,"f":"Au café","h":"בבית הקפה","s":[["Bonjour ! Je voudrais un café, s’il vous plaît.","שלום! הייתי רוצה קפה, בבקשה.","בּוֹנז׳וּר! ז׳ה ווּדרֶה אֶן קאפֶה, סיל ווּ פְּלֶה"],["Oui. Un café au lait ?","כן. קפה עם חלב?","וּוי. אֶן קאפֶה או לֶה?"],["Non, merci. Un café et de l’eau.","לא, תודה. קפה ומים.","נוֹן, מֶרסי. אֶן קאפֶה אֶה דֶה לוֹ"],["D’accord. C’est tout ?","בסדר. זה הכול?","דאקוֹר. סֶה טוּ?"],["Oui. Combien ça coûte ?","כן. כמה זה עולה?","וּוי. קוֹמבּיֶין סה קוּט?"],["Trois euros, s’il vous plaît.","שלושה אירו, בבקשה.","טרוּאזֶרוֹ, סיל ווּ פְּלֶה"],["Merci, au revoir !","תודה, להתראות!","מֶרסי, או רֶבוּאר!"]],"g":[["tout","הכול"],["un euro","אירו"]],"q":[["מה הלקוח מזמין?","קפה ומים","קפה עם חלב","לחם וגבינה"],["כמה זה עולה?","שלושה אירו","שני אירו","חמישה אירו"],["מה אומרים בסוף?","להתראות","לילה טוב","בוקר טוב"]]},
@@ -730,25 +1299,64 @@ const ST=[
 {"l":2,"f":"La robe rouge","h":"השמלה האדומה","s":[["Sarah cherche une robe pour une fête.","שרה מחפשת שמלה למסיבה."],["Dans le magasin, elle voit une belle robe rouge.","בחנות היא רואה שמלה אדומה יפה."],["« Quel est le prix ? » demande Sarah.","״מה המחיר?״ שואלת שרה."],["« Quatre-vingts euros. » C’est trop cher.","״שמונים אירו.״ זה יקר מדי."],["Elle regarde une robe verte, mais elle est trop petite.","היא מסתכלת על שמלה ירוקה, אבל היא קטנה מדי."],["La vendeuse dit : « Aujourd’hui, la robe rouge est à quarante euros. »","המוכרת אומרת: ״היום השמלה האדומה בארבעים אירו.״"],["« C’est vrai ? Je la prends ! »","״באמת? אני לוקחת אותה!״"],["Sarah paye par carte. Elle est très contente.","שרה משלמת בכרטיס. היא מרוצה מאוד."]],"g":[["une fête","מסיבה"],["la vendeuse","המוכרת"],["c’est vrai ?","באמת?"]],"q":[["למה שרה צריכה שמלה?","למסיבה","לעבודה","לטיול"],["מה הבעיה בשמלה הירוקה?","היא קטנה מדי","היא יקרה מדי","היא ישנה"],["כמה שרה משלמת?","ארבעים אירו","שמונים אירו","עשרים אירו"]]},
 {"l":3,"f":"Le parapluie jaune","h":"המטרייה הצהובה","s":[["Chaque matin, Monsieur Blanc prend le bus avec son parapluie jaune.","כל בוקר מר בלאן נוסע באוטובוס עם המטרייה הצהובה שלו."],["Ses collègues rient, parce qu’il ne pleut jamais.","העמיתים שלו צוחקים, כי אף פעם לא יורד גשם."],["« On ne sait jamais », répond-il toujours.","״אי אפשר לדעת״, הוא תמיד עונה."],["Un jour d’octobre, il oublie le parapluie dans le bus.","יום אחד באוקטובר הוא שוכח את המטרייה באוטובוס."],["L’après-midi, un grand orage arrive sur la ville.","אחר הצהריים מגיעה לעיר סופה גדולה."],["Monsieur Blanc attend devant le bureau, triste et sans parapluie.","מר בלאן מחכה מול המשרד, עצוב ובלי מטרייה."],["Une jeune femme marche vers lui avec un parapluie jaune.","אישה צעירה הולכת לקראתו עם מטרייה צהובה."],["« Bonjour, je crois que c’est à vous. Il était dans le bus. »","״שלום, אני חושבת שזה שלך. היא הייתה באוטובוס.״"],["« Merci beaucoup ! Où allez-vous ? »","״תודה רבה! לאן את הולכת?״"],["Ils marchent ensemble sous la pluie, et personne ne rit.","הם הולכים יחד בגשם, ואף אחד לא צוחק."]],"g":[["chaque","כל"],["l’après-midi","אחר הצהריים"],["vers","לעבר"],["il était","הוא היה"],["ensemble","יחד"],["personne","אף אחד"]],"q":[["למה העמיתים צוחקים?","כי אף פעם לא יורד גשם","כי המטרייה קטנה","כי הוא מאחר"],["איפה הוא שוכח את המטרייה?","באוטובוס","במשרד","במסעדה"],["מי מחזיר אותה?","אישה צעירה","נהג האוטובוס","עמית לעבודה"]]},
 {"l":3,"f":"La soupe de grand-mère","h":"המרק של סבתא","s":[["Le dimanche, Hugo va chez sa grand-mère, dans un petit village.","בימי ראשון הוגו נוסע לסבתא שלו, בכפר קטן."],["Elle cuisine la meilleure soupe du village.","היא מבשלת את המרק הכי טוב בכפר."],["« Quel est ton secret ? » demande Hugo.","״מה הסוד שלך?״ שואל הוגו."],["« Des carottes, des pommes de terre, un oignon, et autre chose », dit-elle.","״גזר, תפוחי אדמה, בצל, ועוד משהו״, היא אומרת."],["Hugo regarde dans le réfrigérateur et derrière la porte.","הוגו מסתכל במקרר ומאחורי הדלת."],["Il trouve du miel. « C’est ça ? » « Non ! »","הוא מוצא דבש. ״זה זה?״ ״לא!״"],["Il trouve un citron. « C’est ça ? » « Encore non ! »","הוא מוצא לימון. ״זה זה?״ ״שוב לא!״"],["Enfin, sa grand-mère met deux assiettes sur la table.","לבסוף סבתא שלו שמה שתי צלחות על השולחן."],["« Le secret, c’est de manger ensemble. »","״הסוד הוא לאכול ביחד.״"],["Hugo sourit et demande encore un peu de soupe.","הוגו מחייך ומבקש עוד קצת מרק."]],"g":[["la meilleure","הכי טובה"],["le secret","הסוד"],["autre chose","משהו אחר"],["enfin","לבסוף"],["elle met","היא שמה"],["il sourit","הוא מחייך"]],"q":[["מתי הוגו נוסע לסבתא?","ביום ראשון","ביום שישי","בקיץ"],["מה הוא מוצא?","דבש ולימון","בצל וגזר","לחם וגבינה"],["מה הסוד של המרק?","לאכול ביחד","הדבש","הלימון"]]},
-{"l":3,"f":"Le mauvais train","h":"הרכבת הלא נכונה","s":[["Daniel est étudiant. Il est en vacances en France.","דניאל סטודנט. הוא בחופשה בצרפת."],["À la gare, il court et il monte dans un train.","בתחנה הוא רץ ועולה על רכבת."],["Il veut aller à Lyon, mais le train va à Marseille !","הוא רוצה לנסוע לליון, אבל הרכבת נוסעת למרסיי!"],["« Ce n’est pas grave, dit une vieille dame. Marseille est une belle ville. »","״לא נורא״, אומרת גברת זקנה. ״מרסיי היא עיר יפה.״"],["Elle lui donne une pêche et parle de la mer.","היא נותנת לו אפרסק ומדברת על הים."],["Trois heures après, Daniel descend du train.","אחרי שלוש שעות דניאל יורד מהרכבת."],["Il voit le soleil, les bateaux et le vieux port.","הוא רואה את השמש, את הסירות ואת הנמל הישן."],["Il appelle son ami : « Je suis à Marseille ! »","הוא מתקשר לחבר שלו: ״אני במרסיי!״"],["« Mais pourquoi ? » « C’est une erreur, et je suis très heureux ! »","״אבל למה?״ ״זאת טעות, ואני מאושר מאוד!״"],["Aujourd’hui, Daniel habite à Marseille.","היום דניאל גר במרסיי."]],"g":[["ce n’est pas grave","לא נורא"],["la dame","הגברת"],["le port","הנמל"],["une erreur","טעות"]],"q":[["לאן דניאל רצה לנסוע?","לליון","לפריז","למרסיי"],["מה הגברת נותנת לו?","אפרסק","כרטיס","ספר"],["איפה דניאל גר היום?","במרסיי","בליון","בפריז"]]}];
-const A=[];T.forEach((t,ti)=>{let s=0;t[2].split('\n').forEach(l=>{if(l==='--'){s=1;return}const[f,r,h,l2]=l.split('|');A.push({f,r,h,l:+l2||1,s,t:ti,i:A.length})})});
+{"l":3,"f":"Le mauvais train","h":"הרכבת הלא נכונה","s":[["Daniel est étudiant. Il est en vacances en France.","דניאל סטודנט. הוא בחופשה בצרפת."],["À la gare, il court et il monte dans un train.","בתחנה הוא רץ ועולה על רכבת."],["Il veut aller à Lyon, mais le train va à Marseille !","הוא רוצה לנסוע לליון, אבל הרכבת נוסעת למרסיי!"],["« Ce n’est pas grave, dit une vieille dame. Marseille est une belle ville. »","״לא נורא״, אומרת גברת זקנה. ״מרסיי היא עיר יפה.״"],["Elle lui donne une pêche et parle de la mer.","היא נותנת לו אפרסק ומדברת על הים."],["Trois heures après, Daniel descend du train.","אחרי שלוש שעות דניאל יורד מהרכבת."],["Il voit le soleil, les bateaux et le vieux port.","הוא רואה את השמש, את הסירות ואת הנמל הישן."],["Il appelle son ami : « Je suis à Marseille ! »","הוא מתקשר לחבר שלו: ״אני במרסיי!״"],["« Mais pourquoi ? » « C’est une erreur, et je suis très heureux ! »","״אבל למה?״ ״זאת טעות, ואני מאושר מאוד!״"],["Aujourd’hui, Daniel habite à Marseille.","היום דניאל גר במרסיי."]],"g":[["ce n’est pas grave","לא נורא"],["la dame","הגברת"],["le port","הנמל"],["une erreur","טעות"]],"q":[["לאן דניאל רצה לנסוע?","לליון","לפריז","למרסיי"],["מה הגברת נותנת לו?","אפרסק","כרטיס","ספר"],["איפה דניאל גר היום?","במרסיי","בליון","בפריז"]]},
+{"l":4,"f":"Boucle d’or","h":"זהבה ושלושת הדובים","s":[["Il était une fois trois ours : un grand, un moyen et un petit.","היו היו פעם שלושה דובים: גדול, בינוני וקטן."],["Un matin, leur soupe est trop chaude, alors ils vont marcher dans la forêt.","בוקר אחד המרק שלהם חם מדי, אז הם הולכים לטייל ביער."],["Une petite fille blonde, Boucle d’or, arrive devant leur maison.","ילדה קטנה ובלונדינית, זהבה, מגיעה לבית שלהם."],["Elle frappe à la porte. Personne ne répond, et elle entre.","היא דופקת בדלת. אף אחד לא עונה, והיא נכנסת."],["Sur la table, il y a trois bols de soupe.","על השולחן יש שלוש קערות מרק."],["Le grand bol est trop chaud, le moyen est trop froid, mais le petit est parfait.","הקערה הגדולה חמה מדי, הבינונית קרה מדי, אבל הקטנה מושלמת."],["Elle mange toute la soupe du petit ours.","היא אוכלת את כל המרק של הדוב הקטן."],["Ensuite, elle s’assoit sur la petite chaise, et la chaise se casse !","אחר כך היא מתיישבת על הכיסא הקטן, והכיסא נשבר!"],["Fatiguée, elle monte dans la chambre et elle dort dans le petit lit.","עייפה, היא עולה לחדר וישנה במיטה הקטנה."],["Les ours rentrent. « Quelqu’un a mangé ma soupe ! » dit le petit ours.","הדובים חוזרים. ״מישהו אכל את המרק שלי!״ אומר הדוב הקטן."],["« Et quelqu’un dort dans mon lit ! »","״ומישהו ישן במיטה שלי!״"],["Boucle d’or se réveille, voit les trois ours et a très peur.","זהבה מתעוררת, רואה את שלושת הדובים ונבהלת מאוד."],["Elle saute par la fenêtre et court jusqu’à sa maison.","היא קופצת מהחלון ורצה עד הבית שלה."]],"g":[["moyen","בינוני"],["blonde","בלונדינית"],["il y a","יש"],["elle s’assoit","היא מתיישבת"]],"q":[["למה הדובים יוצאים מהבית?","המרק חם מדי","הם מחפשים אוכל","הם פוחדים"],["מה קורה לכיסא הקטן?","הוא נשבר","הוא נעלם","הדוב יושב עליו"],["איפה הדובים מוצאים את זהבה?","במיטה הקטנה","במטבח","ביער"]]},
+{"l":4,"f":"Le Lièvre et la Tortue","h":"הארנבת והצב","s":[["Le lièvre est très rapide, et il est très fier.","הארנבת מהירה מאוד, והיא גאה מאוד."],["Chaque jour, il rit de la tortue : « Tu es trop lente ! »","כל יום היא צוחקת על הצב: ״אתה איטי מדי!״"],["Un jour, la tortue répond : « Faisons une course jusqu’à la rivière. »","יום אחד הצב עונה: ״בוא נעשה מרוץ עד הנחל.״"],["Tous les animaux viennent regarder.","כל החיות באות לצפות."],["Le lièvre part très vite. Bientôt, il est loin devant.","הארנבת יוצאת מהר מאוד. עד מהרה היא רחוקה מקדימה."],["« J’ai le temps », pense-t-il, et il dort sous un arbre.","״יש לי זמן״, היא חושבת, וישנה מתחת לעץ."],["La tortue marche lentement, mais elle ne s’arrête jamais.","הצב הולך לאט, אבל הוא אף פעם לא עוצר."],["Elle passe devant le lièvre, qui dort encore.","הוא עובר על פני הארנבת, שעדיין ישנה."],["Quand le lièvre se réveille, il est trop tard.","כשהארנבת מתעוררת, כבר מאוחר מדי."],["La tortue est à la rivière. Elle a gagné !","הצב כבר בנחל. הוא ניצח!"]],"g":[["lentement","לאט"],["faisons","בוא נעשה"],["tous les animaux","כל החיות"],["elle passe","היא עוברת"]],"q":[["עד לאן המרוץ?","עד הנחל","עד הגבעה","עד הכפר"],["למה הארנבת מפסידה?","היא נרדמת","היא נופלת","היא הולכת לאיבוד"],["מה הצב לא עושה אף פעם?","לא עוצר","לא צוחק","לא מדבר"]]},
+{"l":4,"f":"Le Petit Chaperon rouge","h":"כיפה אדומה","s":[["Une petite fille porte toujours un chaperon rouge.","ילדה קטנה לובשת תמיד כיפה אדומה."],["Sa mère lui donne un panier avec un gâteau et du beurre.","אימא שלה נותנת לה סל עם עוגה וחמאה."],["« Va chez ta grand-mère. Elle est malade. »","״לכי לסבתא שלך. היא חולה.״"],["Dans la forêt, elle rencontre un loup.","ביער היא פוגשת זאב."],["« Où vas-tu ? » demande le loup. « Chez ma grand-mère. »","״לאן את הולכת?״ שואל הזאב. ״לסבתא שלי.״"],["Le loup court vite et arrive le premier.","הזאב רץ מהר ומגיע ראשון."],["Il mange la grand-mère et se couche dans son lit.","הוא אוכל את הסבתא ונשכב במיטה שלה."],["La petite fille entre. « Grand-mère, comme tu as de grandes oreilles ! »","הילדה נכנסת. ״סבתא, איזה אוזניים גדולות יש לך!״"],["« C’est pour mieux t’écouter, mon enfant. »","״זה כדי לשמוע אותך טוב יותר, ילדתי.״"],["« Comme tu as de grandes dents ! » « C’est pour te manger ! »","״איזה שיניים גדולות יש לך!״ ״זה כדי לאכול אותך!״"],["Un chasseur entend les cris et entre dans la maison.","צייד שומע את הצעקות ונכנס לבית."],["Il sauve la petite fille et sa grand-mère.","הוא מציל את הילדה ואת סבתא שלה."],["Depuis ce jour, elle ne parle plus aux loups.","מאז אותו יום היא לא מדברת יותר עם זאבים."]],"g":[["un chaperon","כיפה, ברדס"],["mieux","טוב יותר"],["un chasseur","צייד"],["il sauve","הוא מציל"],["ne… plus","כבר לא"]],"q":[["מה יש בסל?","עוגה וחמאה","לחם ויין","תפוחים"],["את מי היא פוגשת ביער?","זאב","דוב","שועל"],["מי מציל אותן?","הצייד","האימא","הנסיך"]]},
+{"l":4,"f":"Le Corbeau et le Renard","h":"העורב והשועל","s":[["Un corbeau est sur une branche. Il tient un fromage.","עורב עומד על ענף. הוא מחזיק גבינה."],["Un renard sent le fromage et il a très faim.","שועל מריח את הגבינה, והוא רעב מאוד."],["Il ne peut pas monter dans l’arbre, mais il est intelligent.","הוא לא יכול לטפס על העץ, אבל הוא חכם."],["« Bonjour, Monsieur le Corbeau ! Vous êtes magnifique ! »","״שלום, אדון עורב! אתה נהדר!״"],["« Vos plumes sont si belles ! Et votre voix ? »","״הנוצות שלך כל כך יפות! והקול שלך?״"],["« Chantez, s’il vous plaît. Je veux vous écouter. »","״שיר, בבקשה. אני רוצה להקשיב לך.״"],["Le corbeau est très fier. Il ouvre le bec pour chanter.","העורב גאה מאוד. הוא פותח את המקור כדי לשיר."],["Le fromage tombe, et le renard l’attrape tout de suite.","הגבינה נופלת, והשועל תופס אותה מיד."],["« Merci pour le repas, dit le renard. Et voici une leçon : »","״תודה על הארוחה״, אומר השועל. ״והנה שיעור:״"],["« il ne faut pas croire tous les compliments. »","״לא צריך להאמין לכל המחמאות.״"]],"g":[["une plume","נוצה"],["la voix","הקול"],["le bec","המקור"],["il faut","צריך"],["un compliment","מחמאה"]],"q":[["מה העורב מחזיק?","גבינה","לחם","דג"],["מה השועל מבקש ממנו?","לשיר","לרדת מהעץ","לתת לו חצי"],["מה הלקח?","לא להאמין לכל מחמאה","לא לשיר בקול","לא לאכול גבינה"]]},
+{"l":4,"f":"Cendrillon","h":"סינדרלה","s":[["Cendrillon vit avec sa belle-mère et ses deux belles-sœurs.","סינדרלה גרה עם אימא חורגת ושתי אחיות חורגות."],["Elles sont méchantes, et Cendrillon fait tout le travail de la maison.","הן רעות, וסינדרלה עושה את כל עבודות הבית."],["Un jour, le prince invite toutes les filles du royaume à un bal.","יום אחד הנסיך מזמין לנשף את כל הבנות בממלכה."],["Cendrillon n’a pas de robe. Elle reste seule et elle pleure.","לסינדרלה אין שמלה. היא נשארת לבד ובוכה."],["Une fée arrive et change une citrouille en carrosse.","פיה מגיעה והופכת דלעת לכרכרה."],["Elle lui donne une belle robe et des chaussures de verre.","היא נותנת לה שמלה יפה ונעלי זכוכית."],["« Mais attention, rentre avant minuit ! »","״אבל שימי לב, תחזרי לפני חצות!״"],["Au bal, le prince danse seulement avec elle.","בנשף הנסיך רוקד רק איתה."],["À minuit, Cendrillon part très vite et perd une chaussure dans l’escalier.","בחצות סינדרלה הולכת מהר מאוד ומאבדת נעל במדרגות."],["Le prince cherche partout la fille de la chaussure de verre.","הנסיך מחפש בכל מקום את הבת של נעל הזכוכית."],["Les deux sœurs essayent la chaussure, mais elle est trop petite.","שתי האחיות מנסות את הנעל, אבל היא קטנה מדי."],["Cendrillon l’essaye aussi, et elle est parfaite !","גם סינדרלה מנסה אותה, והיא מתאימה בדיוק!"],["Le prince et Cendrillon se marient, et ils sont très heureux.","הנסיך וסינדרלה מתחתנים, והם מאושרים מאוד."]],"g":[["la belle-mère","האם החורגת, וגם החמות"],["attention","זהירות"],["le verre","זכוכית"],["ils se marient","הם מתחתנים"]],"q":[["למה הדלעת הופכת?","לכרכרה","לשמלה","לסוס"],["עד מתי היא צריכה לחזור?","לפני חצות","לפני הבוקר","לפני הערב"],["איפה היא מאבדת את הנעל?","במדרגות","בכרכרה","בגינה"]]},
+{"l":4,"f":"Le Chat botté","h":"החתול במגפיים","s":[["Un pauvre garçon n’a pas d’argent. Il a seulement un chat.","לנער עני אין כסף. יש לו רק חתול."],["« Donne-moi un sac et des bottes, dit le chat, et tu seras riche. »","״תן לי שק ומגפיים״, אומר החתול, ״ותהיה עשיר.״"],["Le chat attrape un lapin et il l’apporte au roi.","החתול תופס ארנב ומביא אותו למלך."],["« C’est un cadeau de mon maître, le marquis de Carabas. »","״זאת מתנה מהאדון שלי, המרקיז מקרבאס.״"],["Un jour, le roi et sa fille passent près de la rivière.","יום אחד המלך והבת שלו עוברים ליד הנחל."],["Le chat dit à son maître : « Va dans l’eau, vite ! »","החתול אומר לאדונו: ״היכנס למים, מהר!״"],["Puis il crie : « Au secours ! Aidez le marquis de Carabas ! »","ואז הוא צועק: ״הצילו! עזרו למרקיז מקרבאס!״"],["Le roi lui donne de beaux habits, et la princesse le trouve très beau.","המלך נותן לו בגדים יפים, והנסיכה חושבת שהוא יפה מאוד."],["Le chat court jusqu’au château d’un ogre.","החתול רץ עד הטירה של ענק רשע."],["« Pouvez-vous devenir une petite souris ? » demande le chat.","״אתה יכול להפוך לעכבר קטן?״ שואל החתול."],["« C’est facile ! » dit l’ogre, et il devient une souris.","״זה קל!״ אומר הענק, והופך לעכבר."],["Le chat saute et mange la souris.","החתול קופץ ואוכל את העכבר."],["« Bienvenue au château du marquis de Carabas ! » dit-il au roi.","״ברוכים הבאים לטירה של המרקיז מקרבאס!״ הוא אומר למלך."],["Le garçon se marie avec la princesse, et le chat devient un grand seigneur.","הנער מתחתן עם הנסיכה, והחתול נעשה אציל גדול."]],"g":[["tu seras","אתה תהיה"],["il apporte","הוא מביא"],["le maître","האדון"],["les habits","הבגדים"],["bienvenue","ברוכים הבאים"],["un seigneur","אציל"]],"q":[["מה החתול מבקש?","שק ומגפיים","כסף","אוכל"],["למה הענק הופך?","לעכבר","לאריה","לארנב"],["עם מי הנער מתחתן?","עם הנסיכה","עם הפיה","עם המלכה"]]},
+{"l":4,"f":"Le panier","h":"הסל","b":"Le Petit Chaperon rouge","bh":"כיפה אדומה","n":1,"a":8,"s":[["Il était une fois une petite fille très gentille. Elle habitait près d’une grande forêt.","הייתה פעם ילדה קטנה ונחמדה מאוד. היא גרה ליד יער גדול."],["Sa grand-mère l’aimait beaucoup.","סבתא שלה אהבה אותה מאוד."],["Un jour, elle lui a donné un joli chaperon rouge.","יום אחד היא נתנה לה כיפה אדומה יפה."],["La petite fille le portait tous les jours.","הילדה לבשה אותה בכל יום."],["Alors, tout le monde l’appelait « le Petit Chaperon rouge ».","לכן כולם קראו לה ״כיפה אדומה״."],["Un matin, sa mère a préparé une galette.","בוקר אחד אימא שלה הכינה עוגה."],["« Ta grand-mère est malade, dit-elle. Va la voir. »","״סבתא שלך חולה״, היא אומרת. ״לכי לבקר אותה.״"],["« Porte-lui cette galette et ce petit pot de beurre. »","״קחי לה את העוגה הזאת ואת צנצנת החמאה הקטנה.״"],["« Reste sur le chemin, et ne parle pas aux inconnus. »","״תישארי על השביל, ואל תדברי עם זרים.״"],["« Oui, maman, je vais faire attention », répond la petite fille.","״כן, אימא, אני אזהר״, עונה הילדה."],["Elle prend son panier et elle part tout de suite.","היא לוקחת את הסל ויוצאת מיד."]],"g":[["elle habitait","היא גרה (בעבר)"],["une galette","עוגה שטוחה"],["un pot","צנצנת"],["le chemin","השביל"],["un inconnu","זר"],["faire attention","להיזהר"]],"q":[["מי נתנה לילדה את הכיפה?","הסבתא","האימא","השכנה"],["ממה האימא מזהירה?","לא לדבר עם זרים","לא לאכול את העוגה","לא לחזור מאוחר"]]},
+{"l":4,"f":"La rencontre","h":"הפגישה","b":"Le Petit Chaperon rouge","bh":"כיפה אדומה","n":2,"a":8,"s":[["La maison de la grand-mère est de l’autre côté de la forêt.","הבית של הסבתא נמצא בצד השני של היער."],["Sous les arbres, il fait sombre, mais la petite fille n’a pas peur.","מתחת לעצים חשוך, אבל הילדה לא מפחדת."],["Soudain, un grand loup arrive devant elle.","פתאום זאב גדול מגיע מולה."],["Il a très faim, mais des bûcherons travaillent près du chemin.","הוא רעב מאוד, אבל חוטבי עצים עובדים ליד השביל."],["« Bonjour, Petit Chaperon rouge ! Où vas-tu si tôt ? »","״שלום, כיפה אדומה! לאן את הולכת כל כך מוקדם?״"],["« Je vais chez ma grand-mère. Elle est malade. »","״אני הולכת לסבתא שלי. היא חולה.״"],["« Et qu’est-ce que tu as dans ton panier ? »","״ומה יש לך בסל?״"],["« Une galette et un petit pot de beurre. »","״עוגה וצנצנת קטנה של חמאה.״"],["« Est-ce qu’elle habite loin ? » demande le loup.","״היא גרה רחוק?״ שואל הזאב."],["« Oui, après le moulin, dans la première maison du village. »","״כן, אחרי הטחנה, בבית הראשון בכפר.״"],["Le loup pense : « Je vais manger la grand-mère, et la petite fille aussi ! »","הזאב חושב: ״אני אוכל את הסבתא, וגם את הילדה!״"]],"g":[["de l’autre côté","בצד השני"],["il fait sombre","חשוך"],["soudain","פתאום"],["un bûcheron","חוטב עצים"],["qu’est-ce que","מה"]],"q":[["למה הזאב לא אוכל את הילדה מיד?","יש אנשים בסביבה","הוא לא רעב","הוא מפחד ממנה"],["איפה הסבתא גרה?","אחרי הטחנה","ליד הנחל","בתוך היער"]]},
+{"l":4,"f":"Les fleurs","h":"הפרחים","b":"Le Petit Chaperon rouge","bh":"כיפה אדומה","n":3,"a":8,"s":[["« Regarde ces belles fleurs ! dit le loup. Ta grand-mère va être contente. »","״תראי את הפרחים היפים האלה!״ אומר הזאב. ״סבתא שלך תשמח.״"],["La petite fille regarde autour d’elle.","הילדה מסתכלת סביבה."],["Il y a partout des fleurs rouges, jaunes et bleues.","בכל מקום יש פרחים אדומים, צהובים וכחולים."],["« C’est une bonne idée », pense-t-elle, et elle quitte le chemin.","״זה רעיון טוב״, היא חושבת, ועוזבת את השביל."],["Elle prend une fleur, puis une autre, et elle va toujours plus loin.","היא לוקחת פרח, ואז עוד אחד, והולכת רחוק יותר ויותר."],["Elle court après les papillons et elle oublie l’heure.","היא רצה אחרי הפרפרים ושוכחת מהשעה."],["Pendant ce temps, le loup prend un chemin plus court.","בינתיים הזאב הולך בדרך קצרה יותר."],["Il court très vite, et il arrive le premier.","הוא רץ מהר מאוד ומגיע ראשון."],["Il frappe à la porte de la grand-mère : toc, toc, toc !","הוא דופק בדלת של הסבתא: טוק, טוק, טוק!"]],"g":[["autour de","מסביב ל־"],["il y a","יש"],["quitter","לעזוב"],["une autre","אחרת, עוד אחת"],["pendant ce temps","בינתיים"]],"q":[["למה הילדה עוזבת את השביל?","כדי לקטוף פרחים","כדי לברוח מהזאב","כי היא עייפה"],["איך הזאב מגיע ראשון?","הוא הולך בדרך קצרה","הוא יוצא לפניה","הוא נוסע בכרכרה"]]},
+{"l":4,"f":"Chez la grand-mère","h":"אצל הסבתא","b":"Le Petit Chaperon rouge","bh":"כיפה אדומה","n":4,"a":8,"s":[["« Qui est là ? » demande la grand-mère dans son lit.","״מי שם?״ שואלת הסבתא במיטה."],["« C’est le Petit Chaperon rouge », dit le loup d’une voix douce.","״זאת כיפה אדומה״, אומר הזאב בקול עדין."],["« J’ai une galette et du beurre pour toi. »","״יש לי עוגה וחמאה בשבילך.״"],["« Entre, mon enfant, la porte est ouverte. »","״היכנסי, ילדתי, הדלת פתוחה.״"],["Le loup entre, saute sur le lit et mange la grand-mère !","הזאב נכנס, קופץ על המיטה ואוכל את הסבתא!"],["Ensuite, il met ses vêtements et son bonnet.","אחר כך הוא לובש את הבגדים ואת כובע הלילה שלה."],["Il ferme les rideaux, se couche dans le lit et attend.","הוא סוגר את הווילונות, נשכב במיטה ומחכה."],["Enfin, la petite fille arrive avec ses fleurs.","לבסוף הילדה מגיעה עם הפרחים שלה."],["Elle est surprise, parce que la porte est ouverte.","היא מופתעת, כי הדלת פתוחה."],["« Bonjour, grand-mère ! » Personne ne répond.","״שלום, סבתא!״ אף אחד לא עונה."]],"g":[["la voix","הקול"],["les vêtements","הבגדים"],["un bonnet","כובע"],["parce que","כי"]],"q":[["מה הזאב לובש?","את הבגדים של הסבתא","את הכיפה האדומה","מעיל"],["ממה הילדה מופתעת?","הדלת פתוחה","הבית ריק","אין אור בכפר"]]},
+{"l":4,"f":"Les grandes dents","h":"השיניים הגדולות","b":"Le Petit Chaperon rouge","bh":"כיפה אדומה","n":5,"a":8,"s":[["Elle va près du lit. Sa grand-mère a l’air étrange.","היא מתקרבת למיטה. סבתא שלה נראית מוזר."],["« Grand-mère, comme tu as de grands bras ! »","״סבתא, איזה זרועות גדולות יש לך!״"],["« C’est pour mieux t’embrasser, mon enfant. »","״זה כדי לחבק אותך טוב יותר, ילדתי.״"],["« Grand-mère, comme tu as de grandes oreilles ! »","״סבתא, איזה אוזניים גדולות יש לך!״"],["« C’est pour mieux t’écouter, mon enfant. »","״זה כדי לשמוע אותך טוב יותר, ילדתי.״"],["« Grand-mère, comme tu as de grands yeux ! »","״סבתא, איזה עיניים גדולות יש לך!״"],["« C’est pour mieux te voir, mon enfant. »","״זה כדי לראות אותך טוב יותר, ילדתי.״"],["« Grand-mère, comme tu as de grandes dents ! »","״סבתא, איזה שיניים גדולות יש לך!״"],["« C’est pour mieux te manger ! »","״זה כדי לאכול אותך טוב יותר!״"],["Le loup saute du lit et il mange le Petit Chaperon rouge.","הזאב קופץ מהמיטה ואוכל את כיפה אדומה."],["Puis il se couche et il dort. Il ronfle très fort.","ואז הוא נשכב וישן. הוא נוחר חזק מאוד."]],"g":[["avoir l’air","להיראות"],["embrasser","לחבק, לנשק"],["mieux","טוב יותר"],["ronfler","לנחור"]],"q":[["על מה הילדה שואלת קודם?","על הזרועות","על השיניים","על העיניים"],["מה הזאב עושה בסוף הפרק?","ישן ונוחר","בורח ליער","אוכל את העוגה"]]},
+{"l":4,"f":"Le chasseur","h":"הצייד","b":"Le Petit Chaperon rouge","bh":"כיפה אדומה","n":6,"a":8,"s":[["Un chasseur passe devant la maison.","צייד עובר ליד הבית."],["« La vieille dame ronfle très fort, pense-t-il. Est-elle malade ? »","״הגברת הזקנה נוחרת חזק מאוד״, הוא חושב. ״האם היא חולה?״"],["Il entre, et il voit le loup dans le lit.","הוא נכנס ורואה את הזאב במיטה."],["« Ah, c’est toi ! Je te cherche depuis longtemps ! »","״אה, זה אתה! אני מחפש אותך כבר מזמן!״"],["Il prend des ciseaux et il ouvre le ventre du loup.","הוא לוקח מספריים ופותח את הבטן של הזאב."],["La petite fille sort la première. « J’ai eu très peur ! »","הילדה יוצאת ראשונה. ״פחדתי מאוד!״"],["Puis la grand-mère sort aussi. Elle est faible, mais elle va bien.","אחר כך גם הסבתא יוצאת. היא חלשה, אבל שלומה טוב."],["Ils mettent de grosses pierres dans le ventre du loup.","הם שמים אבנים גדולות בבטן של הזאב."],["Le loup se réveille et veut courir, mais les pierres sont trop lourdes.","הזאב מתעורר ורוצה לרוץ, אבל האבנים כבדות מדי."],["Il tombe, et c’est la fin du loup.","הוא נופל, וזה הסוף של הזאב."],["Tous les trois sont très contents, et ils mangent la galette.","שלושתם שמחים מאוד, והם אוכלים את העוגה."],["« Je ne vais plus jamais quitter le chemin », dit le Petit Chaperon rouge.","״אני לעולם לא אעזוב שוב את השביל״, אומרת כיפה אדומה."]],"g":[["depuis longtemps","כבר מזמן"],["des ciseaux","מספריים"],["j’ai eu peur","פחדתי"],["la fin","הסוף"],["ne… plus jamais","לעולם לא עוד"]],"q":[["למה הצייד נכנס לבית?","הוא שומע נחירות חזקות","הוא שומע צעקות","הוא רעב"],["מה שמים בבטן של הזאב?","אבנים","פרחים","תפוחי אדמה"]]}];
+const GR=[
+{"l":1,"h":"זכר ונקבה: ה״א הידיעה","f":"Le, la, les","x":["בצרפתית לכל שם עצם יש מין, זכר או נקבה. המין לא תמיד זהה לעברית, ולכן כדאי ללמוד כל מילה יחד עם ה־le או ה־la שלה.","לפני תנועה, ובדרך כלל גם לפני h, גם le וגם la מתקצרים ל־l’. ברבים תמיד les."],"r":[["le livre","הספר (זכר)"],["la table","השולחן (נקבה)"],["l’hôtel","המלון (לפני h או תנועה)"],["les enfants","הילדים (רבים)"]],"e":[["La gare est loin.","תחנת הרכבת רחוקה."],["Les enfants mangent.","הילדים אוכלים."]],"q":[["___ pain (זכר)","le","la","l’"],["___ gare (נקבה)","la","le","les"],["___ hôtel","l’","le","la"],["___ légumes (רבים)","les","le","la"]]},
+{"l":1,"h":"״ספר אחד״ ו״ספרים״","f":"Un, une, des","x":["לפני דבר לא מסוים אומרים un בזכר, une בנקבה ו־des ברבים. בעברית אין לזה מילה, אבל בצרפתית אי אפשר לדלג עליה."],"r":[["un café","קפה (זכר)"],["une chambre","חדר (נקבה)"],["des amis","חברים (רבים)"]],"e":[["Je voudrais un café.","הייתי רוצה קפה."],["J’ai une réservation.","יש לי הזמנה."]],"q":[["Je voudrais ___ café.","un","une","des"],["J’ai ___ réservation.","une","un","des"],["Il a ___ enfants.","des","un","une"]]},
+{"l":1,"h":"כינויי הגוף","f":"Je, tu, il, elle","x":["tu הוא פנייה לחבר, לילד או לבן משפחה. vous הוא פנייה מנומסת לאדם אחד, וגם פנייה לכמה אנשים. עם אנשים שלא מכירים אומרים vous.","on פירושו ״אנחנו״ בשפת היום־יום, והפועל אחריו מוטה כמו עם il."],"r":[["je","אני"],["tu","אתה, את"],["il / elle","הוא / היא"],["on","אנחנו (בדיבור)"],["nous","אנחנו"],["vous","אתם, או פנייה מנומסת"],["ils / elles","הם / הן"]],"e":[["Vous parlez français ?","אתם מדברים צרפתית?"],["On va au restaurant.","אנחנו הולכים למסעדה."]],"q":[["פנייה למוכר בחנות","vous","tu","nous"],["״היא״","elle","il","on"],["״הם״","ils","il","vous"]]},
+{"l":1,"h":"הפועל ״להיות״","f":"Être","x":["בעברית אומרים ״אני עייף״, בלי פועל. בצרפתית חייבים להוסיף את être: ״אני הנני עייף״."],"r":[["je suis","אני (הנני)"],["tu es","אתה, את"],["il est, elle est","הוא, היא"],["nous sommes","אנחנו"],["vous êtes","אתם, פנייה מנומסת"],["ils sont, elles sont","הם, הן"]],"e":[["Je suis fatigué.","אני עייף."],["Nous sommes à Paris.","אנחנו בפריז."]],"q":[["Je ___ fatigué.","suis","es","est"],["Elle ___ à la maison.","est","es","sont"],["Vous ___ français ?","êtes","sommes","sont"],["Ils ___ contents.","sont","est","êtes"]]},
+{"l":1,"h":"״יש לי״","f":"Avoir","x":["״יש לי״ אומרים עם הפועל avoir. הוא משמש גם לגיל, לרעב, לצמא ולכאב, במקום שבעברית אומרים ״אני״."],"r":[["j’ai","יש לי"],["tu as","יש לך"],["il a, elle a","יש לו, יש לה"],["nous avons","יש לנו"],["vous avez","יש לכם"],["ils ont, elles ont","יש להם, יש להן"]],"e":[["J’ai faim.","אני רעב. (מילולית: יש לי רעב)"],["Elle a vingt ans.","היא בת עשרים."]],"q":[["J’___ deux enfants.","ai","as","a"],["Vous ___ une chambre ?","avez","ont","avons"],["Il ___ faim.","a","est","as"],["Ils ___ un chien.","ont","sont","avez"]]},
+{"l":1,"h":"איך אומרים ״לא״","f":"Ne… pas","x":["שמים ne לפני הפועל ו־pas אחריו. לפני תנועה ne מתקצר ל־n’. בדיבור מהיר משמיטים לפעמים את ה־ne, אבל בכתב לא.","אחרי שלילה un, une ו־des הופכים בדרך כלל ל־de או d’."],"r":[["je parle → je ne parle pas","אני מדבר ← אני לא מדבר"],["il est → il n’est pas","הוא ← הוא לא"]],"e":[["Je ne comprends pas.","אני לא מבין."],["Je n’ai pas de voiture.","אין לי מכונית."]],"q":[["Je ne comprends ___.","pas","non","ne"],["Il ___ est pas ici.","n’","ne","non"],["Je n’ai pas ___ chien.","de","un","le"]]},
+{"l":2,"h":"פעלים שמסתיימים ב־er","f":"Parler","x":["רוב הפעלים בצרפתית מסתיימים ב־er ומוטים אותו דבר: מורידים את er ומוסיפים סיומת.","הסיומות e, ‏es ו־ent לא נשמעות. לכן parle, ‏parles ו־parlent נשמעים אותו דבר."],"r":[["je parle","אני מדבר, מדברת"],["tu parles","אתה מדבר, את מדברת"],["il parle, elle parle","הוא מדבר, היא מדברת"],["nous parlons","אנחנו מדברים"],["vous parlez","אתם מדברים"],["ils parlent, elles parlent","הם מדברים, הן מדברות"]],"e":[["Nous habitons à Haïfa.","אנחנו גרים בחיפה."],["Tu travailles demain ?","אתה עובד מחר?"]],"q":[["Nous ___ français. (parler)","parlons","parlez","parlent"],["Tu ___ où ? (habiter)","habites","habite","habitez"],["Ils ___ du pain. (manger)","mangent","mange","mangez"]]},
+{"l":2,"h":"שואלים שאלה","f":"Est-ce que","x":["יש שלוש דרכים, מהפשוטה לרשמית: לומר משפט רגיל בטון עולה, להוסיף est-ce que בהתחלה, או להפוך את הסדר.","את מילת השאלה אפשר לשים לפני est-ce que."],"r":[["Vous parlez anglais ?","בדיבור רגיל"],["Est-ce que vous parlez anglais ?","ברור ומתאים תמיד"],["Parlez-vous anglais ?","רשמי"]],"e":[["Où est-ce que vous habitez ?","איפה אתם גרים?"],["Quand est-ce que le train part ?","מתי יוצאת הרכבת?"]],"q":[["___ vous avez une chambre ?","Est-ce que","Qui","Combien"],["״איפה״: ___ est-ce que tu habites ?","Où","Quand","Qui"],["הצורה הרשמית:","Avez-vous un sac ?","Vous avez un sac ?","Un sac avez vous ?"]]},
+{"l":2,"h":"רבים","f":"Le pluriel","x":["ברוב המילים מוסיפים s בסוף. את ה־s לא שומעים, ולכן מבינים שמדובר ברבים מהמילה שלפני: les או des.","מילים שמסתיימות ב־eau מקבלות x. מילים רבות שמסתיימות ב־al הופכות ל־aux."],"r":[["le livre, les livres","הספר, הספרים"],["le gâteau, les gâteaux","העוגה, העוגות"],["le cheval, les chevaux","הסוס, הסוסים"]],"e":[["Les livres sont sur la table.","הספרים על השולחן."],["J’aime les gâteaux.","אני אוהב עוגות."]],"q":[["les ___ (ספרים)","livres","livre","livrex"],["les ___ (עוגות)","gâteaux","gâteaus","gâteau"],["les ___ (סוסים)","chevaux","chevals","cheval"]]},
+{"l":2,"h":"תארים מתאימים לשם העצם","f":"Petit, petite","x":["בנקבה מוסיפים בדרך כלל e, וברבים s. אם התואר כבר מסתיים ב־e, הוא לא משתנה בנקבה.","רוב התארים באים אחרי שם העצם, כמו בעברית. כמה תארים נפוצים באים לפניו: petit, ‏grand, ‏bon, ‏beau, ‏vieux, ‏nouveau."],"r":[["un petit chien","כלב קטן"],["une petite maison","בית קטן (נקבה בצרפתית)"],["une robe verte","שמלה ירוקה"],["des chaussures noires","נעליים שחורות"]],"e":[["La mer est belle.","הים יפה."],["C’est un bon restaurant.","זאת מסעדה טובה."]],"q":[["une robe ___ (ירוקה)","verte","vert","verts"],["une ___ maison (קטנה)","petite","petit","petits"],["הסדר הנכון:","une voiture rouge","une rouge voiture","rouge une voiture"]]},
+{"l":2,"h":"שלי, שלך, שלו","f":"Mon, ma, mes","x":["המילה מתאימה לדבר עצמו ולא לבעלים. לכן son frère הוא גם ״אח שלו״ וגם ״אח שלה״.","לפני תנועה אומרים mon גם בנקבה: mon amie."],"r":[["mon frère, ma sœur, mes parents","אח שלי, אחות שלי, ההורים שלי"],["ton frère, ta sœur, tes parents","אח שלך, אחות שלך, ההורים שלך"],["son frère, sa sœur, ses parents","אח שלו או שלה, אחות, הורים"],["notre maison, nos amis","הבית שלנו, החברים שלנו"],["votre maison, vos amis","הבית שלכם, החברים שלכם"],["leur maison, leurs amis","הבית שלהם, החברים שלהם"]],"e":[["Voici ma famille.","זאת המשפחה שלי."],["Où est votre hôtel ?","איפה המלון שלכם?"]],"q":[["___ sœur (שלי)","ma","mon","mes"],["___ parents (שלך)","tes","ton","ta"],["___ amie (שלי, נקבה לפני תנועה)","mon","ma","mes"]]},
+{"l":2,"h":"כמות לא מוגדרת של אוכל","f":"Du, de la, des","x":["כשאוכלים או שותים קצת ממשהו, אומרים du בזכר, de la בנקבה, de l’ לפני תנועה ו־des ברבים.","אחרי שלילה ואחרי מילות כמות אומרים רק de: ‏pas de pain, ‏beaucoup de pain."],"r":[["du pain","לחם (זכר)"],["de la salade","סלט (נקבה)"],["de l’eau","מים (לפני תנועה)"],["des fruits","פירות (רבים)"]],"e":[["Je voudrais de l’eau.","הייתי רוצה מים."],["Il ne mange pas de viande.","הוא לא אוכל בשר."]],"q":[["Je mange ___ pain.","du","de la","des"],["Je voudrais ___ eau.","de l’","du","de la"],["Je ne mange pas ___ viande.","de","de la","du"]]},
+{"l":3,"h":"אל ומן","f":"Au, du","x":["à פירושו ״אל״ או ״ב־״, ו־de פירושו ״מן״ או ״של״. לפני le ו־les הן מתחברות למילה אחת.","לפני la ולפני l’ אין שינוי."],"r":[["à + le = au","au restaurant, למסעדה"],["à + les = aux","aux toilettes, לשירותים"],["de + le = du","du marché, מהשוק"],["de + les = des","des enfants, של הילדים"]],"e":[["Je vais au marché.","אני הולך לשוק."],["Elle est à la plage.","היא בחוף."],["C’est la voiture du voisin.","זאת המכונית של השכן."]],"q":[["Je vais ___ restaurant.","au","à le","à la"],["Il est ___ gare.","à la","au","aux"],["Je viens ___ marché.","du","de le","de la"]]},
+{"l":3,"h":"ארבעה פעלים שחייבים להכיר","f":"Aller, faire, vouloir, pouvoir","x":["הפעלים הנפוצים ביותר הם יוצאי דופן, ולומדים אותם בעל פה. אחרי vouloir ו־pouvoir הפועל השני נשאר בצורת המקור."],"r":[["je vais, tu vas, il va, nous allons, vous allez, ils vont","ללכת"],["je fais, tu fais, il fait, nous faisons, vous faites, ils font","לעשות"],["je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent","לרצות"],["je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent","להיות מסוגל"]],"e":[["Je peux payer par carte ?","אפשר לשלם בכרטיס?"],["Ils veulent partir.","הם רוצים לצאת."]],"q":[["Je ___ à Paris. (aller)","vais","va","vas"],["Vous ___ un café ? (vouloir)","voulez","veut","voulons"],["Je peux ___ ici ?","payer","paye","payez"]]},
+{"l":3,"h":"מה אני עומד לעשות","f":"Le futur proche","x":["הדרך הקלה ביותר לדבר על העתיד: aller בהווה, ואחריו הפועל בצורת המקור. כמו ״אני הולך לאכול״."],"r":[["je vais manger","אני הולך לאכול"],["tu vas voir","אתה תראה"],["nous allons partir","אנחנו עומדים לצאת"]],"e":[["Demain, je vais visiter le musée.","מחר אני אבקר במוזיאון."],["Il va pleuvoir.","עומד לרדת גשם."],["Je ne vais pas dormir.","אני לא הולך לישון."]],"q":[["Je vais ___ demain.","travailler","travaille","travaillé"],["Nous ___ partir.","allons","aller","vont"],["Il ___ pleuvoir.","va","vais","vont"]]},
+{"l":3,"h":"מה עשיתי","f":"Le passé composé","x":["זמן העבר הנפוץ בנוי משני חלקים: avoir בהווה, ואחריו צורת העבר. פעלים ב־er מסתיימים בעבר ב־é.","כמה פעלי תנועה, כמו aller, ‏venir, ‏partir ו־arriver, באים עם être, ואז מתאימים את הצורה למין ולמספר."],"r":[["j’ai mangé","אכלתי"],["tu as fini","סיימת"],["il a pris","הוא לקח"],["je suis allé","הלכתי (זכר). בכתב, בנקבה: allée"]],"e":[["J’ai perdu mon passeport.","איבדתי את הדרכון."],["Elle est partie hier.","היא יצאה אתמול."],["Je n’ai pas compris.","לא הבנתי."]],"q":[["J’ai ___ une pomme.","mangé","manger","mange"],["Elle ___ partie.","est","a","es"],["Nous ___ fini.","avons","sommes","allons"]]},
+{"l":3,"h":"זה, זאת, אלה","f":"Ce, cette, ces","x":["ce בזכר, cette בנקבה, ces ברבים. לפני זכר שמתחיל בתנועה אומרים cet, שנשמע בדיוק כמו cette."],"r":[["ce livre","הספר הזה"],["cet hôtel","המלון הזה (לפני תנועה או h)"],["cette robe","השמלה הזאת"],["ces chaussures","הנעליים האלה"]],"e":[["Combien coûte cette robe ?","כמה עולה השמלה הזאת?"],["Cet hôtel est cher.","המלון הזה יקר."]],"q":[["___ robe","cette","ce","ces"],["___ hôtel","cet","ce","ces"],["___ chaussures","ces","cette","ce"]]},
+{"l":3,"h":"יותר, פחות, כמו","f":"Plus, moins, aussi","x":["שמים plus, ‏moins או aussi לפני התואר, ו־que אחריו. ״טוב יותר״ הוא יוצא דופן: meilleur."],"r":[["plus grand que","גדול יותר מ־"],["moins cher que","זול יותר מ־ (פחות יקר)"],["aussi rapide que","מהיר כמו"],["meilleur que","טוב יותר מ־"]],"e":[["Le train est plus rapide que le bus.","הרכבת מהירה יותר מהאוטובוס."],["Cette robe est moins chère.","השמלה הזאת פחות יקרה."]],"q":[["Le train est plus rapide ___ le bus.","que","de","comme"],["פחות יקר: ___ cher","moins","plus","aussi"],["טוב יותר:","meilleur","plus bon","aussi bon"]]},
+{"l":4,"h":"מה היה פעם: עבר מתמשך","f":"L’imparfait","x":["משתמשים בו לתיאור מצב בעבר, להרגל, או לרקע של סיפור: ״גרתי״, ״הייתי הולך״, ״היה קר״. לפעולה שקרתה פעם אחת והסתיימה משתמשים ב־passé composé.","לוקחים את הצורה של nous בהווה, מורידים ons ומוסיפים סיומת: nous habitons, ‏j’habitais. הפועל être חריג: j’étais."],"r":[["j’habitais","גרתי"],["tu habitais","גרת"],["il habitait, elle habitait","הוא גר, היא גרה"],["nous habitions","גרנו"],["vous habitiez","גרתם"],["ils habitaient, elles habitaient","הם גרו, הן גרו"]],"e":[["Quand j’étais petit, j’habitais à Haïfa.","כשהייתי קטן גרתי בחיפה."],["Il faisait froid.","היה קר."],["Je dormais quand le téléphone a sonné.","ישנתי כשהטלפון צלצל."]],"q":[["Quand j’___ petit… (être)","étais","suis","serai"],["Avant, nous ___ à Paris. (habiter)","habitions","habitons","habitiez"],["פעולה אחת שהסתיימה:","Hier, j’ai acheté un livre.","Hier, j’achetais un livre.","Hier, j’achète un livre."]]},
+{"l":4,"h":"עבר עם être","f":"Je suis allé","x":["רוב הפעלים בעבר באים עם avoir. קבוצה קטנה של פעלי תנועה ושינוי מצב באה עם être, וכך גם כל הפעלים החוזרים.","העיקריים: aller, ‏venir, ‏arriver, ‏partir, ‏entrer, ‏sortir, ‏monter, ‏descendre, ‏rester, ‏tomber, ‏naître, ‏mourir.","עם être מוסיפים e בנקבה ו־s ברבים. ברוב הפעלים האלה ההבדל נראה בכתב ולא נשמע."],"r":[["il est allé, elle est allée","הוא הלך, היא הלכה"],["ils sont partis, elles sont parties","הם יצאו, הן יצאו"],["je me suis levé","קמתי"]],"e":[["Nous sommes arrivés hier soir.","הגענו אתמול בערב."],["Elle est née à Paris.","היא נולדה בפריז."],["Marie est restée à la maison.","מארי נשארה בבית."]],"q":[["Elle ___ venue avec nous.","est","a","as"],["Marie est ___ hier.","partie","parti","partis"],["Nous ___ mangé au restaurant.","avons","sommes","allons"]]},
+{"l":4,"h":"העתיד הפשוט","f":"Le futur simple","x":["משתמשים בו לתחזית, להבטחה או לתוכנית רחוקה. לתוכנית קרובה אומרים בדרך כלל je vais ואחריו פועל.","לוקחים את צורת המקור ומוסיפים סיומת: parler, ‏je parlerai. בפעלים ב־re מורידים קודם את ה־e."],"r":[["je parlerai","אני אדבר"],["tu parleras","אתה תדבר"],["il parlera, elle parlera","הוא ידבר, היא תדבר"],["nous parlerons","אנחנו נדבר"],["vous parlerez","אתם תדברו"],["ils parleront, elles parleront","הם ידברו, הן ידברו"],["je serai, j’aurai, j’irai, je ferai","אהיה, יהיה לי, אלך, אעשה (חריגים)"]],"e":[["Demain, il fera beau.","מחר יהיה מזג אוויר יפה."],["Un jour, j’irai à Paris.","יום אחד אסע לפריז."]],"q":[["Demain, je ___ avec lui. (parler)","parlerai","parlais","parle"],["Il ___ beau demain. (faire)","fera","faisait","fait"],["Nous ___ à Paris. (aller)","irons","allerons","allions"]]},
+{"l":4,"h":"פעלים חוזרים","f":"Se lever","x":["כשהפעולה חוזרת אל מי שעושה אותה, מוסיפים כינוי לפני הפועל. זה דומה לבניין התפעל: להתלבש, להתרחץ.","הכינוי משתנה לפי הגוף: me, ‏te, ‏se, ‏nous, ‏vous, ‏se. בשלילה ne בא לפני הכינוי ו־pas אחרי הפועל."],"r":[["je me lève","אני קם"],["tu te lèves","אתה קם"],["il se lève, elle se lève","הוא קם, היא קמה"],["nous nous levons","אנחנו קמים"],["vous vous levez","אתם קמים"],["ils se lèvent, elles se lèvent","הם קמים, הן קמות"]],"e":[["Je me lève à sept heures.","אני קם בשבע."],["Elle ne se couche pas tard.","היא לא הולכת לישון מאוחר."],["Comment vous appelez-vous ?","איך קוראים לכם?"]],"q":[["Je ___ lève tôt.","me","se","te"],["Nous ___ promenons au parc.","nous","se","vous"],["הסדר הנכון:","Il ne se repose pas.","Il se ne repose pas.","Il ne repose se pas."]]},
+{"l":4,"h":"אותו, אותה, לו, לה","f":"Le, la, les, lui, leur","x":["״אותו״ הוא le, ״אותה״ la, ״אותם״ les. ״לו״ וגם ״לה״ הם lui, ו״להם״ leur.","בניגוד לעברית, הכינוי בא לפני הפועל. לפני תנועה גם le וגם la הופכים ל־l’."],"r":[["je le vois","אני רואה אותו"],["je la vois","אני רואה אותה"],["je les vois","אני רואה אותם"],["je lui parle","אני מדבר איתו או איתה"],["je leur parle","אני מדבר איתם"]],"e":[["Cette robe ? Je la prends.","השמלה הזאת? אני לוקח אותה."],["Je l’aime beaucoup.","אני אוהב אותו מאוד."],["Il lui donne un cadeau.","הוא נותן לה מתנה."]],"q":[["Le café ? Je ___ bois.","le","la","lui"],["Les enfants ? Je ___ vois.","les","leur","le"],["Je ___ téléphone. (לאימא שלי)","lui","la","leur"]]},
+{"l":4,"h":"הכי גדול, הכי טוב","f":"Le plus, le moins","x":["כדי לומר ״הכי״ מוסיפים le, ‏la או les לפני plus או moins. ״הכי טוב״ חריג: le meilleur.","אחרי זה ״ב־״ או ״מכל״ הוא de: ‏le plus grand de la ville."],"r":[["le plus grand","הכי גדול (זכר)"],["la plus belle","הכי יפה (נקבה)"],["les moins chers","הכי זולים"],["le meilleur, la meilleure","הכי טוב, הכי טובה"]],"e":[["C’est le meilleur restaurant de la ville.","זאת המסעדה הכי טובה בעיר."],["Quel est l’hôtel le moins cher ?","מה המלון הכי זול?"]],"q":[["C’est ___ plus belle plage.","la","le","les"],["הכי טוב:","le meilleur","le plus bon","le mieux bon"],["le plus grand ___ la ville","de","que","dans"]]}];
+const A=[];T.forEach((t,ti)=>{let s=0;t[2].split('\n').forEach(l=>{if(l==='--'){s=1;return}const[f,r,h,l2]=l.split('|');A.push({f,r,h,l:Math.min(4,+l2||1),a:l2==='5'?9:0,s,t:ti,i:A.length})})});
 A.find(x=>x.f.startsWith('Je suis végét')).r='ז׳ה סוּאי וֶז׳ֶטאריֶין (נ׳: וֶז׳ֶטאריֶן)';
 const $=i=>document.getElementById(i),KEY='sihon-fr';
-let fav=new Set,W={},D={},R={},S={tab:'book',t:0,lv:1,mix:false,rev:false,rt:'19:00',ask:false,st:-1,tr:false,op:{},an:{},slow:false,mode:'fr',q:'',z:null};
-try{const d=JSON.parse(localStorage[KEY]||'{}');fav=new Set(d.fav||[]);W=d.w||{};R=d.r||{};D=d.d||{};S.lv=[1,2,3].includes(d.lv)?d.lv:1;S.t=T[d.t]?d.t:0;if(/^\d\d:\d\d$/.test(d.rt))S.rt=d.rt}catch(e){}
-const save=()=>{try{localStorage[KEY]=JSON.stringify({fav:[...fav],t:S.t,lv:S.lv,rt:S.rt,r:R,w:W,d:D})}catch(e){}};
+let fav=new Set,W={},D={},R={},G={},B={},S={tab:'book',t:0,lv:1,mix:false,rev:false,rt:'19:00',ask:false,ty:'',hint:false,st:-1,gi:-1,ga:{},tr:false,op:{},an:{},slow:false,mode:'fr',q:'',z:null};
+try{const d=JSON.parse(localStorage[KEY]||'{}');fav=new Set(d.fav||[]);W=d.w||{};R=d.r||{};G=d.g||{};B=d.b||{};D=d.d||{};S.lv=[1,2,3,4].includes(d.lv)?d.lv:1;S.t=T[d.t]?d.t:0;if(/^\d\d:\d\d$/.test(d.rt))S.rt=d.rt}catch(e){}
+const save=()=>{try{localStorage[KEY]=JSON.stringify({fav:[...fav],t:S.t,lv:S.lv,rt:S.rt,r:R,g:G,b:B,w:W,d:D})}catch(e){}};
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>';
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 3 2.700 5.800 6.300.7-4.700 4.300 1.300 6.200-5.600-3.200L6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg>';
 const slug=f=>f.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let snd=null;const clips={};
-const load=l=>clips[l]||(clips[l]=fetch(['','audio.json','audio-250.json','audio-500.json','audio-stories.json'][l]).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete clips[l];throw e}));
-const pre=()=>{for(let l=1;l<=S.lv;l++)load(l).catch(()=>{})};
+const load=l=>clips[l]||(clips[l]=fetch(['','audio.json','audio-250.json','audio-500.json','audio-stories.json','audio-grammar.json','audio-800.json','audio-classics.json','audio-chaperon.json','audio-1000.json'][l]).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete clips[l];throw e}));
+const wf=l=>l===4?6:l,sf=()=>ST[S.st].a||(ST[S.st].l===4?7:4); // audio file index for words / stories
+const pre=()=>{for(let l=1;l<=S.lv;l++)load(wf(l)).catch(()=>{});if(S.lv>3)load(9).catch(()=>{})};
 let run=0;
-const say=x=>{run++;mark(-1);return play(x.l,slug(x.f))};
+const say=x=>{run++;mark(-1);return play(x.a||wf(x.l),slug(x.f))};
 const mark=j=>document.querySelectorAll('.ln').forEach((e,i)=>e.classList.toggle('on',i===j));
-const line=j=>{run++;mark(j);return play(4,S.st+'-'+j)};
+const line=j=>{run++;mark(j);return play(sf(),S.st+'-'+j)};
+const gline=j=>{run++;mark(j);return GR[S.gi].l===4?play(9,'g'+S.gi+'-'+j):play(5,S.gi+'-'+j)};
 const stop=()=>{run++;if(snd)snd.pause();mark(-1)};
-async function all(){const me=++run,n=ST[S.st].s.length;for(let j=0;j<n&&me===run;j++){mark(j);if(!await play(4,S.st+'-'+j))break}if(me===run){run++;mark(-1);if(S.tab==='story')story()}}
+async function all(){const me=++run,n=ST[S.st].s.length;for(let j=0;j<n&&me===run;j++){mark(j);if(!await play(sf(),S.st+'-'+j))break}if(me===run){run++;mark(-1);if(S.tab==='story')story()}}
 const play=async(l,k)=>{
   if(snd)snd.pause();
   const a=snd=new Audio(),m=$('msg');m.hidden=true;
@@ -776,29 +1384,75 @@ const hard=()=>A.filter(x=>W[x.f]&&!known(x)&&W[x.f][1]<W[x.f][0]).sort((a,b)=>W
 const rank=x=>due(x)?0:W[x.f]?2+W[x.f][3]:1;
 function start(ids){S.z={ids:ids||shuf(S.rev?dues():A.filter(x=>inl(x)&&(S.mix||x.t===S.t))).sort((a,b)=>rank(a)-rank(b)).slice(0,10).map(x=>x.i),n:0,ok:0,bad:[],pick:null,opt:[]};deal()}
 function deal(){const z=S.z,x=A[z.ids[z.n]];if(!x)return;
-  z.pick=null;const pool=A.filter(y=>y.t===x.t&&y.h!==x.h&&y.l<=Math.max(S.lv,x.l));
+  z.pick=null;z.res='';S.ty='';S.hint=false;const pool=A.filter(y=>y.t===x.t&&y.h!==x.h&&y.l<=Math.max(S.lv,x.l));
   z.opt=shuf([x,...shuf(pool.filter(y=>y.s===x.s)).concat(shuf(pool.filter(y=>y.s!==x.s))).slice(0,3)]).map(y=>y.i)}
+const flat=t=>norm(t).replace(/\(e\)/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const forms=x=>x.f.split(' / ').concat(x.f).flatMap(f=>[f,f.replace(/\(e\)/g,'e')]);
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+const tidy=t=>t.toLowerCase().replace(/[’‘`´]/g,"'").replace(/\(e\)/g,'').replace(/[.,!?;:«»…]/g,'').replace(/\s+/g,' ').trim();
+// 'ok' exact, 'acc' accents or hyphens missing, 'art' article missing, 'near' small typo, 'no'
+function grade(x,t){
+  const v=flat(t),F=forms(x),bare=f=>flat(f).replace(/^(le|la|les|l) /,'');
+  if(!v)return'no';
+  if(F.some(f=>tidy(f)===tidy(t)))return'ok';
+  if(F.some(f=>flat(f)===v))return'acc';
+  if(!x.s&&F.some(f=>bare(f)!==flat(f)&&bare(f)===v))return'art';
+  return F.some(f=>flat(f).length>4&&dist(flat(f),v)<=(flat(f).length>14?2:1))?'near':'no';
+}
+const MSG={ok:'נכון!',acc:'נכון! שים לב לסימנים בכתיב:',art:'נכון, אבל חסרה ה״א הידיעה:',near:'כמעט! זה הכתיב הנכון:',no:'התשובה הנכונה:'};
+const write=(x,z,done)=>done?`<div class="wd ${/ok|acc|art/.test(z.res)?'yes':''}"><p>${MSG[z.res]}</p><p class="f" lang="fr">${x.f}</p>${S.ty.trim()&&z.res!=='ok'?`<p class="tr">כתבת: <span lang="fr">${S.ty.replace(/[&<>"]/g,'')}</span></p>`:''}</div>`
+ :`<form id="wf"><input id="ty" lang="fr" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="en français" aria-label="התשובה בצרפתית"><div class="ks" dir="ltr">${[...'éèêàâçîôùœ’'].map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('')}</div>${S.hint?`<p class="hint" lang="fr" style="text-align:center">${x.f.split(' ').map(w=>w[0]+'·'.repeat(Math.max(0,w.length-1))).join(' ')}</p>`:''}<button class="next">בדיקה</button><div class="two"><button type="button" data-k="hint">רמז</button><button type="button" data-k="skip">לא יודע/ת</button></div></form>`;
+function answer(res){const z=S.z,i=z.ids[z.n],x=A[i],ok=/ok|acc|art/.test(res);z.res=res;z.pick=ok?i:-1;ok?z.ok++:z.bad.push(i);log(x,ok);draw();say(x)}
 function quiz(){
-  $('modes').innerHTML=[['fr','מצרפתית לעברית'],['he','מעברית לצרפתית'],['ear','לפי שמיעה']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')+`<button data-x="1" aria-pressed="${S.mix&&!S.rev}">כל הנושאים יחד</button>`;
+  $('modes').innerHTML=[['fr','מצרפתית לעברית'],['he','מעברית לצרפתית'],['ear','לפי שמיעה'],['wr','כתיבה']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')+`<button data-x="1" aria-pressed="${S.mix&&!S.rev}">כל הנושאים יחד</button>`;
   if(!S.z)start();
   const nd=dues().length,nx=Object.values(W).map(w=>w[4]).filter(v=>v>day()).sort()[0];
   $('rev').innerHTML=nd?`<button class="next" data-a="rev" ${S.rev?'hidden':''}>היום לחזרה: ${nd}</button>`:nx?`<p class="hint">אין מה לחזור עליו היום. החזרה הבאה: ${nx===day(-1)?'מחר':nx.split('-').reverse().slice(0,2).map(Number).join('.')}</p>`:'';
   const z=S.z,x=A[z.ids[z.n]];
   if(!x){$('qz').innerHTML=`<div class="ask"><strong>${z.ok} מתוך ${z.ids.length} נכונות</strong><p>${z.bad.length?'כדאי לחזור על מה שהתפספס.':S.rev&&!nd?'סיימת את החזרה להיום.':'הכול נכון. אפשר לעבור לנושא הבא.'}</p></div>${z.bad.length?'<button class="next" data-a="again">תרגול הטעויות</button>':''}<button class="next" data-a="new">${S.rev&&nd?'המשך החזרה':S.rev?'תרגול חופשי':'סבב חדש'}</button>`;return}
-  const done=z.pick!==null,he=S.mode==='he',fr=y=>`<span lang="fr">${y.f}</span>`;
-  $('qz').innerHTML=`<div class="bar"><i style="width:${z.n/z.ids.length*100}%"></i></div><div class="ask">${S.mode==='ear'&&!done?'<strong>מה שמעת?</strong>':he?`<strong>${x.h}</strong>`:`<strong lang="fr">${x.f}</strong>`}${done?`<span class="tr">${x.r}</span>`:''}${he&&!done?'':`<button class="play" data-p="${x.i}" aria-label="השמעה">${PLAY}</button>`}</div><div class="opts">${z.opt.map(i=>`<button data-o="${i}" ${done?'disabled':''} class="${done?i===x.i?'ok':i===z.pick?'no':'':''}">${he?fr(A[i]):A[i].h}</button>`).join('')}</div>${done?'<button class="next" data-a="next">הבא</button>':''}`;
+  const done=z.pick!==null,wr=S.mode==='wr',he=S.mode==='he'||wr,fr=y=>`<span lang="fr">${y.f}</span>`;
+  $('qz').innerHTML=`<div class="bar"><i style="width:${z.n/z.ids.length*100}%"></i></div><div class="ask">${S.mode==='ear'&&!done?'<strong>מה שמעת?</strong>':he?`<strong>${x.h}</strong>`:`<strong lang="fr">${x.f}</strong>`}${done?`<span class="tr">${x.r}</span>`:''}${he&&!done?'':`<button class="play" data-p="${x.i}" aria-label="השמעה">${PLAY}</button>`}</div>${wr?write(x,z,done):`<div class="opts">${z.opt.map(i=>`<button data-o="${i}" ${done?'disabled':''} class="${done?i===x.i?'ok':i===z.pick?'no':'':''}">${he?fr(A[i]):A[i].h}</button>`).join('')}</div>`}${done?'<button class="next" data-a="next">הבא</button>':''}`;
 }
 let playing=false;
+const rk=o=>o.b?o.b+'#'+o.n:o.f,chs=b=>ST.map((o,i)=>i).filter(i=>ST[i].b===b);
+const books=()=>[...new Set(ST.filter(o=>o.b&&o.l<=S.lv).map(o=>o.b))].map(b=>{const c=chs(b),i=c.includes(B[b])?B[b]:c[0],dn=c.filter(j=>rk(ST[j]) in R).length;
+  return`<button class="bk" data-b="${i}"><b lang="fr">${b}</b><span>${ST[i].bh}, ${c.length} פרקים</span><em>${dn===c.length?'הושלם':b in B?'המשך מפרק '+ST[i].n:''}</em></button>`}).join('');
 function story(){
   const o=ST[S.st];playing=false;
-  if(!o){$('story').innerHTML=[3,2,1].filter(l=>l<=S.lv).map(l=>`<h2>רמת ${[,100,250,500][l]} מילים</h2>`+ST.map((o,i)=>o.l===l?`<button class="bk" data-b="${i}"><b lang="fr">${o.f}</b><span>${o.h}</span><em>${o.f in R?R[o.f]+' מתוך '+o.q.length:''}</em></button>`:'').join('')).join('')+(S.lv<3?'<p class="hint">ברמה גבוהה יותר ייפתחו סיפורים נוספים.</p>':'');return}
+  if(!o){$('story').innerHTML=(S.lv>3?`<h2>אגדות באורך מלא</h2>${books()}`:'')+[4,3,2,1].filter(l=>l<=S.lv).map(l=>`<h2>${l===4?'סיפורים קלאסיים, גרסה קצרה':`רמת ${[,100,250,500][l]} מילים`}</h2>`+ST.map((o,i)=>o.l===l&&!o.b?`<button class="bk" data-b="${i}"><b lang="fr">${o.f}</b><span>${o.h}</span><em>${rk(o) in R?R[rk(o)]+' מתוך '+o.q.length:''}</em></button>`:'').join('')).join('')+(S.lv<4?`<p class="hint">${S.lv<3?'ברמה גבוהה יותר ייפתחו סיפורים נוספים.':'הסיפורים הקלאסיים, כמו כיפה אדומה וסינדרלה, נמצאים ברמת 1000.'}</p>`:'');return}
   const dn=o.q.every((q,i)=>S.an[i]!=null),ok=o.q.filter((q,i)=>S.an[i]===1).length;
-  $('story').innerHTML=`<div class="sb"><button data-b="-1">כל הסיפורים</button><button data-k="all">השמעת הסיפור</button><button data-k="slow" aria-pressed="${S.slow}">לאט</button><button data-k="tr" aria-pressed="${S.tr}">הצגת תרגום</button></div>
+  $('story').innerHTML=`<div class="sb"><button data-b="-1">כל הסיפורים</button><button data-k="all">השמעת הסיפור</button><button data-k="slow" aria-pressed="${S.slow}">לאט</button><button data-k="tr" aria-pressed="${S.tr}">הצגת תרגום</button></div>${o.b?`<div class="sb ch"><span>פרק</span>${chs(o.b).map(i=>`<button data-b="${i}" aria-pressed="${i===S.st}" aria-label="פרק ${ST[i].n}${rk(ST[i]) in R?', הושלם':''}" class="${rk(ST[i]) in R?'dn':''}">${ST[i].n}</button>`).join('')}</div>`:''}
   ${o.s.map((p,j)=>`<div class="ln"><button class="play" data-n="${j}" aria-label="השמעת משפט ${j+1}">${PLAY}</button><div><p class="f" lang="fr">${p[0]}</p>${p[2]?`<p class="tr">${p[2]}</p>`:''}${S.tr||S.op[j]?`<p>${p[1]}</p>`:`<button class="he" data-h="${j}">תרגום</button>`}</div></div>`).join('')}
   <h2>מילים חדשות</h2><dl class="gl">${o.g.map(g=>`<div><dt lang="fr">${g[0]}</dt><dd>${g[1]}</dd></div>`).join('')}</dl>
   <h2>הבנת את הסיפור?</h2>${o.q.map((q,i)=>{const a=S.an[i],k=(S.st+i*2)%3;return`<p class="qq">${q[0]}</p><div class="opts">${[0,1,2].map(v=>(v+k)%3+1).map(v=>`<button data-q="${i}" data-v="${v}" ${a!=null?'disabled':''} class="${a!=null?v===1?'ok':v===a?'no':'':''}">${q[v]}</button>`).join('')}</div>`}).join('')}
-  ${dn?`<h2>${ok} מתוך ${o.q.length} נכונות</h2><button class="next" data-k="redo">לענות שוב</button><button class="next" data-b="-1">לסיפור אחר</button>`:''}`;
+  ${dn?`<h2>${ok} מתוך ${o.q.length} נכונות</h2><button class="next" data-k="redo">לענות שוב</button>${o.b&&chs(o.b).includes(S.st+1)?'':'<button class="next" data-b="-1">לסיפור אחר</button>'}`:''}${o.b&&chs(o.b).includes(S.st+1)?`<button class="next" data-b="${S.st+1}">לפרק הבא: ${ST[S.st+1].h}</button>`:''}`;
 }
+const fr=t=>/[א-ת]/.test(t)?t:`<span lang="fr">${t}</span>`;
+function gram(){
+  const o=GR[S.gi],el=$('gram');
+  if(!o){el.innerHTML=[1,2,3,4].filter(l=>l<=S.lv).map(l=>`<h2>רמת ${[,100,250,500,1000][l]} מילים</h2>`+GR.map((o,i)=>o.l===l?`<button class="bk" data-gi="${i}"><b class="g">${o.h}</b><span lang="fr">${o.f}</span><em>${o.f in G?G[o.f]+' מתוך '+o.q.length:''}</em></button>`:'').join('')).join('')+(S.lv<4?'<p class="hint">ברמה גבוהה יותר ייפתחו כללים נוספים.</p>':'');return}
+  const ln=(p,j)=>`<div class="ln"><button class="play" data-gn="${j}" aria-label="השמעה: ${p[0]}">${PLAY}</button><div><p class="f" lang="fr">${p[0]}</p><p>${p[1]}</p></div></div>`;
+  const dn=o.q.every((q,i)=>S.ga[i]!=null),ok=o.q.filter((q,i)=>S.ga[i]===1).length,nx=GR[S.gi+1]&&GR[S.gi+1].l<=S.lv;
+  el.innerHTML=`<div class="sb"><button data-gi="-1">כל הכללים</button><button data-k="slow" aria-pressed="${S.slow}">השמעה איטית</button></div>${o.x.map(x=>`<p class="ex">${x}</p>`).join('')}
+  <h2>הכלל</h2>${o.r.map(ln).join('')}<h2>דוגמאות</h2>${o.e.map((p,j)=>ln(p,o.r.length+j)).join('')}
+  <h2>תרגול</h2>${o.q.map((q,i)=>{const a=S.ga[i],n=q.length-1,k=(S.gi+i*2)%n;return`<p class="qq fx">${fr(q[0])}</p><div class="opts">${[0,1,2].map(v=>(v+k)%n+1).map(v=>`<button data-gq="${i}" data-gv="${v}" ${a!=null?'disabled':''} class="${a!=null?v===1?'ok':v===a?'no':'':''}"><span lang="fr">${q[v]}</span></button>`).join('')}</div>`}).join('')}
+  ${dn?`<h2>${ok} מתוך ${o.q.length} נכונות</h2>${nx?`<button class="next" data-gi="${S.gi+1}">לכלל הבא</button>`:''}<button class="next" data-k="gredo">לענות שוב</button>`:''}`;
+}
+function info(){
+  const nm=['','בסיס','מטיילים','רמה A1','רמה A2'],ct=[0,100,250,500,1000];
+  $('db').innerHTML=[1,2,3,4].map(l=>{
+    const add=A.filter(x=>x.l===l),w=add.filter(x=>!x.s),k=w.filter(known).length;
+    const first=i=>Math.min(...A.filter(x=>x.t===i).map(x=>x.l)),nt=T.filter((t,i)=>first(i)===l).map(t=>t[0]);
+    const more=T.filter((t,i)=>first(i)<l&&add.some(x=>x.t===i)).length,st=ST.filter(o=>o.l===l&&!o.b).map(o=>o.h),bk=[...new Set(ST.filter(o=>o.l===l&&o.b).map(o=>o.bh))];
+    return`<section class="lb"><h3><b>${ct[l]}</b> ${nm[l]}</h3><p>${l>1?'מוסיפה ':''}${w.length} מילים ו-${add.length-w.length} משפטים</p>
+    <p><strong>${l>1?'נושאים חדשים':'נושאים'}:</strong> ${nt.join(', ')}.${more?` ועוד מילים ב-${more} נושאים קיימים.`:''}</p>
+    <p><strong>דקדוק:</strong> ${GR.filter(o=>o.l===l).map(o=>o.h).join('; ')}.</p>
+    <p><strong>סיפורים:</strong> ${st.map(t=>/[?]$/.test(t)?`״${t}״`:t).join(', ')}.${bk.length?` באורך מלא: ${bk.join(', ')}.`:''}</p>
+    <div class="bar"><i style="width:${k/w.length*100}%"></i></div><p class="tr">${k} מתוך ${w.length} המילים של הרמה כבר בזיכרון</p>
+    ${S.lv===l?'<p><strong>זאת הרמה שבחרת</strong></p>':`<button data-l="${l}">מעבר לרמת ${ct[l]}</button>`}</section>`}).join('');
+  $('dlg').showModal();$('dlg').scrollTop=0;
+}
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 const FR=(()=>{try{return window.top!==window}catch(e){return true}})();
 function links(){
   const [h,m]=S.rt.split(':').map(Number),p=v=>String(v).padStart(2,'0'),b=new Date;b.setHours(h,m,0,0);if(b<new Date)b.setDate(b.getDate()+1);
@@ -824,18 +1478,20 @@ function stat(){
   <h2>תזכורת יומית</h2><p class="hint">התזכורת נשמרת ביומן שלך וחוזרת כל יום בשעה שבחרת.</p><div class="rem"><input type="time" id="rt" value="${S.rt}" aria-label="שעת התזכורת"><a id="gc" target="_blank" rel="noopener">הוספה ל-Google Calendar</a>${FR?'':'<a id="ic" download="sihon.ics">הוספה ליומן של iPhone או Outlook</a>'}</div>`;
   links();
 }
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='wf'&&S.ty.trim())answer(grade(A[S.z.ids[S.z.n]],S.ty))});
+document.addEventListener('input',e=>{if(e.target.id==='ty')S.ty=e.target.value});
 function draw(){
   if(!has(S.t))S.t=0;
   if(!S.z&&S.rev&&!dues().length)S.rev=false;
-  const statOn=S.tab==='stat',so=S.tab==='story',bk=so&&ST[S.st];
+  const statOn=S.tab==='stat',so=S.tab==='story',go=S.tab==='gram',gk=go&&GR[S.gi],bk=so&&ST[S.st];
   const quizOn=S.tab==='quiz',favOn=S.tab==='fav',q=norm(S.q.trim());
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tab));
-  const rv=quizOn&&S.rev,mx=quizOn&&S.mix&&!rv;$('sfr').textContent=statOn?'Mes progrès':so?bk?bk.f:'Histoires':favOn?'Mes favoris':rv?'Révision du jour':mx?'Toutes les rues':T[S.t][1];$('she').textContent=statOn?'ההתקדמות שלך':so?bk?bk.h:'סיפורים קצרים לקריאה ולהאזנה':favOn?'המילים והמשפטים ששמרת':rv?'חזרה יומית':mx?'כל הנושאים יחד':T[S.t][0];
+  const rv=quizOn&&S.rev,mx=quizOn&&S.mix&&!rv;$('sfr').textContent=statOn?'Mes progrès':go?gk?gk.f:'La grammaire':so?bk?bk.f:'Histoires':favOn?'Mes favoris':rv?'Révision du jour':mx?'Toutes les rues':T[S.t][1];$('she').textContent=statOn?'ההתקדמות שלך':go?gk?gk.h:'חוקי הדקדוק הבסיסיים':so?bk?(bk.b?bk.bh+', פרק '+bk.n+': ':'')+bk.h:'סיפורים קצרים לקריאה ולהאזנה':favOn?'המילים והמשפטים ששמרת':rv?'חזרה יומית':mx?'כל הנושאים יחד':T[S.t][0];
   document.querySelectorAll('#lv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.lv));
-  $('topics').hidden=favOn||statOn||mx||so;$('tools').hidden=quizOn||statOn||so;$('list').hidden=quizOn||statOn||so;$('story').hidden=!so;$('stat').hidden=!statOn;$('quiz').hidden=!quizOn;
+  $('topics').hidden=favOn||statOn||mx||so||go;$('tools').hidden=quizOn||statOn||so||go;$('list').hidden=quizOn||statOn||so||go;$('story').hidden=!so;$('gram').hidden=!go;$('stat').hidden=!statOn;$('quiz').hidden=!quizOn;
   document.querySelectorAll('#topics button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===S.t);b.hidden=!has(i)});
   $('slow').setAttribute('aria-pressed',S.slow);
-  if(so)return story();if(statOn)return stat();if(quizOn)return quiz();
+  if(go)return gram();if(so)return story();if(statOn)return stat();if(quizOn){quiz();if($('ty'))$('ty').value=S.ty;return}
   const r=A.filter(x=>(favOn?fav.has(x.f):q||x.t===S.t&&inl(x))&&(!q||norm(x.f+' '+x.h).includes(q)));
   $('list').innerHTML=r.length?['מילים','משפטים'].map((n,s)=>{const g=r.filter(x=>x.s===s);return g.length?`<h2>${n}</h2>`+g.map(row).join(''):''}).join(''):`<p class="none">${q?'לא נמצאו תוצאות. נסו מילה אחרת.':'עוד לא שמרת כלום. לחיצה על הכוכב ליד מילה או משפט תוסיף אותם לכאן.'}</p>`;
 }
@@ -846,34 +1502,46 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,z=S.z;
   if(d.p){say(A[d.p]);return}
   if(d.s){const f=A[d.s].f;fav.has(f)?fav.delete(f):fav.add(f);save();if(S.tab==='fav')draw();else b.setAttribute('aria-pressed',fav.has(f));return}
+  if(d.k==='info'){info();return}
+  if(d.k==='close'){$('dlg').close();return}
+  if(d.l&&$('dlg').open)$('dlg').close();
   if(d.n){line(+d.n);return}
+  if(d.ch){const t=$('ty'),p=t.selectionStart??t.value.length,q=t.selectionEnd??p;t.setRangeText(d.ch,p,q,'end');S.ty=t.value;t.focus();return}
+  if(d.k==='hint'){S.hint=true;draw();$('ty').focus();return}
+  if(d.k==='skip'){answer('no');return}
+  if(b.closest('#wf'))return;
+  if(d.gn){gline(+d.gn);return}
+  if(d.gq){S.ga[d.gq]=+d.gv;const o=GR[S.gi];if(o.q.every((q,i)=>S.ga[i]!=null)){G[o.f]=Math.max(G[o.f]||0,o.q.filter((q,i)=>S.ga[i]===1).length);save()}gram();return}
+  if(d.k==='gredo')S.ga={};
+  if(d.gi){S.gi=+d.gi;S.ga={};if(S.gi>=0)load(GR[S.gi].l===4?9:5).catch(()=>{});scrollTo(0,0)}
+  if(S.tab==='gram')stop();
   if(d.h){S.op[d.h]=true;b.outerHTML=`<p>${ST[S.st].s[d.h][1]}</p>`;return}
   if(d.k==='all'){if(playing){stop();playing=false;b.textContent='השמעת הסיפור'}else{all();playing=true;b.textContent='עצירה'}return}
-  if(d.q){S.an[d.q]=+d.v;const o=ST[S.st];if(o.q.every((q,i)=>S.an[i]!=null)){R[o.f]=Math.max(R[o.f]||0,o.q.filter((q,i)=>S.an[i]===1).length);save()}story();return}
+  if(d.q){S.an[d.q]=+d.v;const o=ST[S.st];if(o.q.every((q,i)=>S.an[i]!=null)){R[rk(o)]=Math.max(R[rk(o)]||0,o.q.filter((q,i)=>S.an[i]===1).length);save()}story();return}
   if(d.k==='slow'){S.slow=!S.slow;b.setAttribute('aria-pressed',S.slow);return}
   if(d.k==='tr')S.tr=!S.tr;
   if(d.k==='redo')S.an={};
-  if(d.b){S.st=+d.b;S.op={};S.an={};if(S.st>=0)load(4).catch(()=>{});scrollTo(0,0)}
+  if(d.b){S.st=+d.b;S.op={};S.an={};if(S.st>=0&&ST[S.st].b){B[ST[S.st].b]=S.st;save()}if(S.st>=0)load(sf()).catch(()=>{});scrollTo(0,0)}
   if(S.tab==='story')stop();
   if(d.a!=='ask')S.ask=false;
-  if(d.t){if(d.t==='story')S.st=-1;S.tab=d.t;if(d.a==='rev'){S.rev=true;S.z=null}}
-  else if(d.l){S.lv=+d.l;if(ST[S.st]&&ST[S.st].l>S.lv)S.st=-1;S.z=null;save();pre()}
+  if(d.t){if(d.t==='story')S.st=-1;if(d.t==='gram')S.gi=-1;S.tab=d.t;if(d.a==='rev'){S.rev=true;S.z=null}}
+  else if(d.l){S.lv=+d.l;if(ST[S.st]&&ST[S.st].l>S.lv)S.st=-1;if(GR[S.gi]&&GR[S.gi].l>S.lv)S.gi=-1;S.z=null;save();pre()}
   else if(d.x){S.mix=S.rev||!S.mix;S.rev=false;S.z=null}
   else if(d.a==='ask')S.ask=true;
-  else if(d.a==='wipe'){W={};D={};R={};save()}
+  else if(d.a==='wipe'){W={};D={};R={};G={};B={};save()}
   else if(d.a==='hard'){S.rev=false;start(shuf(hard().slice(0,10).map(x=>x.i)));S.tab='quiz'}
   else if(d.c){S.rev=false;S.t=+d.c;S.q=$('q').value='';S.z=null;save()}
   else if(b.id==='slow')S.slow=!S.slow;
   else if(d.m){S.mode=d.m;S.z=null}
   else if(d.o){z.pick=+d.o;const x=z.ids[z.n];z.pick===x?z.ok++:z.bad.push(x);log(A[x],z.pick===x);if(S.mode==='he')say(A[x])}
-  else if(d.a==='next'){z.n++;deal()}
+  else if(d.a==='next'){z.n++;deal();setTimeout(()=>{const t=$('ty');if(t)t.focus({preventScroll:true})})}
   else if(d.a==='new')S.z=null;
   else if(d.a==='rev'){S.rev=true;S.z=null}
   else if(d.a==='again')start(shuf(z.bad));
   draw();
   if(S.tab==='quiz'&&S.mode==='ear'&&S.z&&(d.m||d.a||d.t||d.l||d.c||d.x)&&S.z.pick===null&&A[S.z.ids[S.z.n]])say(A[S.z.ids[S.z.n]]);
 });
-addEventListener('claude:export',e=>e.detail.setRows('#list',A.map(x=>({'נושא':T[x.t][0],'צרפתית':x.f,'תעתיק':x.r,'עברית':x.h,'רמה':[,100,250,500][x.l],'נכונות':(W[x.f]||[0,0])[1],'תשובות':(W[x.f]||[0])[0],'שמור':fav.has(x.f)?'כן':''}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',A.map(x=>({'נושא':T[x.t][0],'צרפתית':x.f,'תעתיק':x.r,'עברית':x.h,'רמה':[,100,250,500,1000][x.l],'נכונות':(W[x.f]||[0,0])[1],'תשובות':(W[x.f]||[0])[0],'שמור':fav.has(x.f)?'כן':''}))));
 const h=window.claude?.hot;h?.snapshot?.(()=>S);
 const boot=d=>{if(d&&d.tab)S={...S,...d};$('q').value=S.q;pre();draw()};
 h?.ready?h.ready(boot):boot(h?.data);
